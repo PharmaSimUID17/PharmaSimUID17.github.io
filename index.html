@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,500;1,400;1,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Reenie+Beanie&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Reenie+Beanie&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 /* Layout: Mastery Atlas. White top bar, Home is a 70/30 split with a hexagon mastery map; module screens reuse one session flow. */
 :root {
@@ -12,7 +12,7 @@
   --accent: #D4783A; --accent-ink: #1E1B4B; --accent-soft: #FBE9DB;
   --good: #1B7F46; --good-soft: #DCF2E4; --bad: #DC2626; --bad-soft: #FDE4E4; --ai: #7C3AED;
   --paper: #FBF8EF; --paper-ink: #1B2A6B; --paper-line: #DCD6C3;
-  --serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif; --disp: 'Space Grotesk', Arial, sans-serif; --body: 'IBM Plex Sans', Arial, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif; --disp: 'Space Grotesk', Arial, sans-serif; --body: 'IBM Plex Sans', Arial, sans-serif; --mono: 'IBM Plex Sans', ui-monospace, monospace;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -46,7 +46,7 @@ nav a[aria-current="page"] { color: var(--pr); box-shadow: inset 0 -2px 0 var(--
 
 /* shared */
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
-.eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.eyebrow { font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .lead { color: var(--muted); }
 .muted { color: var(--muted); }
 .btn { font: 600 .98rem var(--body); padding: 11px 20px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
@@ -74,7 +74,7 @@ nav a[aria-current="page"] { color: var(--pr); box-shadow: inset 0 -2px 0 var(--
 .xpbar i { display: block; height: 100%; background: var(--accent); border-radius: 5px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 10px; }
 .tiles div { background: rgba(255,255,255,.1); border-radius: 10px; padding: 12px 14px; }
-.tiles span { font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; opacity: .75; font-weight: 600; }
+.tiles span { font-size: .9rem; letter-spacing: .07em; text-transform: uppercase; opacity: .75; font-weight: 600; }
 .tiles b { display: block; font: 700 1.7rem var(--disp); font-variant-numeric: tabular-nums; }
 .next { display: grid; gap: 10px; align-content: start; }
 .next h2 { font-size: 1.2rem; }
@@ -85,7 +85,7 @@ a.mcard:hover { border-color: var(--forest); }
 .mic { width: 42px; height: 42px; border-radius: 11px; background: var(--surface2); color: var(--forest); display: grid; place-items: center; }
 .mcard p { font-size: .92rem; color: var(--muted); }
 .mfoot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; font-size: .88rem; font-weight: 600; }
-.st { font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; }
+.st { font-size: .9rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; }
 .st.live { background: var(--good-soft); color: var(--good); }
 .st.build { background: var(--accent-soft); color: var(--accent); }
 .mcard.upcoming { border-style: dashed; background: transparent; }
@@ -113,7 +113,7 @@ a.mcard:hover { border-color: var(--forest); }
 /* quiz */
 .qhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin-bottom: 18px; }
 .qmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.chip { font-size: .78rem; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: var(--hdr); color: var(--hdr-ink); }
+.chip { font-size: .9rem; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: var(--hdr); color: var(--hdr-ink); }
 .chip.alt { background: var(--surface2); color: var(--ink); text-transform: capitalize; }
 .qn { color: var(--muted); font-size: .9rem; }
 .prog { display: flex; gap: 6px; }
@@ -133,14 +133,14 @@ a.mcard:hover { border-color: var(--forest); }
 .paper { position: relative; background: var(--paper); color: var(--paper-ink); border-radius: 6px; padding: 22px 24px 26px; box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 10px 28px rgba(0,0,0,.14); min-width: 0; overflow: hidden; background-image: repeating-linear-gradient(to bottom, transparent 0 41px, var(--paper-line) 41px 42px); background-position: 0 150px; background-repeat: repeat-y; }
 .paper .mark { position: absolute; right: -8px; bottom: 48px; font: 700 2.6rem var(--disp); letter-spacing: .12em; color: rgba(27,42,107,.07); transform: rotate(-14deg); pointer-events: none; }
 .rxhead { display: flex; justify-content: space-between; gap: 10px; border-bottom: 2px solid var(--paper-ink); padding-bottom: 8px; font-family: var(--body); font-size: .86rem; color: #2a2f45; }
-.rxhead span { font-size: .78rem; opacity: .8; }
+.rxhead span { font-size: .9rem; opacity: .8; }
 .rxdate { white-space: nowrap; }
 .rxpt { font-family: var(--body); font-size: .86rem; color: #2a2f45; padding: 10px 0; }
 .rxsym { font: 700 2.2rem var(--disp); line-height: 1; margin: 4px 0 6px; }
 .rxlines { display: grid; gap: 0; }
 .rxline { min-height: 42px; line-height: 42px; overflow-wrap: anywhere; }
 .rxline .w { display: inline-block; }
-.f-print .rxline { font: 500 1.02rem/42px 'IBM Plex Mono', ui-monospace, monospace; color: #1d2433; }
+.f-print .rxline { font: 500 1.02rem/42px 'IBM Plex Sans', ui-monospace, monospace; color: #1d2433; }
 .f-hand .rxline { font: 600 1.7rem/42px 'Caveat', 'Segoe Script', cursive; }
 .f-messy .rxline { font: 400 2.05rem/42px 'Reenie Beanie', 'Segoe Script', cursive; letter-spacing: .02em; }
 .sign { width: 110px; margin: 10px 0 0 auto; display: block; color: var(--paper-ink); opacity: .75; }
@@ -159,7 +159,7 @@ a.mcard:hover { border-color: var(--forest); }
 /* calc */
 .facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; }
 .facts div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
-.facts dt { font-size: .74rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.facts dt { font-size: .9rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .facts dd { margin: 4px 0 0; font: 600 1.02rem var(--disp); overflow-wrap: anywhere; }
 .ansrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .ansrow input { font: 600 1.2rem var(--disp); width: 150px; max-width: 100%; padding: 10px 14px; border-radius: 9px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -189,7 +189,7 @@ a.mcard:hover { border-color: var(--forest); }
 .score b { font: 700 3rem/1 var(--disp); } .score span { opacity: .7; font-size: 1.2rem; }
 .sumstats, .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 12px; margin-bottom: 20px; }
 .sumstats div, .kpis div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 2px; }
-.sumstats span, .kpis span { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.sumstats span, .kpis span { font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
 .sumstats b, .kpis b { font: 700 1.6rem var(--disp); font-variant-numeric: tabular-nums; }
 .reslist { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 8px; }
 .reslist li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
@@ -197,14 +197,14 @@ a.mcard:hover { border-color: var(--forest); }
 .reslist .ok .mk { background: var(--good-soft); color: var(--good); }
 .reslist .bad .mk { background: var(--bad-soft); color: var(--bad); }
 .reslist .rt { overflow-wrap: anywhere; font-size: .95rem; }
-.reslist .rt em { display: block; font-style: normal; font-size: .82rem; color: var(--bad); margin-top: 2px; }
+.reslist .rt em { display: block; font-style: normal; font-size: .9rem; color: var(--bad); margin-top: 2px; }
 .reslist .rs { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* faculty view */
 .panel { display: grid; gap: 16px; }
 .panel > header { display: grid; gap: 4px; }
-.tag { justify-self: start; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+.tag { justify-self: start; font-size: .9rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
 .brow { display: grid; gap: 5px; margin-bottom: 12px; }
 .bl { display: flex; justify-content: space-between; gap: 12px; font-size: .94rem; }
 .bl b { font-variant-numeric: tabular-nums; }
@@ -212,7 +212,7 @@ a.mcard:hover { border-color: var(--forest); }
 .bar i { display: block; height: 100%; border-radius: 6px; background: var(--forest); }
 .bar.mid i { background: var(--accent); }
 .bar.lo i { background: var(--bad); }
-.brow small { color: var(--muted); font-size: .82rem; }
+.brow small { color: var(--muted); font-size: .9rem; }
 .slips { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
 .slips li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; background: var(--surface2); border-radius: 8px; font-size: .94rem; }
 .empty { display: grid; gap: 10px; justify-items: start; }
@@ -223,7 +223,7 @@ a.mcard:hover { border-color: var(--forest); }
 .phase { display: grid; gap: 8px; align-content: start; }
 .phase h3 { color: var(--accent); }
 .phase ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; font-size: .94rem; }
-.phase .live { justify-self: start; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; background: var(--good-soft); color: var(--good); }
+.phase .live { justify-self: start; font-size: .9rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; background: var(--good-soft); color: var(--good); }
 .prose { display: grid; gap: 12px; max-width: 70ch; }
 .prose ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px; }
 footer { border-top: 1px solid var(--line); padding-block: 18px 28px; color: var(--muted); font-size: .85rem; }
@@ -342,12 +342,12 @@ body.bare .tutorpanel,body.insession .tutorpanel{display:none}
 .errline.right{border:1px solid var(--good);background:var(--good-soft)}
 .errline.wrong{border:1px solid var(--bad);background:var(--bad-soft)}
 .errline:disabled{cursor:default}
-.rxinfo{font:500 .92rem/1.5 'IBM Plex Mono',ui-monospace,monospace;color:#1d2433;padding:2px 0}
+.rxinfo{font:500 .92rem/1.5 'IBM Plex Sans',ui-monospace,monospace;color:#1d2433;padding:2px 0}
 .chart{display:grid;gap:14px}
 .chart h3{margin:0 0 4px;font:700 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .chart ul{margin:0;padding-left:18px}
 .chart .vrow{display:flex;flex-wrap:wrap;gap:8px 22px}
-.chart .vrow b{font:500 1.05rem 'IBM Plex Mono',ui-monospace,monospace}
+.chart .vrow b{font:500 1.05rem 'IBM Plex Sans',ui-monospace,monospace}
 .alerttag{display:block;grid-column:2;font:500 .84rem/1.35 var(--body);color:var(--bad);margin-top:2px}
 .fu{margin-top:16px;display:grid;gap:10px}
 .paper.chartpaper{background-image:none}
@@ -358,17 +358,17 @@ body.bare .tutorpanel,body.insession .tutorpanel{display:none}
 .bubble{max-width:92%;padding:9px 12px;border-radius:4px;font-size:.93rem;line-height:1.45;overflow-wrap:anywhere}
 .bubble.pt{background:var(--surface2);justify-self:start}
 .bubble.you{background:rgba(37,99,235,.09);border:1px solid rgba(37,99,235,.25);justify-self:end}
-.bubble small{display:block;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.bubble small{display:block;color:var(--muted);font-size: .9rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
 .stepnote{font-size:.9rem;line-height:1.45;padding:10px 12px;border-radius:4px;border:1px solid var(--line);background:var(--surface)}
 .stepnote.best{border-color:var(--good);background:var(--good-soft)}
 .stepnote.bad{border-color:var(--bad);background:var(--bad-soft)}
 .billbox{background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden}
-.billbar{background:var(--ink);color:#fff;padding:8px 14px;font:500 .82rem 'IBM Plex Mono',ui-monospace,monospace;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.billbar{background:var(--ink);color:#fff;padding:8px 14px;font:500 .82rem 'IBM Plex Sans',ui-monospace,monospace;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .bitem{border:0;border-top:1px solid var(--line);margin:0;padding:12px 14px;display:grid;gap:8px;min-width:0}
 .bitem:first-of-type{border-top:0}
 .bitem legend{font:700 1rem var(--disp);padding:0}
 .bmeta{font-size:.86rem;color:var(--muted)}
-.batchrow{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:4px;cursor:pointer;font:500 .84rem/1.4 'IBM Plex Mono',ui-monospace,monospace;overflow-wrap:anywhere}
+.batchrow{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:4px;cursor:pointer;font:500 .84rem/1.4 'IBM Plex Sans',ui-monospace,monospace;overflow-wrap:anywhere}
 .batchrow input{margin-top:3px}
 .batchrow:has(input:checked){border-color:var(--primary);background:rgba(37,99,235,.07)}
 .batchrow.right{border-color:var(--good)!important;background:var(--good-soft)!important}
@@ -376,7 +376,7 @@ body.bare .tutorpanel,body.insession .tutorpanel{display:none}
 .bqty{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .bqty input{width:84px;font:inherit;border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-height:40px;color:var(--ink);background:var(--surface)}
 .bfoot{padding:12px 14px;border-top:1px solid var(--line)}
-.printbill{font:500 .84rem/1.6 'IBM Plex Mono',ui-monospace,monospace;background:var(--paper);color:var(--paper-ink);border:1px dashed var(--paper-ink);border-radius:4px;padding:12px 14px;overflow-wrap:anywhere}
+.printbill{font:500 .84rem/1.6 'IBM Plex Sans',ui-monospace,monospace;background:var(--paper);color:var(--paper-ink);border:1px dashed var(--paper-ink);border-radius:4px;padding:12px 14px;overflow-wrap:anywhere}
 .printbill .r{display:flex;justify-content:space-between;gap:10px}
 .printbill hr{border:0;border-top:1px dashed var(--paper-ink);margin:6px 0}
 
@@ -395,7 +395,7 @@ header.top .topin{padding-block:12px}
 .fgrid a{display:block;text-decoration:none;padding:3px 0;font-size:.92rem}
 .fgrid a:hover{color:var(--pr)}
 .fbrand p{margin-top:10px;max-width:34ch;font-size:.9rem}
-.fnote{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:.82rem}
+.fnote{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size: .9rem}
 @media (max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
 .tabs{display:flex;gap:0;border-bottom:1px solid var(--line)}
 .tabs button{font:600 .98rem var(--body);background:none;border:0;border-bottom:2px solid transparent;padding:10px 18px 10px 0;margin-right:10px;color:var(--muted);cursor:pointer;min-height:44px}
@@ -431,7 +431,7 @@ header.top .topin{padding-block:12px}
 .heronote{margin-top:18px;font-size:.88rem;color:var(--muted)}
 .heromap{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:18px 18px 14px}
 .heromap svg{width:100%;height:auto;display:block}
-.heromap figcaption{margin-top:8px;font-size:.84rem;color:var(--muted);display:grid;gap:2px}
+.heromap figcaption{margin-top:8px;font-size: .9rem;color:var(--muted);display:grid;gap:2px}
 .strip{background:var(--ink);color:#fff}
 .strip .lin{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;padding-block:14px;font:500 .8rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .strip i{width:7px;height:7px;background:var(--accent);transform:rotate(45deg);flex:none}
@@ -466,7 +466,7 @@ header.top .topin{padding-block:12px}
 .teachgrid,.facgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 56px;align-items:center}
 @media (max-width:860px){.teachgrid,.facgrid{grid-template-columns:1fr}}
 .chatex{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--ai);border-radius:4px;padding:16px;display:grid;gap:10px}
-.chatex small,.facbars small{color:var(--muted);font-size:.8rem}
+.chatex small,.facbars small{color:var(--muted);font-size: .9rem}
 .facbars{display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:20px}
 .fb2{display:grid;grid-template-columns:minmax(0,10.5rem) 1fr 2.2rem;gap:12px;align-items:center;font-size:.9rem}
 .fb2 i{display:block;height:10px;background:var(--surface2);border-radius:2px;position:relative}
@@ -493,7 +493,7 @@ header.top .topin{padding-block:12px}
 .revnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .revnums div{display:grid;gap:2px}
 .revnums b{font:700 2rem/1 var(--disp);color:var(--pr)}
-.revnums span{font-size:.8rem;color:var(--muted)}
+.revnums span{font-size: .9rem;color:var(--muted)}
 .plainlist{margin:10px 0 0;padding-left:1.1rem;display:grid;gap:7px}
 .revtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
 .link{background:none;border:0;padding:0;font:600 .95rem var(--body);color:var(--pr);text-decoration:underline;cursor:pointer}
@@ -503,7 +503,7 @@ header.top .topin{padding-block:12px}
 .fcfront{font:600 clamp(1.15rem,3.2vw,1.5rem)/1.35 var(--disp);margin-top:6px;overflow-wrap:anywhere}
 .fcfront.mono{font:500 1rem/1.5 var(--mono)}
 .fcback{margin-top:18px;padding:16px;border-left:4px solid var(--ai);background:#F3EDFE;border-radius:4px;line-height:1.6;overflow-wrap:anywhere}
-.fcback .src{margin-top:10px;font-size:.82rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+.fcback .src{margin-top:10px;font-size: .9rem;color:var(--muted);display:flex;gap:6px;align-items:center}
 .rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
 .rate small,.btn small{font:500 .72rem var(--mono);opacity:.6;margin-left:4px}
 .xbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:16px}
@@ -531,7 +531,7 @@ header.top .topin{padding-block:12px}
 .bigav{width:76px;height:76px;border-radius:50%;background:var(--pr);color:#fff;display:grid;place-items:center;font:700 2rem var(--disp);flex:none}
 .badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:12px}
 .badge{display:grid;gap:3px;justify-items:start;padding:12px;border:1px dashed var(--line);border-radius:4px;color:var(--muted)}
-.badge span{font-size:.8rem}
+.badge span{font-size: .9rem}
 .badge.on{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
 .badge.on b{color:var(--ink)}.badge.on span{color:var(--ink)}
 #pform{display:grid;gap:12px}
@@ -546,7 +546,7 @@ header.top .topin{padding-block:12px}
 .ftbl th,.ftbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
 .ftbl thead th{font:600 .76rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .ftbl tbody th{font-weight:600}
-.st{font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.st{font-size: .9rem;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
 .st.good{background:var(--good-soft);color:var(--good)}.st.bad{background:var(--bad-soft);color:var(--bad)}.st.idle{background:var(--surface2);color:var(--muted)}
 .banner.asg{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 /* need section on landing */
@@ -632,7 +632,51 @@ html{scroll-behavior:smooth}
 .clsgrid a:hover{border-color:var(--pr)}
 .clsgrid b{font:600 1.02rem var(--disp)}.clsgrid span{font-size:.85rem;color:var(--muted)}
 .fbcard .btn.learnbtn{margin-top:4px}
+
+.trialstrip{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:#fff;border:1px solid #D9E2E8;border-left:3px solid var(--accent,#D4783A);border-radius:8px;padding:10px 14px;margin:0 0 16px;font-size:.92rem}
+.trialnote{margin:0 0 12px;font-family:'IBM Plex Sans',Arial,sans-serif;font-size: .9rem;color:#3A8AAA}
+.lockbox{max-width:620px;margin:8vh auto;padding:28px;display:grid;gap:12px}
+
+#splash{position:fixed;inset:0;z-index:9999;background:#F8FAF9;display:grid;place-items:center;align-content:center;gap:0;cursor:pointer;transition:opacity .55s ease,visibility .55s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .sbox{display:grid;justify-items:center;gap:14px;padding:24px;text-align:center}
+#splash svg{width:112px;height:auto;overflow:visible}
+#splash .hx{fill:none;stroke:#2563EB;stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:300;stroke-dashoffset:300;animation:spDraw 1.1s cubic-bezier(.6,.1,.2,1) .15s forwards}
+#splash .hx2{fill:none;stroke:#D4783A;stroke-width:1.4;stroke-linejoin:round;stroke-dasharray:260;stroke-dashoffset:260;animation:spDraw 1s ease .55s forwards}
+#splash .dvs{font:700 25px 'Space Grotesk',Arial,sans-serif;fill:#1E1B4B;letter-spacing:4px;opacity:0;animation:spIn .6s ease .95s forwards}
+#splash h1{font:600 clamp(1.35rem,4.5vw,1.9rem) 'Space Grotesk',Arial,sans-serif;color:#1E1B4B;margin:0;opacity:0;transform:translateY(8px);animation:spUp .6s ease 1.45s forwards}
+#splash h1 i{font:700 1em 'Space Grotesk',Arial,sans-serif;color:#2563EB}
+#splash p{font:500 .74rem 'IBM Plex Sans',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#3A8AAA;margin:0;opacity:0;animation:spIn .6s ease 1.9s forwards}
+#splash small{position:absolute;bottom:max(18px,env(safe-area-inset-bottom,0px));font:.72rem 'IBM Plex Sans',Arial,sans-serif;color:#8A93A3}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+@keyframes spIn{to{opacity:1}}
+@keyframes spUp{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash .hx,#splash .hx2{animation:none;stroke-dashoffset:0}#splash .dvs,#splash h1,#splash p{animation:none;opacity:1;transform:none}}
+
+.otprow{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px}
+.otpdemo{display:block;margin-top:8px;padding:8px 10px;border:1px dashed var(--accent,#D4783A);border-radius:6px;background:#FBE9DB;color:#1E1B4B;font-family:'IBM Plex Sans',Arial,sans-serif;font-size: .9rem}
+#lotp{letter-spacing:.35em;font-family:'IBM Plex Sans',Arial,sans-serif;font-size:1.2rem}
+
+/* readability pass: bold, simple sans type, larger sizes */
+:root{--serif:var(--disp);--mono:var(--body)}
+html{font-size:112.5%}
+body{font:500 1rem/1.6 var(--body)}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,5vw,2.8rem)}
+p,li,label,td,th,small,dd,dt,button,input,select,textarea,a{font-weight:500}
+b,strong,.btn,.chip,nav a,.eyebrow,.lab,.mono{font-weight:700}
+.mono,.lab,.eyebrow,.st,.tiles span,.facts dt{font-family:var(--body);text-transform:none;letter-spacing:0}
+em,i,.ai,.serif,.think,.opt.explbtn .ltr{font-style:normal!important}
+.btn,button,input,select,textarea{font-size:1rem}
+.muted,.lead,.mcard p,.note{color:#3F3D63}
 </style>
+<div id="splash" role="dialog" aria-label="Welcome to PharmaSim"><div class="sbox">
+<svg viewBox="0 0 100 100" aria-hidden="true"><polygon class="hx" points="50,5 89,27.5 89,72.5 50,95 11,72.5 11,27.5"/><polygon class="hx2" points="50,17 78.5,33.5 78.5,66.5 50,83 21.5,66.5 21.5,33.5"/><text class="dvs" x="50" y="58" text-anchor="middle">DVS</text></svg>
+<h1>Welcome to <i>PharmaSim</i></h1><p>A DVS creation</p></div><small>Tap anywhere to skip</small></div>
+<script>(function(){var s=document.getElementById('splash');if(!s)return;var seen=false;try{seen=sessionStorage.getItem('pharmasim.splash')==='1';sessionStorage.setItem('pharmasim.splash','1');}catch(e){}
+if(seen){s.remove();return;}var done=false;function go(){if(done)return;done=true;s.classList.add('out');setTimeout(function(){if(s.parentNode)s.remove();},650);}
+s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true});setTimeout(go,3300);})();</script>
+
 
 <header class="top">
   <div class="wrap topin">
@@ -776,9 +820,10 @@ html{scroll-behavior:smooth}
         <div class="field"><label for="lemail">Email</label><input id="lemail" type="email" placeholder="riya@example.com" autocomplete="off"></div>
         <div class="field"><label for="lpw">Password</label><input id="lpw" type="password" placeholder="Not checked in the prototype" autocomplete="off"></div>
         <div class="field" id="codewrap"><label for="lcode">Class code <span class="muted">(optional)</span></label><input id="lcode" type="text" placeholder="e.g. BP5-2026"><small>Your faculty shares this so they can see class results.</small></div>
+        <div class="field" id="otpwrap" hidden><label for="lotp">Verification code</label><input id="lotp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="6-digit code"><small id="otpinfo"></small><div class="otprow"><button type="button" class="link" id="otpresend">Resend code</button><button type="button" class="link" id="otpchange">Change email</button></div></div>
         <p class="warn" id="lmsg" role="alert" hidden></p>
         <button type="submit" class="btn primary" id="lgo">Log in</button>
-        <p class="muted" style="font-size:.84rem">Prototype: accounts are saved on this device only and passwords are not checked.</p>
+        <p class="muted" style="font-size: .9rem">Prototype: accounts are saved on this device only and passwords are not checked.</p>
         <div><button type="button" class="link" id="guest">Continue as a guest for the demo</button></div>
       </form>
     </div>
@@ -1854,6 +1899,29 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
   const ALIAS = { practice: 'train', dashboard: 'faculty', topics: 'learn' };
   const PANELS = ['learn', 'prep', 'welcome', 'revise', 'exams', 'profile', 'login', 'onboarding', 'home', 'train', 'session', 'soon', 'progress', 'faculty', 'about'];
   const profile = () => store.get('pharmasim.profile', null);
+  /* ---------- guest trial: 5 questions in total ---------- */
+  const TRIAL_MAX = 5;
+  const isGuest = () => { const p = profile(); return !!(p && p.guest); };
+  const trialUsed = () => Math.min(TRIAL_MAX, Math.max(0, +store.get('pharmasim.trial', 0) || 0));
+  const trialLeft = () => TRIAL_MAX - trialUsed();
+  function showLock() {
+    $('#session').hidden = false;
+    $('#summary').innerHTML = '<div class="lockbox card"><p class="eyebrow">Trial complete</p><h1>You used all ' + TRIAL_MAX + ' trial questions</h1>' +
+      '<p class="lead">The trial covers ' + TRIAL_MAX + ' questions in total across all modules. Register to keep practising, save your progress and unlock the mock exam, flashcards and your full mastery map.</p>' +
+      '<div class="actions"><a class="btn primary" href="#register" id="lockreg">Register to continue</a><a class="btn" href="#welcome">Back to home</a></div>' +
+      '<p class="muted" style="font-size:.82rem;margin-top:16px">Presenter option for the live demo: <button type="button" class="link" id="trialreset">reset trial counter</button></p></div>';
+    showScreen('summary');
+    $('#trialreset').addEventListener('click', () => { store.set('pharmasim.trial', 0); trialNote(); route(); });
+    $('#lockreg').addEventListener('click', e => { e.preventDefault(); store.set('pharmasim.profile', null); location.hash = '#register'; route(); });
+  }
+  function trialStrip() {
+    const h = $('#home'); const old = $('#trialstrip'); if (old) old.remove();
+    if (!isGuest() || !h) return;
+    const d = document.createElement('div'); d.id = 'trialstrip'; d.className = 'trialstrip';
+    d.innerHTML = '<span><b>Trial mode.</b> ' + trialLeft() + ' of ' + TRIAL_MAX + ' questions left. The mock exam needs an account.</span><a class="btn primary" href="#register">Register</a>';
+    h.insertBefore(d, h.firstChild);
+  }
+  function trialNote() { const e = $('#startnote'); if (e) e.textContent = isGuest() ? 'Trial: ' + trialLeft() + ' of ' + TRIAL_MAX + ' questions left' : '5 cases per round'; }
 
   function abandon() { clearInterval(S.timer); S.active = false; }
 
@@ -1897,7 +1965,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     else if (h === 'profile') renderProfile();
     else if (h === 'login' || h === 'register') renderLogin();
     else if (h === 'onboarding') renderOnboarding();
-    else if (h === 'home') { renderHome(); assignBanner(); prepStrip(); }
+    else if (h === 'home') { renderHome(); assignBanner(); prepStrip(); trialStrip(); }
     else if (h === 'train') renderTrain();
     else if (h === 'progress') renderProgress();
     else if (h === 'faculty') renderFaculty();
@@ -1949,12 +2017,12 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     return '<svg class="mapsvg" viewBox="0 0 680 450" role="group" aria-label="Mastery map of ten antihypertensive classes">' + edges +
       '<polygon points="' + hexPts(cx, cy, 38) + '" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>' +
       '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" font-family="Space Grotesk, Arial" font-weight="700" font-size="15" fill="#1E1B4B">HTN</text>' +
-      '<text x="' + cx + '" y="' + (cy + 14) + '" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5878">10 classes</text>' + nodes + '</svg>';
+      '<text x="' + cx + '" y="' + (cy + 14) + '" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="10" fill="#5A5878">10 classes</text>' + nodes + '</svg>';
   }
   function mapList(m) {
     return '<div class="maplist">' + CLASSES.map(c => {
       const p = m[c.id] || 0, solid = p >= 65, started = p > 0;
-      return '<a href="#topic-' + c.id + '" aria-label="' + esc(c.name) + ', mastery ' + p + ' percent"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="' + hexPts(22, 22, 20) + '" fill="' + (solid ? '#3A8AAA' : started ? '#FFFFFF' : '#E9EDF0') + '" stroke="' + (started ? '#3A8AAA' : '#B4BFC8') + '" stroke-width="' + (started ? 2.5 : 1.5) + '"/><text x="22" y="26.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="' + (solid ? '#FFFFFF' : started ? '#1E1B4B' : '#5A5878') + '">' + p + '</text></svg><span>' + esc(c.short) + '</span></a>';
+      return '<a href="#topic-' + c.id + '" aria-label="' + esc(c.name) + ', mastery ' + p + ' percent"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="' + hexPts(22, 22, 20) + '" fill="' + (solid ? '#3A8AAA' : started ? '#FFFFFF' : '#E9EDF0') + '" stroke="' + (started ? '#3A8AAA' : '#B4BFC8') + '" stroke-width="' + (started ? 2.5 : 1.5) + '"/><text x="22" y="26.5" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="13" fill="' + (solid ? '#FFFFFF' : started ? '#1E1B4B' : '#5A5878') + '">' + p + '</text></svg><span>' + esc(c.short) + '</span></a>';
     }).join('') + '</div>';
   }
   const HEX = (stroke, fill, sw) => '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><polygon points="22,12 17,20.7 7,20.7 2,12 7,3.3 17,3.3" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/></svg>';
@@ -2051,6 +2119,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     const pk = $('#clspick');
     if (!pk.options.length) pk.innerHTML = '<option value="all">All antihypertensive classes</option>' + CLASSES.filter(c => CLASS_RX[c.id]).map(c => '<option value="' + c.id + '">' + esc(c.name) + '</option>').join('') + '<option value="general">General drug set (not topic-based)</option>';
     pk.value = S.cls;
+    trialNote();
   }
   $('#clspick').addEventListener('change', e => { S.cls = e.target.value; });
   $$('#setup .seg button').forEach(b => b.addEventListener('click', () => { S.level = b.dataset.level; syncSetup(); }));
@@ -2069,8 +2138,10 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     return q;
   }
   function startSession() {
+    if (isGuest() && trialLeft() <= 0) { showLock(); return; }
     S.qs = [];
-    for (let k = 0; k < TOTAL; k++) S.qs.push(newQuestion());
+    const cnt = isGuest() ? Math.min(TOTAL, trialLeft()) : TOTAL;
+    for (let k = 0; k < cnt; k++) S.qs.push(newQuestion());
     S.i = 0; S.res = []; S.active = true;
     showScreen('quiz');
     renderQ();
@@ -2092,7 +2163,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
   const today = () => { const d = new Date(); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear(); };
   function dots() {
     let h = '';
-    for (let k = 0; k < TOTAL; k++) {
+    for (let k = 0; k < S.qs.length; k++) {
       const r = S.res[k];
       h += '<i class="' + (r ? (r.ok ? 'ok' : 'bad') : (k === S.i ? 'cur' : '')) + '"></i>';
     }
@@ -2319,6 +2390,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
   function finish(q, info) {
     if (S.answered) return;
     S.answered = true;
+    if (isGuest()) store.set('pharmasim.trial', Math.min(TRIAL_MAX, trialUsed() + 1));
     clearInterval(S.timer);
     const sec = Math.min((Date.now() - S.t0) / 1000, q.limit || 1e9);
     const rec = {
@@ -2378,7 +2450,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
         ? '<p class="ans">Your answer: <b>' + esc(n(info.value)) + ' ' + esc(q.unit) + '</b></p>'
         : '<p class="ans">' + (info.timeout ? '' : 'You entered <b>' + esc(n(info.value)) + '</b>. ') + 'Correct answer: <b>' + esc(n(q.answer)) + ' ' + esc(q.unit) + '</b></p>';
     }
-    const last = S.i === TOTAL - 1;
+    const last = S.i === S.qs.length - 1;
     $('#fb').innerHTML =
       '<button type="button" class="opt explbtn ' + cls + '" id="explbtn" aria-expanded="false" aria-controls="fbcard"><span class="ltr">i</span><span><b>' + head + '.</b> Explanation <span class="secs">(' + rec.sec.toFixed(1) + ' s)</span></span></button>' +
       '<div class="fbcard ' + cls + '" id="fbcard" hidden><div class="fbhead"><span class="pill">' + head + '</span><span class="secs">' + rec.sec.toFixed(1) + ' s</span></div>' + detail +
@@ -2395,7 +2467,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
   }
 
   function next() {
-    if (S.i >= TOTAL - 1) { summary(); return; }
+    if (S.i >= S.qs.length - 1) { summary(); return; }
     S.i++; renderQ(); window.scrollTo(0, 0);
   }
   document.addEventListener('keydown', e => {
@@ -2417,7 +2489,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     const byCls = {};
     S.res.forEach(r => { if (!r.cls) return; const e = byCls[r.cls] || (byCls[r.cls] = [0, 0]); e[1]++; if (r.ok) e[0]++; });
     const before = classMastery();
-    history.push({ ts: Date.now(), module: S.module, cls: S.cls, level: S.level, correct: correct, total: TOTAL, avg: avg, misses: misses, skills: skills, byCls: byCls });
+    history.push({ ts: Date.now(), module: S.module, cls: S.cls, level: S.level, correct: correct, total: S.qs.length, avg: avg, misses: misses, skills: skills, byCls: byCls });
     saveHistory();
     const after = classMastery();
     S.res.forEach((r, k) => {
@@ -2438,18 +2510,19 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
           '<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0"><span>' + esc(clsName(x.id)) + '</span><b class="mono">' + x.a + '% &rarr; ' + x.b + '%</b></div>').join('') + '</div>'
       : '';
     const dueNew = S.res.filter(r => !r.ok).length; // shown count = wrong answers; duplicates share one card
-    const verdict = correct === TOTAL ? 'Clean sheet' : correct >= 4 ? 'Strong round' : correct >= 3 ? 'Good start' : 'Needs another round';
+    const verdict = correct === S.qs.length ? 'Clean sheet' : correct >= 4 ? 'Strong round' : correct >= 3 ? 'Good start' : 'Needs another round';
     const tip = misses.length
       ? 'Most missed: ' + topTags(misses)[0][0] + '. Run this module again at the same level to see it with fresh numbers.'
-      : S.level === 'advanced' ? 'All five right at the hardest level.' : 'All five right. Move up a level.';
+      : S.level === 'advanced' ? 'Every answer right at the hardest level.' : 'Every answer right. Move up a level.';
     $('#summary').innerHTML =
       '<div class="sumtop"><div><p class="eyebrow">' + esc(MOD[S.module].name) + ' &middot; ' + (S.module === 'cases' ? 'chart cases' : S.cls === 'all' ? 'all classes' : S.cls === 'general' ? 'general set' : esc(clsShort(S.cls))) + ' &middot; ' + S.level + '</p><h2>' + verdict + '</h2><p class="lead">' + esc(tip) + '</p></div>' +
-      '<div class="score"><b>' + correct + '</b><span>/ ' + TOTAL + '</span></div></div>' +
+      '<div class="score"><b>' + correct + '</b><span>/ ' + S.qs.length + '</span></div></div>' +
       '<div class="sumstats"><div><span>Average time</span><b>' + avg.toFixed(1) + ' s</b></div><div><span>XP earned</span><b>+' + (correct * 10 + 5) + '</b></div><div><span>Hints used</span><b>' + S.res.filter(r => r.hint).length + '</b></div></div>' +
       movedHtml + (dueNew ? '<p class="muted" style="margin:0 0 12px">' + dueNew + ' wrong answer' + (dueNew > 1 ? 's' : '') + ' added to Due Today.</p>' : '') +
       '<ul class="reslist">' + S.res.map((r, k) =>
         '<li class="' + (r.ok ? 'ok' : 'bad') + '"><span class="mk">' + (r.ok ? '✓' : '✗') + '</span><span class="rt"><b>Q' + (k + 1) + '</b> ' + esc(r.label) + (r.ok ? '' : '<em>' + esc(r.tag) + '</em>') + '</span><span class="rs">' + r.sec.toFixed(0) + ' s</span></li>'
       ).join('') + '</ul>' +
+      (isGuest() ? '<p class="trialnote">' + (trialLeft() > 0 ? 'Trial: ' + trialLeft() + ' of ' + TRIAL_MAX + ' questions left.' : 'Trial complete. Register to keep practising.') + '</p>' : '') +
       '<div class="actions"><button type="button" class="btn primary" id="again">Practise again</button><button type="button" class="btn" id="change">Change level</button><a class="btn" href="#home">Back to home</a></div>';
     showScreen('summary');
     $('#again').addEventListener('click', startSession);
@@ -2500,21 +2573,79 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     $('#codewrap').hidden = !(reg && L.role === 'student');
     $$('#loginform [data-role]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.role === L.role)));
     $('#lmsg').hidden = true;
+    if (typeof OT !== 'undefined' && OT.stage && !reg) otpReset2();
+    else if (typeof OT !== 'undefined' && !OT.stage) { $('#otpwrap').hidden = true; $('#lgo').textContent = reg ? 'Send verification code' : 'Log in'; $('#lpw').closest('.field').hidden = false; }
   }
+  function otpReset2() { OT.stage = false; clearInterval(OT.timer); $('#lemail').readOnly = false; $('#otpwrap').hidden = true; $('#lpw').closest('.field').hidden = false; }
   $$('#loginform [data-role]').forEach(b => b.addEventListener('click', () => { L.role = b.dataset.role; renderLogin(); }));
   $$('#loginform [data-mode]').forEach(b => b.addEventListener('click', () => { location.hash = '#' + b.dataset.mode; }));
   const lmsg = t => { const e = $('#lmsg'); e.textContent = t; e.hidden = false; };
-  $('#loginform').addEventListener('submit', e => {
+  /* ---------- email OTP ----------
+     Real mode: fill OTP_CONFIG with a Supabase project (URL + public anon key). The code is then emailed by Supabase.
+     Demo mode (config empty): the code is shown on screen and no email is sent. Labelled on the page. */
+  const OTP_CONFIG = { supabaseUrl: '', anonKey: '' };
+  const OT = { stage: false, email: '', code: '', exp: 0, tries: 0, sentAt: 0, timer: null };
+  const otpReal = () => !!(OTP_CONFIG.supabaseUrl && OTP_CONFIG.anonKey);
+  const otpHead = () => ({ 'Content-Type': 'application/json', apikey: OTP_CONFIG.anonKey });
+  async function otpSend(email) {
+    if (otpReal()) {
+      const r = await fetch(OTP_CONFIG.supabaseUrl.replace(/\/$/, '') + '/auth/v1/otp', { method: 'POST', headers: otpHead(), body: JSON.stringify({ email: email, create_user: true }) });
+      if (!r.ok) { let m = ''; try { m = (await r.json()).msg || ''; } catch (e) { /* ignore */ } throw new Error(m || 'Could not send the code. Try again in a minute.'); }
+    } else {
+      OT.code = String(Math.floor(100000 + Math.random() * 900000)); OT.exp = Date.now() + 5 * 60000;
+    }
+    OT.sentAt = Date.now(); OT.tries = 0;
+  }
+  async function otpCheck(email, code) {
+    if (otpReal()) {
+      const r = await fetch(OTP_CONFIG.supabaseUrl.replace(/\/$/, '') + '/auth/v1/verify', { method: 'POST', headers: otpHead(), body: JSON.stringify({ type: 'email', email: email, token: code }) });
+      return r.ok;
+    }
+    return Date.now() < OT.exp && code === OT.code;
+  }
+  function otpUi() {
+    $('#otpwrap').hidden = !OT.stage;
+    ['#namewrap', '#roleseg'].forEach(q => { if (OT.stage) $(q).hidden = true; });
+    $('#lemail').readOnly = OT.stage; $('#lpw').closest('.field').hidden = OT.stage; $('#codewrap').hidden = OT.stage || L.role !== 'student';
+    $('#lgo').textContent = OT.stage ? 'Verify and create account' : (L.mode === 'register' ? 'Send verification code' : 'Log in');
+    if (!OT.stage) return;
+    $('#otpinfo').innerHTML = otpReal() ? 'We emailed a code to <b>' + esc(OT.email) + '</b>. It may take a minute. Check spam too.'
+      : 'We sent a code to <b>' + esc(OT.email) + '</b>.<span class="otpdemo" id="otpdemo">Demo mode: no email is sent. Your code is ' + esc(OT.code) + '</span>';
+    clearInterval(OT.timer);
+    const tick = () => { const w = Math.max(0, 30 - Math.floor((Date.now() - OT.sentAt) / 1000)); const b = $('#otpresend'); b.disabled = w > 0; b.textContent = w > 0 ? 'Resend code in ' + w + 's' : 'Resend code'; if (!w) clearInterval(OT.timer); };
+    tick(); OT.timer = setInterval(tick, 500);
+  }
+  function otpReset() { OT.stage = false; OT.code = ''; clearInterval(OT.timer); $('#lemail').readOnly = false; $('#lpw').closest('.field').hidden = false; $('#lotp').value = ''; renderLogin(); otpUi(); }
+  $('#otpchange').addEventListener('click', () => { otpReset(); $('#lemail').focus(); });
+  $('#otpresend').addEventListener('click', async () => {
+    try { await otpSend(OT.email); otpUi(); $('#lmsg').hidden = true; } catch (er) { lmsg(er.message); }
+  });
+  $('#loginform').addEventListener('submit', async e => {
     e.preventDefault();
     const email = $('#lemail').value.trim().toLowerCase();
     if (!/^\S+@\S+\.\S+$/.test(email)) { lmsg('Enter a valid email address.'); return; }
     const acc = accounts()[email];
     if (L.mode === 'register') {
       if (acc) { lmsg('This email is already registered on this device. Use Log in.'); return; }
+      if (!OT.stage) {
+        $('#lgo').disabled = true;
+        try { OT.email = email; await otpSend(email); OT.stage = true; $('#lmsg').hidden = true; otpUi(); $('#lotp').focus(); }
+        catch (er) { lmsg(er.message || 'Could not send the code.'); }
+        $('#lgo').disabled = false; return;
+      }
+      const code = $('#lotp').value.replace(/\s/g, '');
+      if (!/^\d{6,8}$/.test(code)) { lmsg('Enter the 6-digit code from the email.'); return; }
+      if (OT.tries >= 5) { lmsg('Too many wrong attempts. Resend a new code.'); return; }
+      $('#lgo').disabled = true;
+      let ok = false; try { ok = await otpCheck(email, code); } catch (er) { ok = false; }
+      $('#lgo').disabled = false;
+      if (!ok) { OT.tries++; lmsg(OT.tries >= 5 ? 'Too many wrong attempts. Resend a new code.' : 'That code is not right or has expired. ' + (5 - OT.tries) + ' attempts left.'); return; }
       let name = $('#lname').value.trim() || email.split('@')[0];
       name = name.slice(0, 24);
-      saveProfile({ name: name, email: email, role: L.role, code: $('#lcode').value.trim(), onboarded: L.role === 'faculty' });
-      location.hash = L.role === 'faculty' ? '#faculty' : '#onboarding';
+      const role = L.role, cd = $('#lcode').value.trim();
+      otpReset();
+      saveProfile({ name: name, email: email, role: role, code: cd, onboarded: role === 'faculty', verified: true });
+      location.hash = role === 'faculty' ? '#faculty' : '#onboarding';
     } else {
       if (!acc) { lmsg('No account for this email on this device. Register first, or continue as a guest.'); return; }
       saveProfile(acc);
@@ -2540,7 +2671,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
       const row = Math.floor(i / cols), col = i % cols, cx = 48 + col * (w + 6) + (row ? w / 2 + 3 : 0), cy = 52 + row * (r * 1.5 + 6);
       const pts = [0, 1, 2, 3, 4, 5].map(k => { const a = Math.PI / 180 * (60 * k - 30); return (cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1); }).join(' ');
       const v = val[i], fill = v >= 65 ? '#3A8AAA' : v > 0 ? '#CFE3EC' : '#E9EDF0', ink = v >= 65 ? '#fff' : '#1E1B4B';
-      g += '<polygon points="' + pts + '" fill="' + fill + '" stroke="#B4BFC8" stroke-width="1.2"/><text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" font-family="Space Grotesk,Arial" font-weight="700" font-size="11" fill="' + ink + '">' + t + '</text><text x="' + cx + '" y="' + (cy + 12) + '" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="' + ink + '">' + (v ? v + '%' : '-') + '</text>';
+      g += '<polygon points="' + pts + '" fill="' + fill + '" stroke="#B4BFC8" stroke-width="1.2"/><text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" font-family="Space Grotesk,Arial" font-weight="700" font-size="11" fill="' + ink + '">' + t + '</text><text x="' + cx + '" y="' + (cy + 12) + '" text-anchor="middle" font-family="IBM Plex Sans,monospace" font-size="10" fill="' + ink + '">' + (v ? v + '%' : '-') + '</text>';
     });
     $('#lhex').innerHTML = '<svg viewBox="0 0 ' + (48 * 2 + 4 * (w + 6) + w / 2 + 3) + ' 170" role="img" aria-label="Sample mastery map of ten drug classes" style="width:100%;height:auto">' + g + '</svg>';
   }
@@ -2888,6 +3019,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     $('#xscope').addEventListener('change', e => { X.scope = e.target.value; });
     $$('#xlevel button').forEach(b => b.addEventListener('click', () => { X.level = b.dataset.level; $$('#xlevel button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
     $('#xstart').addEventListener('click', () => {
+      if (isGuest()) { showLock(); return; }
       X.qs = genExam(); X.ans = {}; X.active = true; X.done = false; X.t0 = Date.now(); X.end = X.t0 + X.limit * 1000;
       clearInterval(X.timer); X.timer = setInterval(tickExam, 500);
       drawExam();
