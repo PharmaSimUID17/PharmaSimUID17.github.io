@@ -313,7 +313,7 @@ body.bare header.top, body.bare footer, body.bare .rxpill, body.insession .rxpil
 .sechead .muted { font-size: .88rem; }
 
 @keyframes psFade{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } main > section:not([hidden]), #welcome:not([hidden]), .screen:not([hidden]) { animation: psFade .3s ease-out both !important; } }
+@media (prefers-reduced-motion: reduce) { *:not(#splash):not(#splash *) { transition: none !important; animation: none !important; scroll-behavior: auto !important; } main > section:not([hidden]), #welcome:not([hidden]), .screen:not([hidden]) { animation: psFade .3s ease-out both !important; } }
 @media (max-width: 480px) { .card { padding: 16px; } .hero { padding: 18px; } .paper { padding: 16px 16px 22px; } .f-hand .rxline { font-size: 1.5rem; } .f-messy .rxline { font-size: 1.8rem; } }
 #clspick{width:100%;max-width:420px;font:inherit;font-size:.95rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 12px;min-height:44px}
 #clspick:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
@@ -653,7 +653,6 @@ html{scroll-behavior:smooth}
 @keyframes spIn{to{opacity:1}}
 @keyframes spUp{to{opacity:1;transform:none}}
 @keyframes spPop{to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#splash .hx{animation:none;stroke-dashoffset:0}#splash .dt,#splash .wl,#splash h1 span,#splash p{animation:none;opacity:1;transform:none}}
 
 .otprow{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px}
 .otpdemo{display:block;margin-top:8px;padding:8px 10px;border:1px dashed var(--accent,#D4783A);border-radius:6px;background:#FBE9DB;color:#1E1B4B;font-family:'IBM Plex Sans',Arial,sans-serif;font-size: .9rem}
