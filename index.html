@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Reenie+Beanie&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Roboto:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Reenie+Beanie&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 /* Layout: Mastery Atlas. White top bar, Home is a 70/30 split with a hexagon mastery map; module screens reuse one session flow. */
 :root {
@@ -639,20 +639,21 @@ html{scroll-behavior:smooth}
 
 #splash{position:fixed;inset:0;z-index:9999;background:#F8FAF9;display:grid;place-items:center;align-content:center;gap:0;cursor:pointer;transition:opacity .55s ease,visibility .55s}
 #splash.out{opacity:0;visibility:hidden}
-#splash .sbox{display:grid;justify-items:center;gap:14px;padding:24px;text-align:center}
-#splash svg{width:150px;height:auto;overflow:visible}
-#splash .hx{fill:none;stroke:#2563EB;stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:spDraw 1.1s cubic-bezier(.6,.1,.2,1) .15s forwards}
-#splash .lt path{fill:none;stroke:#1E1B4B;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:spDraw .7s ease var(--d) forwards}
-#splash .dt{fill:#D4783A;opacity:0;transform-origin:60px 92px;transform:scale(.2);animation:spPop .45s cubic-bezier(.3,1.6,.5,1) 1.95s forwards}
-#splash h1{font:600 clamp(1.35rem,4.5vw,1.9rem) 'Space Grotesk',Arial,sans-serif;color:#1E1B4B;margin:0;opacity:0;transform:translateY(8px);animation:spUp .6s ease 2.0s forwards}
-#splash h1 i{font:700 1em 'Space Grotesk',Arial,sans-serif;color:#2563EB}
-#splash p{font:500 .74rem 'IBM Plex Sans',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#3A8AAA;margin:0;opacity:0;animation:spIn .6s ease 2.4s forwards}
-#splash small{position:absolute;bottom:max(18px,env(safe-area-inset-bottom,0px));font:.72rem 'IBM Plex Sans',Arial,sans-serif;color:#8A93A3}
-@keyframes spPop{to{opacity:1;transform:none}}
+#splash{font-family:'Roboto','IBM Plex Sans',Arial,sans-serif}
+#splash .sbox{display:grid;justify-items:center;gap:10px;padding:24px;text-align:center}
+#splash svg{width:132px;height:auto;overflow:visible;margin-bottom:14px}
+#splash .hx{fill:none;stroke:#2563EB;stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:spDraw 1.2s cubic-bezier(.6,.1,.2,1) .2s forwards}
+#splash .dt{fill:#2563EB;opacity:0;transform-origin:60px 60px;transform:scale(.1);animation:spPop .6s cubic-bezier(.3,1.5,.5,1) 1.2s forwards}
+#splash .wl{font:400 .95rem 'Roboto',Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#3A8AAA;opacity:0;animation:spIn .6s ease 1.6s forwards}
+#splash h1{font:700 clamp(2.1rem,8vw,3rem) 'Roboto',Arial,sans-serif;letter-spacing:.02em;color:#1E1B4B;margin:0;display:flex}
+#splash h1 span{opacity:0;transform:translateY(14px);animation:spUp .5s ease calc(2.0s + var(--i)*.08s) forwards}
+#splash p{font:400 .95rem 'Roboto',Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#D4783A;margin:6px 0 0;opacity:0;animation:spIn .8s ease 3.1s forwards}
+#splash small{position:absolute;bottom:max(18px,env(safe-area-inset-bottom,0px));font:400 .85rem 'Roboto',Arial,sans-serif;color:#8A93A3}
 @keyframes spDraw{to{stroke-dashoffset:0}}
 @keyframes spIn{to{opacity:1}}
 @keyframes spUp{to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#splash .hx,#splash .lt path{animation:none;stroke-dashoffset:0}#splash .dt,#splash h1,#splash p{animation:none;opacity:1;transform:none}}
+@keyframes spPop{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash .hx{animation:none;stroke-dashoffset:0}#splash .dt,#splash .wl,#splash h1 span,#splash p{animation:none;opacity:1;transform:none}}
 
 .otprow{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px}
 .otpdemo{display:block;margin-top:8px;padding:8px 10px;border:1px dashed var(--accent,#D4783A);border-radius:6px;background:#FBE9DB;color:#1E1B4B;font-family:'IBM Plex Sans',Arial,sans-serif;font-size: .9rem}
@@ -672,11 +673,13 @@ em,i,.ai,.serif,.think,.opt.explbtn .ltr{font-style:normal!important}
 .muted,.lead,.mcard p,.note{color:#3F3D63}
 </style>
 <div id="splash" role="dialog" aria-label="Welcome to PharmaSim"><div class="sbox">
-<svg viewBox="0 0 120 120" aria-hidden="true"><polygon class="hx" pathLength="1" points="60,6 106.8,33 106.8,87 60,114 13.2,87 13.2,33"/><g class="lt"><path pathLength="1" style="--d:.9s" d="M31 48 H37 A12 12 0 0 1 37 72 H31 Z"/><path pathLength="1" style="--d:1.15s" d="M54 48 L63 72 L72 48"/><path pathLength="1" style="--d:1.4s" d="M89 51.5 C89 46 77 46 77 53 C77 60 89 59 89 67 C89 74 77 74 77 68.5"/></g><circle class="dt" cx="60" cy="92" r="2.4"/></svg>
-<h1>Welcome to <i>PharmaSim</i></h1><p>A DVS creation</p></div><small>Tap anywhere to skip</small></div>
+<svg viewBox="0 0 120 120" aria-hidden="true"><polygon class="hx" pathLength="1" points="60,6 106.8,33 106.8,87 60,114 13.2,87 13.2,33"/><circle class="dt" cx="60" cy="60" r="7"/></svg>
+<span class="wl">Welcome to</span>
+<h1 aria-label="PharmaSim"><span style="--i:0">P</span><span style="--i:1">h</span><span style="--i:2">a</span><span style="--i:3">r</span><span style="--i:4">m</span><span style="--i:5">a</span><span style="--i:6">S</span><span style="--i:7">i</span><span style="--i:8">m</span></h1>
+<p>A DVS creation</p></div><small>Tap anywhere to skip</small></div>
 <script>(function(){var s=document.getElementById('splash');if(!s)return;var seen=false;try{seen=sessionStorage.getItem('pharmasim.splash')==='1';sessionStorage.setItem('pharmasim.splash','1');}catch(e){}
 if(seen){s.remove();return;}var done=false;function go(){if(done)return;done=true;s.classList.add('out');setTimeout(function(){if(s.parentNode)s.remove();},650);}
-s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true});setTimeout(go,4000);})();</script>
+s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true});setTimeout(go,5000);})();</script>
 
 
 <header class="top">
