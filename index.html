@@ -670,12 +670,31 @@ b,strong,.btn,.chip,nav a,.eyebrow,.lab,.mono{font-weight:700}
 em,i,.ai,.serif,.think,.opt.explbtn .ltr{font-style:normal!important}
 .btn,button,input,select,textarea{font-size:1rem}
 .muted,.lead,.mcard p,.note{color:#3F3D63}
+
+/* landing top strip: brand blue */
+.lhead{background:#2563EB;border-bottom:0;box-shadow:0 2px 14px rgba(30,27,75,.18);backdrop-filter:none}
+.lhead .brand,.lhead .brand *{color:#fff}
+.lnav button{color:rgba(255,255,255,.88)}.lnav button:hover{color:#fff;background:rgba(255,255,255,.12);border-radius:8px}
+.llog{color:#fff}.llog:hover{color:#fff;text-decoration:underline}
+.lhead .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+/* community + tour */
+.comlist{display:grid;gap:10px;margin-top:10px}
+.comrow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface)}
+.comrow span{display:grid;gap:2px;min-width:0;flex:1 1 220px}.comrow small{color:var(--muted)}
+.board li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px}
+.board li.me{background:var(--accent-soft);font-weight:700}
+#community textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);resize:vertical}
+#tour{position:fixed;inset:0;z-index:9000;background:rgba(30,27,75,.55);display:grid;place-items:center;padding:16px}
+.tourbox{background:#fff;border-radius:14px;max-width:460px;width:100%;padding:24px;display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.tourbox h2{font-size:1.5rem}.tourbox p{line-height:1.55}
+.tdots{display:flex;gap:6px}.tdots i{width:8px;height:8px;border-radius:50%;background:#D5DCE3}.tdots i.on{background:var(--pr);width:22px;border-radius:4px}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
 </style>
 <div id="splash" role="dialog" aria-label="Welcome to PharmaSim"><div class="sbox">
 <svg viewBox="0 0 120 120" aria-hidden="true"><polygon class="hx" pathLength="1" points="60,6 106.8,33 106.8,87 60,114 13.2,87 13.2,33"/><circle class="dt" cx="60" cy="60" r="7"/></svg>
 <span class="wl">Welcome to</span>
 <h1 aria-label="PharmaSim"><span style="--i:0">P</span><span style="--i:1">h</span><span style="--i:2">a</span><span style="--i:3">r</span><span style="--i:4">m</span><span style="--i:5">a</span><span style="--i:6">S</span><span style="--i:7">i</span><span style="--i:8">m</span></h1>
-<p>A DVS creation</p></div><small>Tap anywhere to skip</small></div>
+<p>Created by Digvijay Singh</p></div><small>Tap anywhere to skip</small></div>
 <script>(function(){var s=document.getElementById('splash');if(!s)return;var seen=false;try{seen=sessionStorage.getItem('pharmasim.splash')==='1';sessionStorage.setItem('pharmasim.splash','1');}catch(e){}
 if(seen){s.remove();return;}var done=false;function go(){if(done)return;done=true;s.classList.add('out');setTimeout(function(){if(s.parentNode)s.remove();},650);}
 s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true});setTimeout(go,5000);})();</script>
@@ -693,6 +712,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
         <a href="#revise" data-nav="revise">Revise</a>
         <a href="#progress" data-nav="progress">Progress</a>
         <a href="#learn" data-nav="topics">Learn</a>
+        <a href="#community" data-nav="community">Community</a>
       </nav>
     </div>
     <div class="stat"><a class="duepill" href="#revise">Due Today <b id="dueN">0</b></a><span class="mono acc" id="stk"></span><span class="mono mut" id="lh"></span><a class="avatar" id="avatar" href="#profile" aria-label="Your profile">S</a></div>
@@ -819,8 +839,8 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
         <div class="tabs" role="tablist" aria-label="Account"><button type="button" role="tab" data-mode="login" id="tabLogin">Log in</button><button type="button" role="tab" data-mode="register" id="tabReg">Register</button></div>
         <div><h2 id="ltitle" style="font-size:2rem">Welcome back</h2><p class="muted" id="lsub" style="margin-top:4px"></p></div>
         <div class="seg" role="group" aria-label="Account type" id="roleseg"><button type="button" data-role="student" aria-pressed="true">student</button><button type="button" data-role="faculty" aria-pressed="false">faculty</button></div>
-        <div class="field" id="namewrap"><label for="lname">Name</label><input id="lname" type="text" maxlength="24" placeholder="Riya" autocomplete="off"></div>
-        <div class="field"><label for="lemail">Email</label><input id="lemail" type="email" placeholder="riya@example.com" autocomplete="off"></div>
+        <div class="field" id="namewrap"><label for="lname">Name</label><input id="lname" type="text" maxlength="24" placeholder="UIOP PtRSU" autocomplete="off"></div>
+        <div class="field"><label for="lemail">Email</label><input id="lemail" type="email" placeholder="name@example.com" autocomplete="off"></div>
         <div class="field"><label for="lpw">Password</label><input id="lpw" type="password" placeholder="Not checked in the prototype" autocomplete="off"></div>
         <div class="field" id="codewrap"><label for="lcode">Class code <span class="muted">(optional)</span></label><input id="lcode" type="text" placeholder="e.g. BP5-2026"><small>Your faculty shares this so they can see class results.</small></div>
         <div class="field" id="otpwrap" hidden><label for="lotp">Verification code</label><input id="lotp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="6-digit code"><small id="otpinfo"></small><div class="otprow"><button type="button" class="link" id="otpresend">Resend code</button><button type="button" class="link" id="otpchange">Change email</button></div></div>
@@ -894,6 +914,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
   <section id="prep" aria-label="Exam preparation" hidden></section>
   <section id="soon" aria-label="Coming next" hidden></section>
 
+  <section id="community" aria-label="Community" hidden></section>
   <section id="faculty" aria-label="Faculty view" hidden><div id="facroot"></div></section>
 
   <section id="revise" aria-label="Revision" hidden></section>
@@ -928,7 +949,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
   <div class="fbrand"><a class="brand" href="#home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="22,12 17,20.7 7,20.7 2,12 7,3.3 17,3.3"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg><b>PharmaSim</b></a><p>A pharmacy training simulator. For training only. Not for use with real patients.</p></div>
   <div><h4>Train</h4><a href="#rx">Prescription reading</a><a href="#calc">Dose calculation</a><a href="#errors">Find the error</a><a href="#cases">Clinical cases</a></div>
   <div><h4>Practise</h4><a href="#counter">Dispensing counter</a><a href="#billing">Billing</a><a href="#exams">Mock exam</a><a href="#revise">Revision</a></div>
-  <div><h4>Project</h4><a href="#faculty">Faculty view</a><a href="#profile">Profile</a><a href="#" id="logout">Log out</a></div>
+  <div><h4>Project</h4><a href="#faculty">Faculty view</a><a href="#community">Community</a><a href="#profile">Profile</a><a href="#" id="retour">Take the tour</a><a href="#" id="logout">Log out</a></div>
   <p class="fnote">Team PharmaSim &middot; B.Pharm, University Institute of Pharmacy, Pt. Ravishankar Shukla University, Raipur &middot; Prototype. Sample data is always labelled.</p>
 </div></footer>
 <a class="rxpill" id="rxpill" href="#tutor" data-tutor><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><polygon points="22,12 17,20.7 7,20.7 2,12 7,3.3 17,3.3"/><circle cx="12" cy="12" r="2.6" fill="#7C3AED" stroke="none"/></svg><span><b style="font-family:var(--disp);font-weight:500">Rx</b> <i>Ask me before you look it up</i></span></a>
@@ -1897,10 +1918,10 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
   const S = { module: 'rx', cls: 'all', level: 'beginner', qs: [], i: 0, res: [], answered: false, active: false, t0: 0, timer: null, hint: false };
 
   /* ---------- routing ---------- */
-  const ROUTES = { welcome: 'welcome', learn: 'learn', register: 'login', profile: 'profile', login: 'login', onboarding: 'onboarding', home: 'home', topics: 'soon', cases: 'session', prep: 'prep', exams: 'exams', revise: 'revise', tutor: 'soon', train: 'train', rx: 'session', calc: 'session', counter: 'session', errors: 'session', billing: 'session', progress: 'progress', faculty: 'faculty', about: 'about' };
-  const NAVOF = { home: 'home', learn: 'topics', topics: 'topics', cases: 'cases', exams: 'exams', revise: 'revise', prep: 'home', profile: 'home', welcome: 'home', register: 'home', tutor: 'home', train: 'train', rx: 'train', calc: 'train', counter: 'train', errors: 'train', billing: 'train', progress: 'progress' };
+  const ROUTES = { welcome: 'welcome', learn: 'learn', register: 'login', profile: 'profile', login: 'login', onboarding: 'onboarding', home: 'home', topics: 'soon', cases: 'session', prep: 'prep', exams: 'exams', revise: 'revise', tutor: 'soon', train: 'train', rx: 'session', calc: 'session', counter: 'session', errors: 'session', billing: 'session', progress: 'progress', faculty: 'faculty', about: 'about', community: 'community' };
+  const NAVOF = { community: 'community', home: 'home', learn: 'topics', topics: 'topics', cases: 'cases', exams: 'exams', revise: 'revise', prep: 'home', profile: 'home', welcome: 'home', register: 'home', tutor: 'home', train: 'train', rx: 'train', calc: 'train', counter: 'train', errors: 'train', billing: 'train', progress: 'progress' };
   const ALIAS = { practice: 'train', dashboard: 'faculty', topics: 'learn' };
-  const PANELS = ['learn', 'prep', 'welcome', 'revise', 'exams', 'profile', 'login', 'onboarding', 'home', 'train', 'session', 'soon', 'progress', 'faculty', 'about'];
+  const PANELS = ['learn', 'prep', 'welcome', 'revise', 'exams', 'profile', 'login', 'onboarding', 'home', 'train', 'session', 'soon', 'progress', 'faculty', 'about', 'community'];
   const profile = () => store.get('pharmasim.profile', null);
   /* ---------- guest trial: 5 questions in total ---------- */
   const TRIAL_MAX = 5;
@@ -1971,13 +1992,15 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     else if (h === 'home') { renderHome(); assignBanner(); prepStrip(); trialStrip(); }
     else if (h === 'train') renderTrain();
     else if (h === 'progress') renderProgress();
-    else if (h === 'faculty') renderFaculty();
+    else if (h === 'faculty') renderFaculty('#facroot');
+    else if (h === 'community') renderCommunity();
     else if (cls) renderTopicSoon(cls);
     else if (panel === 'session') {
       S.module = h;
       if (!S.active) { showScreen('setup'); setupText(); syncSetup(); }
     } else if (panel === 'soon') renderSoon(h);
     window.scrollTo(0, 0);
+    if (h === 'home' || h === 'prep' || h === 'faculty' || h === 'community') maybeTour();
   }
   window.addEventListener('hashchange', route);
   document.addEventListener('click', e => {
@@ -2659,6 +2682,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     store.set('pharmasim.profile', { name: 'Guest', role: 'student', onboarded: true, guest: true, goal: 'Semester exam' });
     location.hash = '#home';
   });
+  $('#retour').addEventListener('click', e => { e.preventDefault(); tourStart(); });
   $('#logout').addEventListener('click', e => { e.preventDefault(); store.set('pharmasim.profile', null); location.hash = '#welcome'; route(); });
 
   /* ---------- public landing page ---------- */
@@ -3182,7 +3206,8 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
   const fmtD = t => new Date(t).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
   const ASSIGN_MODS = MODULES.filter(x => x.live);
 
-  function renderFaculty() {
+  function renderFaculty(root) {
+    FAC.root = root || '#facroot'; const FR = FAC.root;
     const rows = FAC.rows, act = rows.filter(r => r.rounds);
     const classMean = {};
     CLASSES.forEach(c => { classMean[c.id] = act.length ? Math.round(act.reduce((a, r) => a + r.m[c.id], 0) / act.length) : 0; });
@@ -3192,10 +3217,10 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     const p = profile() || {};
     const vis = rows.filter(r => FAC.filter === 'all' || r.status === FAC.filter).sort((a, b) => FAC.sort === 'acc' ? a.acc - b.acc : a.roll < b.roll ? -1 : 1);
     const dflt = new Date(Date.now() + 3 * DAY).toISOString().slice(0, 10);
-    $('#facroot').innerHTML =
-      '<div class="pagehead"><p class="lab">Faculty view</p><h1>See where the class is stuck, <em class="serif">before the exam does.</em></h1>' +
+    $(FR).innerHTML =
+      (FR === '#facroot' ? '<div class="pagehead"><p class="lab">Faculty view</p><h1>See where the class is stuck, <em class="serif">before the exam does.</em></h1>' +
       '<p class="lead">Results by skill, by drug class and by student, and one form to set the next practice set.</p></div>' +
-      '<div class="banner"><span><b>Sample class.</b> The 24 students below are made up to show the dashboard. Real class data needs shared storage, which is the next build after this prototype.</span></div>' +
+      '<div class="banner"><span><b>Sample class.</b> The 24 students below are made up to show the dashboard. Real class data needs shared storage, which is the next build after this prototype.</span></div>' : '') +
       '<div class="kpis fkp"><div><span>Students</span><b>' + rows.length + '</b></div><div><span>Active this week</span><b>' + (rows.length - inact) + '</b></div><div><span>Class average</span><b>' + avg + '%</b></div><div><span>Need help</span><b class="' + (help ? 'neg' : '') + '">' + help + '</b></div></div>' +
       '<div class="flag"><b>Suggested action:</b> ' + esc(weakest[0].name) + ' (' + classMean[weakest[0].id] + '%) and ' + esc(weakest[1].name) + ' (' + classMean[weakest[1].id] + '%) are the weakest classes. Assign a round on one of them below.</div>' +
       '<div class="revgrid" style="margin-top:18px"><div class="card"><h3>Class by drug class</h3><p class="muted" style="margin:4px 0 10px">Average mastery of students who have started.</p>' + CLASSES.map(c => bar(c.name, classMean[c.id])).join('') + '</div>' +
@@ -3224,8 +3249,8 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
       store.set('pharmasim.assign', a.slice(0, 5));
       $('#amsg').textContent = 'Assigned.'; drawAssigns();
     });
-    $$('#ffilter button').forEach(b => b.addEventListener('click', () => { FAC.filter = b.dataset.f; renderFaculty(); }));
-    $('#fsort').addEventListener('click', () => { FAC.sort = FAC.sort === 'acc' ? 'roll' : 'acc'; renderFaculty(); });
+    $$('#ffilter button').forEach(b => b.addEventListener('click', () => { FAC.filter = b.dataset.f; renderFaculty(FR); }));
+    $('#fsort').addEventListener('click', () => { FAC.sort = FAC.sort === 'acc' ? 'roll' : 'acc'; renderFaculty(FR); });
     $('#ccopy').addEventListener('click', () => {
       const t = $('#ccode').textContent, ok = () => { $('#cmsg').textContent = 'Copied.'; }, no = () => { $('#cmsg').textContent = 'Select the code and copy it.'; };
       try { navigator.clipboard.writeText(t).then(ok, no); } catch (e) { no(); }
@@ -3345,6 +3370,107 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
       c.drugs.map(d => '<div class="drugrow' + (focus && d[0].toLowerCase().indexOf(focus.toLowerCase()) >= 0 ? ' focus' : '') + '"><span class="mono mut">' + esc(d[1]) + '</span><b style="font-weight:500">' + esc(d[0]) + '</b></div>').join('') + '</div></div>';
     const fd = $('.drugrow.focus', el); if (fd) fd.scrollIntoView({ block: 'nearest' });
   }
+
+    /* ---------- Step 9: community + first-visit tour ---------- */
+  const COMM_SEED = [{ id: 'uip-ptrsu', name: 'University Institute of Pharmacy, PtRSU Raipur', course: 'B.Pharm', code: 'UIP-PTRSU', seed: true }];
+  const FAC_KEY = 'FAC-UIP';
+  const comms = () => { const c = store.get('pharmasim.communities', []); return COMM_SEED.concat(Array.isArray(c) ? c : []); };
+  const commOf = p => comms().filter(c => c.id === (p && p.community))[0] || null;
+  const posts = id => { const a = store.get('pharmasim.posts', []); return (Array.isArray(a) ? a : []).filter(x => x.c === id); };
+  const joinAs = id => { saveProfile(Object.assign({}, profile(), { community: id })); renderCommunity(); };
+  function renderCommunity() {
+    const el = $('#community'), p = profile(); if (!p) return;
+    const fac = p.role === 'faculty', c = commOf(p);
+    if (!c) {
+      if (p.guest) {
+        el.innerHTML = '<div class="pagehead"><p class="lab">Community</p><h1>Learn with your own college</h1><p class="lead">Communities connect students and faculty of one college. You need an account to join.</p></div><div class="card" style="display:grid;gap:12px;max-width:560px"><p>You are in trial mode. Register to join your college community.</p><div><a class="btn primary" href="#register" id="comreg">Register</a></div></div>';
+        $('#comreg').addEventListener('click', e => { e.preventDefault(); store.set('pharmasim.profile', null); location.hash = '#register'; route(); });
+        return;
+      }
+      const list = comms();
+      el.innerHTML = '<div class="pagehead"><p class="lab">Community</p><h1>' + (fac ? 'Open your class to PharmaSim' : 'Join your college community') + '</h1><p class="lead">' + (fac ? 'Join your college community with the faculty key, or start a new one. Students who join can be followed from your dashboard.' : 'Practise with your classmates, see what your faculty posts, and let them follow your progress.') + '</p></div>' +
+        '<div class="banner"><span><b>Prototype.</b> Communities are saved on this device only. Shared communities across phones need a server, which is the next build.</span></div>' +
+        '<div class="revgrid"><div class="card"><h3>Your college</h3><div class="comlist">' + list.map(x => '<div class="comrow"><span><b>' + esc(x.name) + '</b><small>' + esc(x.course) + ' &middot; code ' + esc(x.code) + '</small></span><button type="button" class="btn primary" data-join="' + esc(x.id) + '">' + (fac ? 'Join as faculty' : 'Join') + '</button></div>').join('') + '</div>' +
+        (fac ? '<div class="field" style="margin-top:12px"><label for="fkey">Faculty key</label><input id="fkey" type="text" placeholder="e.g. FAC-UIP" autocomplete="off"><small>Prototype key for the demo: ' + FAC_KEY + '. A real build checks faculty against the college before they can join.</small></div>' : '') +
+        '<p class="warn" id="commsg" role="alert" hidden></p></div>' +
+        '<div class="card"><h3>' + (fac ? 'Start a new community' : 'Have a community code?') + '</h3>' + (fac ?
+          '<form id="cnew" class="aform" style="grid-template-columns:1fr"><div class="field"><label for="cname">College</label><input id="cname" type="text" maxlength="60" placeholder="College or institute name"></div><div class="field"><label for="ccourse">Course</label><input id="ccourse" type="text" maxlength="30" value="B.Pharm"></div><div class="afoot"><button class="btn primary" type="submit">Create community</button></div></form>' :
+          '<form id="ccodef" class="aform" style="grid-template-columns:1fr"><div class="field"><label for="ccodein">Code from your faculty</label><input id="ccodein" type="text" maxlength="20" placeholder="e.g. UIP-PTRSU" autocomplete="off"></div><div class="afoot"><button class="btn primary" type="submit">Join with code</button></div></form>') + '</div></div>';
+      const msg = t => { const m = $('#commsg'); m.textContent = t; m.hidden = false; };
+      $$('[data-join]').forEach(b => b.addEventListener('click', () => {
+        if (fac && ($('#fkey').value.trim().toUpperCase() !== FAC_KEY)) { msg('Enter the faculty key to join as faculty.'); return; }
+        joinAs(b.dataset.join);
+      }));
+      const nf = $('#cnew');
+      if (nf) nf.addEventListener('submit', e => {
+        e.preventDefault(); const nm = $('#cname').value.trim(); if (nm.length < 3) { msg('Enter the college name.'); return; }
+        const code = (nm.split(/\s+/).filter(w => /^[A-Za-z]/.test(w)).map(w => w[0]).join('').toUpperCase().slice(0, 5) || 'COM') + '-' + String(Math.floor(1000 + Math.random() * 9000));
+        const all = store.get('pharmasim.communities', []); const id = 'c' + Date.now();
+        all.push({ id: id, name: nm, course: $('#ccourse').value.trim() || 'B.Pharm', code: code, by: p.name }); store.set('pharmasim.communities', all); joinAs(id);
+      });
+      const cf = $('#ccodef');
+      if (cf) cf.addEventListener('submit', e => {
+        e.preventDefault(); const v = $('#ccodein').value.trim().toUpperCase(); const f = comms().filter(x => x.code.toUpperCase() === v)[0];
+        if (!f) { msg('No community with this code on this device. Check the code with your faculty.'); return; } joinAs(f.id);
+      });
+      return;
+    }
+    const st = stats(), acc = st.tot ? Math.round(st.cor / st.tot * 100) : null;
+    const head = '<div class="pagehead"><p class="lab">Community &middot; ' + (fac ? 'faculty' : 'student') + '</p><h1>' + esc(c.name) + '</h1><p class="lead">' + esc(c.course) + ' &middot; Community code <b class="mono">' + esc(c.code) + '</b></p></div>';
+    const ps = posts(c.id);
+    const postHtml = '<div class="card"><h3>Announcements</h3>' + (ps.length ? '<ul class="plainlist">' + ps.map((x, i) => '<li><b>' + esc(x.by) + '</b> <span class="muted">' + fmtD(x.ts) + '</span><br>' + esc(x.t) + (fac ? ' <button type="button" class="link" data-delpost="' + x.ts + '">Delete</button>' : '') + '</li>').join('') + '</ul>' : '<p class="muted">' + (fac ? 'Nothing posted yet. Post a notice below.' : 'No announcements from your faculty yet.') + '</p>') + '</div>';
+    if (fac) {
+      el.innerHTML = head + '<div class="banner"><span><b>Sample class.</b> The students below are made up. In the real build, every student who joins <b>' + esc(c.name) + '</b> appears here with their own results.</span></div>' +
+        '<div class="revgrid">' + postHtml + '<div class="card"><h3>Post to your students</h3><form id="pform"><div class="field"><label for="ptext">Message</label><textarea id="ptext" rows="3" maxlength="280" placeholder="e.g. Finish the ACE inhibitor set before Thursday."></textarea></div><div class="afoot" style="margin-top:10px"><button class="btn primary" type="submit">Post</button></div></form></div></div>' +
+        '<div id="comfac" style="margin-top:22px"></div><div style="margin-top:18px"><button type="button" class="btn" id="leavecom">Leave community</button></div>';
+      renderFaculty('#comfac');
+      $('#pform').addEventListener('submit', e => { e.preventDefault(); const t = $('#ptext').value.trim(); if (!t) return; const a = store.get('pharmasim.posts', []); a.unshift({ c: c.id, t: t, ts: Date.now(), by: p.name || 'Faculty' }); store.set('pharmasim.posts', a.slice(0, 30)); renderCommunity(); });
+      $$('[data-delpost]').forEach(b => b.addEventListener('click', () => { store.set('pharmasim.posts', store.get('pharmasim.posts', []).filter(x => String(x.ts) !== b.dataset.delpost)); renderCommunity(); }));
+    } else {
+      const act = FAC.rows.filter(r => r.rounds), mine = acc === null ? null : acc;
+      const board = act.map(r => ({ n: r.roll, a: r.acc })).concat(mine === null ? [] : [{ n: (p.name || 'You') + ' (you)', a: mine, me: true }]).sort((x, y) => y.a - x.a);
+      const rank = mine === null ? null : board.findIndex(x => x.me) + 1;
+      const as = assigns();
+      el.innerHTML = head + '<div class="banner"><span><b>Sample classmates.</b> Other students on the board are made up to show how it works. Real classmates appear once communities are stored on a server.</span></div>' +
+        '<div class="kpis"><div><span>Your accuracy</span><b>' + (mine === null ? '-' : mine + '%') + '</b></div><div><span>Rounds</span><b>' + st.sessions + '</b></div><div><span>Your rank</span><b>' + (rank ? '#' + rank + ' of ' + board.length : '-') + '</b></div></div>' +
+        (as.length ? '<div class="card" style="margin-bottom:18px"><h3>Set by your faculty</h3><ul class="act">' + as.slice(0, 3).map(x => '<li><span><b>' + esc(MOD[x.mod].name) + '</b> &middot; ' + esc(x.cls === 'all' ? 'all classes' : clsShort(x.cls)) + ' &middot; ' + esc(x.level) + '<small>Due ' + fmtD(x.due) + '</small></span><a class="btn primary" href="#' + x.mod + '">Start</a></li>').join('') + '</ul></div>' : '') +
+        '<div class="revgrid">' + postHtml + '<div class="card"><h3>Class leaderboard</h3><ol class="plainlist board">' + board.slice(0, 8).map(x => '<li class="' + (x.me ? 'me' : '') + '"><span>' + esc(x.n) + '</span><b class="mono">' + x.a + '%</b></li>').join('') + '</ol>' + (mine === null ? '<p class="muted" style="margin-top:8px">Finish a round to join the board.</p>' : '') + '</div></div>' +
+        '<div class="card" style="margin-top:18px"><h3>What your faculty can see</h3><p class="muted" style="margin:4px 0 8px">Your accuracy, number of rounds, weakest drug class and when you last practised. Not your individual answers.</p><button type="button" class="btn" id="leavecom">Leave community</button></div>';
+    }
+    $('#leavecom').addEventListener('click', () => { const q = Object.assign({}, profile()); delete q.community; saveProfile(q); renderCommunity(); });
+  }
+
+  /* first-visit tour */
+  const TOUR_S = [
+    ['Welcome to PharmaSim', 'A training simulator for pharmacy students. You practise the work, you do not just read about it. This takes 30 seconds, and you can skip it.'],
+    ['Practise', 'Read handwritten prescriptions, calculate doses, find errors, run the dispensing counter and bill medicines. Every answer is explained.'],
+    ['Cases and exams', 'Pick the right drug class for a patient chart, then sit a timed mock exam to test yourself.'],
+    ['Revise', 'Every question you miss comes back as a flashcard on a spaced schedule, so mistakes do not repeat.'],
+    ['Learn', 'Short notes on each drug class are one tap away from any explanation. Training stays first, notes are the extra.'],
+    ['Community', 'Join your college community so your faculty can follow your progress and set practice for the class.']
+  ];
+  const TOUR_F = [
+    ['Welcome, faculty', 'PharmaSim shows where your class is stuck before the exam does. This takes 20 seconds.'],
+    ['Community', 'Join or start your college community. Students who join appear on your dashboard.'],
+    ['Class dashboard', 'See accuracy by drug class and by skill, the most missed ideas, and which students need help.'],
+    ['Set practice', 'Assign a practice set with a due date. Students see it on their Home screen.']
+  ];
+  let tourI = 0;
+  function tourSteps() { const p = profile(); return p && p.role === 'faculty' ? TOUR_F : TOUR_S; }
+  function tourClose() { const t = $('#tour'); if (t) t.remove(); store.set('pharmasim.tour', 1); }
+  function tourShow() {
+    let t = $('#tour'); const s = tourSteps(), d = s[tourI], last = tourI === s.length - 1;
+    if (!t) { t = document.createElement('div'); t.id = 'tour'; t.setAttribute('role', 'dialog'); t.setAttribute('aria-modal', 'true'); t.setAttribute('aria-label', 'Quick tour'); document.body.appendChild(t); }
+    t.innerHTML = '<div class="tourbox"><p class="lab">Step ' + (tourI + 1) + ' of ' + s.length + '</p><h2>' + esc(d[0]) + '</h2><p>' + esc(d[1]) + '</p><div class="tdots">' + s.map((x, i) => '<i class="' + (i === tourI ? 'on' : '') + '"></i>').join('') + '</div>' +
+      '<div class="trow"><button type="button" class="link" id="tskip">' + (last ? 'Close' : 'Skip tour') + '</button><span>' + (tourI ? '<button type="button" class="btn" id="tback">Back</button> ' : '') + '<button type="button" class="btn primary" id="tnext">' + (last ? 'Start' : 'Next') + '</button></span></div></div>';
+    $('#tskip').addEventListener('click', tourClose);
+    $('#tnext').addEventListener('click', () => { if (last) tourClose(); else { tourI++; tourShow(); } });
+    const b = $('#tback'); if (b) b.addEventListener('click', () => { tourI--; tourShow(); });
+    $('#tnext').focus();
+  }
+  function tourStart() { tourI = 0; tourShow(); }
+  function maybeTour() { if (profile() && !store.get('pharmasim.tour', 0) && !$('#tour')) setTimeout(tourStart, 350); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#tour')) tourClose(); });
 
 
   route();
