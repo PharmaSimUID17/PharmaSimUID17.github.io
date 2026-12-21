@@ -840,7 +840,9 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
         <div><h2 id="ltitle" style="font-size:2rem">Welcome back</h2><p class="muted" id="lsub" style="margin-top:4px"></p></div>
         <div class="seg" role="group" aria-label="Account type" id="roleseg"><button type="button" data-role="student" aria-pressed="true">student</button><button type="button" data-role="faculty" aria-pressed="false">faculty</button></div>
         <div class="field" id="namewrap"><label for="lname">Name</label><input id="lname" type="text" maxlength="24" placeholder="UIOP PtRSU" autocomplete="off"></div>
-        <div class="field"><label for="lemail">Email</label><input id="lemail" type="email" placeholder="name@example.com" autocomplete="off"></div>
+        <div class="seg" id="methodseg" hidden role="group" aria-label="Verify with"><button type="button" data-method="email" aria-pressed="true">Email</button><button type="button" data-method="mobile" aria-pressed="false">Mobile number</button></div>
+        <div class="field" id="phonewrap" hidden><label for="lphone">Mobile number</label><input id="lphone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="off"><small>Indian numbers only for now (+91).</small></div>
+        <div class="field" id="emailwrap"><label for="lemail">Email</label><input id="lemail" type="email" placeholder="name@example.com" autocomplete="off"></div>
         <div class="field"><label for="lpw">Password</label><input id="lpw" type="password" placeholder="Not checked in the prototype" autocomplete="off"></div>
         <div class="field" id="codewrap"><label for="lcode">Class code <span class="muted">(optional)</span></label><input id="lcode" type="text" placeholder="e.g. BP5-2026"><small>Your faculty shares this so they can see class results.</small></div>
         <div class="field" id="otpwrap" hidden><label for="lotp">Verification code</label><input id="lotp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="6-digit code"><small id="otpinfo"></small><div class="otprow"><button type="button" class="link" id="otpresend">Resend code</button><button type="button" class="link" id="otpchange">Change email</button></div></div>
@@ -2593,29 +2595,39 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     const reg = L.mode === 'register';
     $('#tabLogin').setAttribute('aria-selected', String(!reg)); $('#tabReg').setAttribute('aria-selected', String(reg));
     $('#ltitle').textContent = reg ? 'Create your account' : 'Welcome back';
-    $('#lsub').textContent = reg ? 'It takes a minute. Students then pick a goal and year.' : 'Log in with the email you registered with on this device.';
+    $('#lsub').textContent = reg ? 'It takes a minute. Students then pick a goal and year.' : 'Log in with the email or 10-digit number you registered with on this device.';
     $('#lgo').textContent = reg ? 'Create account' : 'Log in';
     $('#roleseg').hidden = !reg; $('#namewrap').hidden = !reg;
     $('#codewrap').hidden = !(reg && L.role === 'student');
     $$('#loginform [data-role]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.role === L.role)));
     $('#lmsg').hidden = true;
+    if (typeof methodUi === 'function') methodUi();
     if (typeof OT !== 'undefined' && OT.stage && !reg) otpReset2();
     else if (typeof OT !== 'undefined' && !OT.stage) { $('#otpwrap').hidden = true; $('#lgo').textContent = reg ? 'Send verification code' : 'Log in'; $('#lpw').closest('.field').hidden = false; }
   }
   function otpReset2() { OT.stage = false; clearInterval(OT.timer); $('#lemail').readOnly = false; $('#otpwrap').hidden = true; $('#lpw').closest('.field').hidden = false; }
   $$('#loginform [data-role]').forEach(b => b.addEventListener('click', () => { L.role = b.dataset.role; renderLogin(); }));
   $$('#loginform [data-mode]').forEach(b => b.addEventListener('click', () => { location.hash = '#' + b.dataset.mode; }));
+  function methodUi() {
+    const reg = L.mode === 'register', mb = MTH.m === 'mobile';
+    $('#methodseg').hidden = !reg || OT.stage;
+    $$('#methodseg [data-method]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.method === MTH.m)));
+    $('#phonewrap').hidden = !(reg && mb); $('#emailwrap').hidden = reg && mb;
+  }
+  $$('#methodseg [data-method]').forEach(b => b.addEventListener('click', () => { MTH.m = b.dataset.method; methodUi(); }));
   const lmsg = t => { const e = $('#lmsg'); e.textContent = t; e.hidden = false; };
   /* ---------- email OTP ----------
      Real mode: fill OTP_CONFIG with a Supabase project (URL + public anon key). The code is then emailed by Supabase.
      Demo mode (config empty): the code is shown on screen and no email is sent. Labelled on the page. */
-  const OTP_CONFIG = { supabaseUrl: '', anonKey: '' };
+  const OTP_CONFIG = { supabaseUrl: 'https://xskrkgclztqezuekvlfk.supabase.co', anonKey: 'sb_publishable_s8zGzJXiSokmwHqiCm6Sxg_69gvvLft' };
+  const MTH = { m: 'email' };
   const OT = { stage: false, email: '', code: '', exp: 0, tries: 0, sentAt: 0, timer: null };
   const otpReal = () => !!(OTP_CONFIG.supabaseUrl && OTP_CONFIG.anonKey);
   const otpHead = () => ({ 'Content-Type': 'application/json', apikey: OTP_CONFIG.anonKey });
   async function otpSend(email) {
+    const mob = MTH.m === 'mobile';
     if (otpReal()) {
-      const r = await fetch(OTP_CONFIG.supabaseUrl.replace(/\/$/, '') + '/auth/v1/otp', { method: 'POST', headers: otpHead(), body: JSON.stringify({ email: email, create_user: true }) });
+      const r = await fetch(OTP_CONFIG.supabaseUrl.replace(/\/$/, '') + '/auth/v1/otp', { method: 'POST', headers: otpHead(), body: JSON.stringify(mob ? { phone: email, create_user: true } : { email: email, create_user: true }) });
       if (!r.ok) { let m = ''; try { m = (await r.json()).msg || ''; } catch (e) { /* ignore */ } throw new Error(m || 'Could not send the code. Try again in a minute.'); }
     } else {
       OT.code = String(Math.floor(100000 + Math.random() * 900000)); OT.exp = Date.now() + 5 * 60000;
@@ -2623,8 +2635,9 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     OT.sentAt = Date.now(); OT.tries = 0;
   }
   async function otpCheck(email, code) {
+    const mob = MTH.m === 'mobile';
     if (otpReal()) {
-      const r = await fetch(OTP_CONFIG.supabaseUrl.replace(/\/$/, '') + '/auth/v1/verify', { method: 'POST', headers: otpHead(), body: JSON.stringify({ type: 'email', email: email, token: code }) });
+      const r = await fetch(OTP_CONFIG.supabaseUrl.replace(/\/$/, '') + '/auth/v1/verify', { method: 'POST', headers: otpHead(), body: JSON.stringify(mob ? { type: 'sms', phone: email, token: code } : { type: 'email', email: email, token: code }) });
       return r.ok;
     }
     return Date.now() < OT.exp && code === OT.code;
@@ -2632,11 +2645,13 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
   function otpUi() {
     $('#otpwrap').hidden = !OT.stage;
     ['#namewrap', '#roleseg'].forEach(q => { if (OT.stage) $(q).hidden = true; });
-    $('#lemail').readOnly = OT.stage; $('#lpw').closest('.field').hidden = OT.stage; $('#codewrap').hidden = OT.stage || L.role !== 'student';
+    $('#lemail').readOnly = OT.stage; $('#lphone').readOnly = OT.stage; $('#lpw').closest('.field').hidden = OT.stage; $('#codewrap').hidden = OT.stage || L.role !== 'student';
     $('#lgo').textContent = OT.stage ? 'Verify and create account' : (L.mode === 'register' ? 'Send verification code' : 'Log in');
+    methodUi();
     if (!OT.stage) return;
-    $('#otpinfo').innerHTML = otpReal() ? 'We emailed a code to <b>' + esc(OT.email) + '</b>. It may take a minute. Check spam too.'
-      : 'We sent a code to <b>' + esc(OT.email) + '</b>.<span class="otpdemo" id="otpdemo">Demo mode: no email is sent. Your code is ' + esc(OT.code) + '</span>';
+    const mb = MTH.m === 'mobile';
+    $('#otpinfo').innerHTML = otpReal() ? (mb ? 'We sent an SMS with a code to <b>' + esc(OT.email) + '</b>. It may take a minute.' : 'We emailed a code to <b>' + esc(OT.email) + '</b>. It may take a minute. Check spam too.')
+      : 'We sent a code to <b>' + esc(OT.email) + '</b>.<span class="otpdemo" id="otpdemo">Demo mode: no ' + (mb ? 'SMS' : 'email') + ' is sent. Your code is ' + esc(OT.code) + '</span>';
     clearInterval(OT.timer);
     const tick = () => { const w = Math.max(0, 30 - Math.floor((Date.now() - OT.sentAt) / 1000)); const b = $('#otpresend'); b.disabled = w > 0; b.textContent = w > 0 ? 'Resend code in ' + w + 's' : 'Resend code'; if (!w) clearInterval(OT.timer); };
     tick(); OT.timer = setInterval(tick, 500);
@@ -2648,11 +2663,16 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
   });
   $('#loginform').addEventListener('submit', async e => {
     e.preventDefault();
-    const email = $('#lemail').value.trim().toLowerCase();
-    if (!/^\S+@\S+\.\S+$/.test(email)) { lmsg('Enter a valid email address.'); return; }
+    const reg0 = L.mode === 'register', mob0 = reg0 && MTH.m === 'mobile';
+    let email = mob0 ? $('#lphone').value.replace(/\D/g, '') : $('#lemail').value.trim().toLowerCase();
+    const asPhone = !reg0 && /^\d{10}$/.test(email);
+    if (mob0 || asPhone) {
+      if (!/^[6-9]\d{9}$/.test(email)) { lmsg('Enter a valid 10-digit Indian mobile number.'); return; }
+      email = '+91' + email;
+    } else if (!/^\S+@\S+\.\S+$/.test(email)) { lmsg('Enter a valid email address.'); return; }
     const acc = accounts()[email];
     if (L.mode === 'register') {
-      if (acc) { lmsg('This email is already registered on this device. Use Log in.'); return; }
+      if (acc) { lmsg('This ' + (mob0 ? 'number' : 'email') + ' is already registered on this device. Use Log in.'); return; }
       if (!OT.stage) {
         $('#lgo').disabled = true;
         try { OT.email = email; await otpSend(email); OT.stage = true; $('#lmsg').hidden = true; otpUi(); $('#lotp').focus(); }
@@ -2660,20 +2680,20 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
         $('#lgo').disabled = false; return;
       }
       const code = $('#lotp').value.replace(/\s/g, '');
-      if (!/^\d{6,8}$/.test(code)) { lmsg('Enter the 6-digit code from the email.'); return; }
+      if (!/^\d{6,8}$/.test(code)) { lmsg('Enter the 6-digit code you received.'); return; }
       if (OT.tries >= 5) { lmsg('Too many wrong attempts. Resend a new code.'); return; }
       $('#lgo').disabled = true;
       let ok = false; try { ok = await otpCheck(email, code); } catch (er) { ok = false; }
       $('#lgo').disabled = false;
       if (!ok) { OT.tries++; lmsg(OT.tries >= 5 ? 'Too many wrong attempts. Resend a new code.' : 'That code is not right or has expired. ' + (5 - OT.tries) + ' attempts left.'); return; }
-      let name = $('#lname').value.trim() || email.split('@')[0];
+      let name = $('#lname').value.trim() || (mob0 ? 'Student' : email.split('@')[0]);
       name = name.slice(0, 24);
       const role = L.role, cd = $('#lcode').value.trim();
       otpReset();
-      saveProfile({ name: name, email: email, role: role, code: cd, onboarded: role === 'faculty', verified: true });
+      saveProfile({ name: name, email: email, phone: mob0 ? email : '', role: role, code: cd, onboarded: role === 'faculty', verified: true });
       location.hash = role === 'faculty' ? '#faculty' : '#onboarding';
     } else {
-      if (!acc) { lmsg('No account for this email on this device. Register first, or continue as a guest.'); return; }
+      if (!acc) { lmsg('No account for this email or number on this device. Register first, or continue as a guest.'); return; }
       saveProfile(acc);
       location.hash = acc.role === 'faculty' ? '#faculty' : (acc.onboarded ? '#home' : '#onboarding');
     }
@@ -3393,9 +3413,9 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
         '<div class="revgrid"><div class="card"><h3>Your college</h3><div class="comlist">' + list.map(x => '<div class="comrow"><span><b>' + esc(x.name) + '</b><small>' + esc(x.course) + ' &middot; code ' + esc(x.code) + '</small></span><button type="button" class="btn primary" data-join="' + esc(x.id) + '">' + (fac ? 'Join as faculty' : 'Join') + '</button></div>').join('') + '</div>' +
         (fac ? '<div class="field" style="margin-top:12px"><label for="fkey">Faculty key</label><input id="fkey" type="text" placeholder="e.g. FAC-UIP" autocomplete="off"><small>Prototype key for the demo: ' + FAC_KEY + '. A real build checks faculty against the college before they can join.</small></div>' : '') +
         '<p class="warn" id="commsg" role="alert" hidden></p></div>' +
-        '<div class="card"><h3>' + (fac ? 'Start a new community' : 'Have a community code?') + '</h3>' + (fac ?
-          '<form id="cnew" class="aform" style="grid-template-columns:1fr"><div class="field"><label for="cname">College</label><input id="cname" type="text" maxlength="60" placeholder="College or institute name"></div><div class="field"><label for="ccourse">Course</label><input id="ccourse" type="text" maxlength="30" value="B.Pharm"></div><div class="afoot"><button class="btn primary" type="submit">Create community</button></div></form>' :
-          '<form id="ccodef" class="aform" style="grid-template-columns:1fr"><div class="field"><label for="ccodein">Code from your faculty</label><input id="ccodein" type="text" maxlength="20" placeholder="e.g. UIP-PTRSU" autocomplete="off"></div><div class="afoot"><button class="btn primary" type="submit">Join with code</button></div></form>') + '</div></div>';
+        '<div style="display:grid;gap:18px;align-content:start">' +
+        (fac ? '' : '<div class="card"><h3>Have a community code?</h3><form id="ccodef" class="aform" style="grid-template-columns:1fr"><div class="field"><label for="ccodein">Code from your faculty</label><input id="ccodein" type="text" maxlength="20" placeholder="e.g. UIP-PTRSU" autocomplete="off"></div><div class="afoot"><button class="btn primary" type="submit">Join with code</button></div></form></div>') +
+        '<div class="card"><h3>Create a community</h3><p class="muted" style="margin:0">Not listed? Create one for your college or class. You get a code to share with classmates and faculty.</p><form id="cnew" class="aform" style="grid-template-columns:1fr"><div class="field"><label for="cname">College or class name</label><input id="cname" type="text" maxlength="60" placeholder="e.g. B.Pharm Semester V, your college"></div><div class="field"><label for="ccourse">Course</label><input id="ccourse" type="text" maxlength="30" value="B.Pharm"></div><div class="afoot"><button class="btn primary" type="submit">Create community</button></div></form></div></div></div>';
       const msg = t => { const m = $('#commsg'); m.textContent = t; m.hidden = false; };
       $$('[data-join]').forEach(b => b.addEventListener('click', () => {
         if (fac && ($('#fkey').value.trim().toUpperCase() !== FAC_KEY)) { msg('Enter the faculty key to join as faculty.'); return; }
