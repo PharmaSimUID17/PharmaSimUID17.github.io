@@ -2633,7 +2633,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
   const pwScore = p => Math.min(4, (p.length >= 8 ? 1 : 0) + (p.length >= 12 ? 1 : 0) + (/[a-z]/.test(p) && /[A-Z]/.test(p) ? 1 : 0) + (/\d/.test(p) ? 1 : 0) + (/[^A-Za-z0-9]/.test(p) ? 1 : 0));
   const pwOk = p => p.length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p);
   const lmsg = t => { const e = $('#lmsg'); e.textContent = t; e.hidden = false; };
-  const OTP_CONFIG = { supabaseUrl: 'https://xskrkgclztqezuekvlfk.supabase.co', anonKey: 'sb_publishable_s8zGzJXiSokmwHqiCm6Sxg_69gvvLft' };
+  const OTP_CONFIG = { supabaseUrl: 'https://xskrkgclztqezuekvlfk.supabase.co', anonKey: 'sb_publishable_s8zGzJXiSokmwHqiCm6Sxg_69gvvLft', phoneEnabled: false };
   const otpReal = () => !!(OTP_CONFIG.supabaseUrl && OTP_CONFIG.anonKey);
   const SB = p => OTP_CONFIG.supabaseUrl.replace(/\/$/, '') + p;
   const otpHead = tok => { const h = { 'Content-Type': 'application/json', apikey: OTP_CONFIG.anonKey }; if (tok) h.Authorization = 'Bearer ' + tok; return h; };
@@ -2644,7 +2644,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
       const body = mob ? { phone: contact, create_user: create } : { email: contact, create_user: create };
       if (meta) body.data = meta;
       let r; try { r = await fetch(SB('/auth/v1/otp'), { method: 'POST', headers: otpHead(), body: JSON.stringify(body) }); } catch (e) { throw new Error('Could not reach the server. Open pharmasimuid17.github.io in your browser and check your internet.'); }
-      if (!r.ok) { const t = await errText(r, ''); throw new Error(/signups not allowed|not found/i.test(t) ? 'No account found for this ' + (mob ? 'number' : 'email') + '. Register first.' : (t || 'Could not send the code. Try again in a minute.')); }
+      if (!r.ok) { const t = await errText(r, ''); throw new Error(/unsupported phone provider|sms/i.test(t) ? 'Mobile number verification is not switched on yet. Please use Email for now.' : /signups not allowed|not found/i.test(t) ? 'No account found for this ' + (mob ? 'number' : 'email') + '. Register first.' : (t || 'Could not send the code. Try again in a minute.')); }
     } else {
       OT.code = String(Math.floor(100000 + Math.random() * 900000)); OT.exp = Date.now() + 5 * 60000;
     }
@@ -2673,6 +2673,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     $$('#lsteps li').forEach((li, i) => { li.className = i + 1 < s ? 'done' : i + 1 === s ? 'on' : ''; });
     $('#roleseg').hidden = !(reg && s === 1); $('#namewrap').hidden = !(reg && s === 1);
     $('#methodseg').hidden = s !== 1;
+    $('#methodseg [data-method=mobile]').textContent = otpReal() && !OTP_CONFIG.phoneEnabled ? 'Mobile number (soon)' : 'Mobile number';
     $$('#methodseg [data-method]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.method === MTH.m)));
     $('#phonewrap').hidden = !(s === 1 && mb); $('#emailwrap').hidden = !(s === 1 && !mb);
     $('#lpwwrap').hidden = !(lg && s === 1);
@@ -2715,7 +2716,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     const m = L.mode, s = L.step, lgo = $('#lgo');
     if (s === 1) {
       let key = MTH.m === 'mobile' ? $('#lphone').value.replace(/\D/g, '') : $('#lemail').value.trim().toLowerCase();
-      if (MTH.m === 'mobile') { if (!/^[6-9]\d{9}$/.test(key)) { lmsg('Enter a valid 10-digit Indian mobile number.'); return; } key = '+91' + key; }
+      if (MTH.m === 'mobile') { if (otpReal() && !OTP_CONFIG.phoneEnabled) { lmsg('Mobile number verification is not switched on yet. Please use Email for now.'); return; } if (!/^[6-9]\d{9}$/.test(key)) { lmsg('Enter a valid 10-digit Indian mobile number.'); return; } key = '+91' + key; }
       else if (!/^\S+@\S+\.\S+$/.test(key)) { lmsg('Enter a valid email address.'); return; }
       const acc = accounts()[key];
       if (m === 'login') {
