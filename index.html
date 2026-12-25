@@ -689,6 +689,30 @@ em,i,.ai,.serif,.think,.opt.explbtn .ltr{font-style:normal!important}
 .tourbox h2{font-size:1.5rem}.tourbox p{line-height:1.55}
 .tdots{display:flex;gap:6px}.tdots i{width:8px;height:8px;border-radius:50%;background:#D5DCE3}.tdots i.on{background:var(--pr);width:22px;border-radius:4px}
 .trow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+
+.dangercard{border-color:#DC2626}.dangercard h3{color:#DC2626}
+.delopts{display:grid;gap:8px;margin-top:6px}.delopt{display:flex;gap:10px;align-items:center;font-size:1rem;cursor:pointer}.delopt input{width:18px;height:18px;accent-color:#2563EB}
+.field textarea{font:400 1rem var(--body);padding:12px 14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%;border-radius:4px;resize:vertical}
+.field textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.dangerbtn{background:#DC2626!important;border-color:#DC2626!important;color:#fff!important}
+
+.lsteps{display:flex;gap:6px;list-style:none;margin:0;padding:0;counter-reset:st}
+.lsteps li{flex:1;counter-increment:st;display:flex;align-items:center;gap:8px;font:600 .88rem var(--body);color:var(--muted);padding-top:8px;border-top:3px solid var(--line)}
+.lsteps li::before{content:counter(st);width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--line);color:var(--ink);font-size:.78rem}
+.lsteps li.on{color:var(--ink);border-top-color:#2563EB}.lsteps li.on::before{background:#2563EB;color:#fff}
+.lsteps li.done{color:var(--ink);border-top-color:#3A8AAA}.lsteps li.done::before{content:"\2713";background:#3A8AAA;color:#fff}
+.pwbox{position:relative;display:flex}.pwbox input{width:100%;padding-right:72px}
+.pwshow{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;color:#2563EB;font:600 .88rem var(--body);padding:10px;cursor:pointer}
+.pwmeter{display:flex;gap:4px}.pwmeter i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.pwmeter[data-s="1"] i:nth-child(1){background:#DC2626}.pwmeter[data-s="2"] i:nth-child(-n+2){background:#D4783A}.pwmeter[data-s="3"] i:nth-child(-n+3){background:#3A8AAA}.pwmeter[data-s="4"] i{background:#2563EB}
+#loginform [hidden]{display:none!important}
+
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.plan{position:relative;display:flex;flex-direction:column;gap:10px}
+.plan.hot{border-color:#2563EB;box-shadow:0 6px 24px rgba(37,99,235,.12)}.plan.mine{outline:3px solid #3A8AAA}
+.planbadge{position:absolute;top:-12px;left:16px;background:#D4783A;color:#1E1B4B;font:700 .78rem var(--body);padding:4px 12px;border-radius:999px}
+.planprice b{font:700 1.9rem var(--disp)}.planprice small{display:block;color:var(--muted);font-size:.85rem}
+.planlist{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px;flex:1}.planlist li{padding-left:22px;position:relative;line-height:1.4}.planlist li::before{content:"\2713";position:absolute;left:0;color:#3A8AAA;font-weight:700}
 </style>
 <div id="splash" role="dialog" aria-label="Welcome to PharmaSim"><div class="sbox">
 <svg viewBox="0 0 120 120" aria-hidden="true"><polygon class="hx" pathLength="1" points="60,6 106.8,33 106.8,87 60,114 13.2,87 13.2,33"/><circle class="dt" cx="60" cy="60" r="7"/></svg>
@@ -713,6 +737,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
         <a href="#progress" data-nav="progress">Progress</a>
         <a href="#learn" data-nav="topics">Learn</a>
         <a href="#community" data-nav="community">Community</a>
+        <a href="#premium" data-nav="premium">Premium</a>
       </nav>
     </div>
     <div class="stat"><a class="duepill" href="#revise">Due Today <b id="dueN">0</b></a><span class="mono acc" id="stk"></span><span class="mono mut" id="lh"></span><a class="avatar" id="avatar" href="#profile" aria-label="Your profile">S</a></div>
@@ -838,17 +863,18 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
         <a class="link" href="#welcome" style="justify-self:start">&larr; Back to home</a>
         <div class="tabs" role="tablist" aria-label="Account"><button type="button" role="tab" data-mode="login" id="tabLogin">Log in</button><button type="button" role="tab" data-mode="register" id="tabReg">Register</button></div>
         <div><h2 id="ltitle" style="font-size:2rem">Welcome back</h2><p class="muted" id="lsub" style="margin-top:4px"></p></div>
+        <ol class="lsteps" id="lsteps" hidden aria-label="Progress"><li>Details</li><li>Verify</li><li>Password</li></ol>
         <div class="seg" role="group" aria-label="Account type" id="roleseg"><button type="button" data-role="student" aria-pressed="true">student</button><button type="button" data-role="faculty" aria-pressed="false">faculty</button></div>
-        <div class="field" id="namewrap"><label for="lname">Name</label><input id="lname" type="text" maxlength="24" placeholder="UIOP PtRSU" autocomplete="off"></div>
-        <div class="seg" id="methodseg" hidden role="group" aria-label="Verify with"><button type="button" data-method="email" aria-pressed="true">Email</button><button type="button" data-method="mobile" aria-pressed="false">Mobile number</button></div>
+        <div class="field" id="namewrap"><label for="lname">Full name</label><input id="lname" type="text" maxlength="24" placeholder="UIOP PtRSU" autocomplete="off"></div>
+        <div class="seg" id="methodseg" role="group" aria-label="Use"><button type="button" data-method="email" aria-pressed="true">Email</button><button type="button" data-method="mobile" aria-pressed="false">Mobile number</button></div>
         <div class="field" id="phonewrap" hidden><label for="lphone">Mobile number</label><input id="lphone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="off"><small>Indian numbers only for now (+91).</small></div>
         <div class="field" id="emailwrap"><label for="lemail">Email</label><input id="lemail" type="email" placeholder="name@example.com" autocomplete="off"></div>
-        <div class="field"><label for="lpw">Password</label><input id="lpw" type="password" placeholder="Not checked in the prototype" autocomplete="off"></div>
-        <div class="field" id="codewrap"><label for="lcode">Class code <span class="muted">(optional)</span></label><input id="lcode" type="text" placeholder="e.g. BP5-2026"><small>Your faculty shares this so they can see class results.</small></div>
+        <div class="field" id="lpwwrap"><label for="lpw">Password</label><div class="pwbox"><input id="lpw" type="password" placeholder="Your password" autocomplete="off"><button type="button" class="pwshow" data-for="lpw">Show</button></div><button type="button" class="link" id="forgot" style="justify-self:start">Forgot password?</button></div>
         <div class="field" id="otpwrap" hidden><label for="lotp">Verification code</label><input id="lotp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="6-digit code"><small id="otpinfo"></small><div class="otprow"><button type="button" class="link" id="otpresend">Resend code</button><button type="button" class="link" id="otpchange">Change email</button></div></div>
+        <div id="pwwrap" hidden style="display:grid;gap:16px"><div class="field"><label for="lnew">Password</label><div class="pwbox"><input id="lnew" type="password" placeholder="Create a password" autocomplete="new-password"><button type="button" class="pwshow" data-for="lnew">Show</button></div><div class="pwmeter" id="pwmeter" data-s="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div><small id="pwhint">At least 8 characters with a letter and a number.</small></div><div class="field"><label for="lnew2">Confirm password</label><div class="pwbox"><input id="lnew2" type="password" placeholder="Type it again" autocomplete="new-password"><button type="button" class="pwshow" data-for="lnew2">Show</button></div></div></div>
         <p class="warn" id="lmsg" role="alert" hidden></p>
         <button type="submit" class="btn primary" id="lgo">Log in</button>
-        <p class="muted" style="font-size: .9rem">Prototype: accounts are saved on this device only and passwords are not checked.</p>
+        <p class="muted" id="lnote" style="font-size: .9rem"></p>
         <div><button type="button" class="link" id="guest">Continue as a guest for the demo</button></div>
       </form>
     </div>
@@ -917,6 +943,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
   <section id="soon" aria-label="Coming next" hidden></section>
 
   <section id="community" aria-label="Community" hidden></section>
+  <section id="premium" aria-label="Premium" hidden></section>
   <section id="faculty" aria-label="Faculty view" hidden><div id="facroot"></div></section>
 
   <section id="revise" aria-label="Revision" hidden></section>
@@ -951,7 +978,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
   <div class="fbrand"><a class="brand" href="#home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="22,12 17,20.7 7,20.7 2,12 7,3.3 17,3.3"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg><b>PharmaSim</b></a><p>A pharmacy training simulator. For training only. Not for use with real patients.</p></div>
   <div><h4>Train</h4><a href="#rx">Prescription reading</a><a href="#calc">Dose calculation</a><a href="#errors">Find the error</a><a href="#cases">Clinical cases</a></div>
   <div><h4>Practise</h4><a href="#counter">Dispensing counter</a><a href="#billing">Billing</a><a href="#exams">Mock exam</a><a href="#revise">Revision</a></div>
-  <div><h4>Project</h4><a href="#faculty">Faculty view</a><a href="#community">Community</a><a href="#profile">Profile</a><a href="#" id="retour">Take the tour</a><a href="#" id="logout">Log out</a></div>
+  <div><h4>Project</h4><a href="#faculty">Faculty view</a><a href="#community">Community</a><a href="#premium">Premium</a><a href="#profile">Profile</a><a href="#" id="retour">Take the tour</a><a href="#" id="logout">Log out</a></div>
   <p class="fnote">Team PharmaSim &middot; B.Pharm, University Institute of Pharmacy, Pt. Ravishankar Shukla University, Raipur &middot; Prototype. Sample data is always labelled.</p>
 </div></footer>
 <a class="rxpill" id="rxpill" href="#tutor" data-tutor><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><polygon points="22,12 17,20.7 7,20.7 2,12 7,3.3 17,3.3"/><circle cx="12" cy="12" r="2.6" fill="#7C3AED" stroke="none"/></svg><span><b style="font-family:var(--disp);font-weight:500">Rx</b> <i>Ask me before you look it up</i></span></a>
@@ -1920,10 +1947,10 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
   const S = { module: 'rx', cls: 'all', level: 'beginner', qs: [], i: 0, res: [], answered: false, active: false, t0: 0, timer: null, hint: false };
 
   /* ---------- routing ---------- */
-  const ROUTES = { welcome: 'welcome', learn: 'learn', register: 'login', profile: 'profile', login: 'login', onboarding: 'onboarding', home: 'home', topics: 'soon', cases: 'session', prep: 'prep', exams: 'exams', revise: 'revise', tutor: 'soon', train: 'train', rx: 'session', calc: 'session', counter: 'session', errors: 'session', billing: 'session', progress: 'progress', faculty: 'faculty', about: 'about', community: 'community' };
-  const NAVOF = { community: 'community', home: 'home', learn: 'topics', topics: 'topics', cases: 'cases', exams: 'exams', revise: 'revise', prep: 'home', profile: 'home', welcome: 'home', register: 'home', tutor: 'home', train: 'train', rx: 'train', calc: 'train', counter: 'train', errors: 'train', billing: 'train', progress: 'progress' };
+  const ROUTES = { welcome: 'welcome', learn: 'learn', register: 'login', profile: 'profile', login: 'login', onboarding: 'onboarding', home: 'home', topics: 'soon', cases: 'session', prep: 'prep', exams: 'exams', revise: 'revise', tutor: 'soon', train: 'train', rx: 'session', calc: 'session', counter: 'session', errors: 'session', billing: 'session', progress: 'progress', faculty: 'faculty', about: 'about', community: 'community', premium: 'premium' };
+  const NAVOF = { premium: 'premium', community: 'community', home: 'home', learn: 'topics', topics: 'topics', cases: 'cases', exams: 'exams', revise: 'revise', prep: 'home', profile: 'home', welcome: 'home', register: 'home', tutor: 'home', train: 'train', rx: 'train', calc: 'train', counter: 'train', errors: 'train', billing: 'train', progress: 'progress' };
   const ALIAS = { practice: 'train', dashboard: 'faculty', topics: 'learn' };
-  const PANELS = ['learn', 'prep', 'welcome', 'revise', 'exams', 'profile', 'login', 'onboarding', 'home', 'train', 'session', 'soon', 'progress', 'faculty', 'about', 'community'];
+  const PANELS = ['learn', 'prep', 'welcome', 'revise', 'exams', 'profile', 'login', 'onboarding', 'home', 'train', 'session', 'soon', 'progress', 'faculty', 'about', 'community', 'premium'];
   const profile = () => store.get('pharmasim.profile', null);
   /* ---------- guest trial: 5 questions in total ---------- */
   const TRIAL_MAX = 5;
@@ -1944,7 +1971,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     const h = $('#home'); const old = $('#trialstrip'); if (old) old.remove();
     if (!isGuest() || !h) return;
     const d = document.createElement('div'); d.id = 'trialstrip'; d.className = 'trialstrip';
-    d.innerHTML = '<span><b>Trial mode.</b> ' + trialLeft() + ' of ' + TRIAL_MAX + ' questions left. The mock exam needs an account.</span><a class="btn primary" href="#register">Register</a>';
+    d.innerHTML = '<span><b>Trial mode.</b> ' + trialLeft() + ' of ' + TRIAL_MAX + ' questions left. The mock exam needs an account. <a href="#premium" class="link">See Premium</a></span><a class="btn primary" href="#register">Register</a>';
     h.insertBefore(d, h.firstChild);
   }
   function trialNote() { const e = $('#startnote'); if (e) e.textContent = isGuest() ? 'Trial: ' + trialLeft() + ' of ' + TRIAL_MAX + ' questions left' : '5 cases per round'; }
@@ -1973,7 +2000,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     if (!p && !open) { location.replace('#welcome'); return; }
     if (p && (h === 'login' || h === 'register')) { location.replace('#home'); return; }
     if (p && p.role === 'student' && !p.onboarded && !open && h !== 'onboarding') { location.replace('#onboarding'); return; }
-    if (h === 'login' || h === 'register') L.mode = h;
+    if (h === 'login' || h === 'register') { L.mode = h; L.step = 1; L.token = ''; if (typeof OT !== 'undefined') { OT.stage = false; clearInterval(OT.timer); } }
     const lm = /^learn-([a-z]+)$/.exec(h);
     const panel = lm ? 'learn' : cls ? 'soon' : ROUTES[h];
     if (S.active && h !== S.module && !lm && h !== 'learn') abandon();
@@ -1996,6 +2023,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     else if (h === 'progress') renderProgress();
     else if (h === 'faculty') renderFaculty('#facroot');
     else if (h === 'community') renderCommunity();
+    else if (h === 'premium') renderPremium();
     else if (cls) renderTopicSoon(cls);
     else if (panel === 'session') {
       S.module = h;
@@ -2585,118 +2613,167 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
   });
 
   /* ---------- login and onboarding (simulated, local to this device) ---------- */
-  const L = { role: 'student', mode: 'login' };
+  const L = { role: 'student', mode: 'login', step: 1, token: '', name: '' };
   const accounts = () => { const a = store.get('pharmasim.accounts', {}); return a && typeof a === 'object' && !Array.isArray(a) ? a : {}; };
   function saveProfile(pr) {
     store.set('pharmasim.profile', pr);
     if (pr && pr.email && !pr.guest) { const a = accounts(); a[pr.email.toLowerCase()] = pr; store.set('pharmasim.accounts', a); }
   }
-  function renderLogin() {
-    const reg = L.mode === 'register';
-    $('#tabLogin').setAttribute('aria-selected', String(!reg)); $('#tabReg').setAttribute('aria-selected', String(reg));
-    $('#ltitle').textContent = reg ? 'Create your account' : 'Welcome back';
-    $('#lsub').textContent = reg ? 'It takes a minute. Students then pick a goal and year.' : 'Log in with the email or 10-digit number you registered with on this device.';
-    $('#lgo').textContent = reg ? 'Create account' : 'Log in';
-    $('#roleseg').hidden = !reg; $('#namewrap').hidden = !reg;
-    $('#codewrap').hidden = !(reg && L.role === 'student');
-    $$('#loginform [data-role]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.role === L.role)));
-    $('#lmsg').hidden = true;
-    if (typeof methodUi === 'function') methodUi();
-    if (typeof OT !== 'undefined' && OT.stage && !reg) otpReset2();
-    else if (typeof OT !== 'undefined' && !OT.stage) { $('#otpwrap').hidden = true; $('#lgo').textContent = reg ? 'Send verification code' : 'Log in'; $('#lpw').closest('.field').hidden = false; }
-  }
-  function otpReset2() { OT.stage = false; clearInterval(OT.timer); $('#lemail').readOnly = false; $('#otpwrap').hidden = true; $('#lpw').closest('.field').hidden = false; }
-  $$('#loginform [data-role]').forEach(b => b.addEventListener('click', () => { L.role = b.dataset.role; renderLogin(); }));
-  $$('#loginform [data-mode]').forEach(b => b.addEventListener('click', () => { location.hash = '#' + b.dataset.mode; }));
-  function methodUi() {
-    const reg = L.mode === 'register', mb = MTH.m === 'mobile';
-    $('#methodseg').hidden = !reg || OT.stage;
-    $$('#methodseg [data-method]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.method === MTH.m)));
-    $('#phonewrap').hidden = !(reg && mb); $('#emailwrap').hidden = reg && mb;
-  }
-  $$('#methodseg [data-method]').forEach(b => b.addEventListener('click', () => { MTH.m = b.dataset.method; methodUi(); }));
-  const lmsg = t => { const e = $('#lmsg'); e.textContent = t; e.hidden = false; };
-  /* ---------- email OTP ----------
-     Real mode: fill OTP_CONFIG with a Supabase project (URL + public anon key). The code is then emailed by Supabase.
-     Demo mode (config empty): the code is shown on screen and no email is sent. Labelled on the page. */
-  const OTP_CONFIG = { supabaseUrl: 'https://xskrkgclztqezuekvlfk.supabase.co', anonKey: 'sb_publishable_s8zGzJXiSokmwHqiCm6Sxg_69gvvLft' };
   const MTH = { m: 'email' };
   const OT = { stage: false, email: '', code: '', exp: 0, tries: 0, sentAt: 0, timer: null };
+  const PWK = 'pharmasim.pw';
+  const pwStore = () => { const a = store.get(PWK, {}); return a && typeof a === 'object' && !Array.isArray(a) ? a : {}; };
+  async function pwHash(pw, salt) {
+    const s = salt + ':' + pw;
+    try { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(d)).map(b => b.toString(16).padStart(2, '0')).join(''); }
+    catch (e) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return 'x' + h.toString(16); }
+  }
+  async function pwSet(key, pw) { const salt = Math.random().toString(36).slice(2) + Date.now().toString(36); const p = pwStore(); p[key] = { salt: salt, hash: await pwHash(pw, salt) }; store.set(PWK, p); }
+  async function pwCheck(key, pw) { const r = pwStore()[key]; if (!r) return null; return (await pwHash(pw, r.salt)) === r.hash; }
+  const pwScore = p => Math.min(4, (p.length >= 8 ? 1 : 0) + (p.length >= 12 ? 1 : 0) + (/[a-z]/.test(p) && /[A-Z]/.test(p) ? 1 : 0) + (/\d/.test(p) ? 1 : 0) + (/[^A-Za-z0-9]/.test(p) ? 1 : 0));
+  const pwOk = p => p.length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p);
+  const lmsg = t => { const e = $('#lmsg'); e.textContent = t; e.hidden = false; };
+  const OTP_CONFIG = { supabaseUrl: 'https://xskrkgclztqezuekvlfk.supabase.co', anonKey: 'sb_publishable_s8zGzJXiSokmwHqiCm6Sxg_69gvvLft' };
   const otpReal = () => !!(OTP_CONFIG.supabaseUrl && OTP_CONFIG.anonKey);
-  const otpHead = () => ({ 'Content-Type': 'application/json', apikey: OTP_CONFIG.anonKey });
-  async function otpSend(email) {
+  const SB = p => OTP_CONFIG.supabaseUrl.replace(/\/$/, '') + p;
+  const otpHead = tok => { const h = { 'Content-Type': 'application/json', apikey: OTP_CONFIG.anonKey }; if (tok) h.Authorization = 'Bearer ' + tok; return h; };
+  const errText = async (r, d) => { try { const j = await r.json(); return j.msg || j.error_description || j.message || d; } catch (e) { return d; } };
+  async function otpSend(contact, create, meta) {
     const mob = MTH.m === 'mobile';
     if (otpReal()) {
-      const r = await fetch(OTP_CONFIG.supabaseUrl.replace(/\/$/, '') + '/auth/v1/otp', { method: 'POST', headers: otpHead(), body: JSON.stringify(mob ? { phone: email, create_user: true } : { email: email, create_user: true }) });
-      if (!r.ok) { let m = ''; try { m = (await r.json()).msg || ''; } catch (e) { /* ignore */ } throw new Error(m || 'Could not send the code. Try again in a minute.'); }
+      const body = mob ? { phone: contact, create_user: create } : { email: contact, create_user: create };
+      if (meta) body.data = meta;
+      let r; try { r = await fetch(SB('/auth/v1/otp'), { method: 'POST', headers: otpHead(), body: JSON.stringify(body) }); } catch (e) { throw new Error('Could not reach the server. Open pharmasimuid17.github.io in your browser and check your internet.'); }
+      if (!r.ok) { const t = await errText(r, ''); throw new Error(/signups not allowed|not found/i.test(t) ? 'No account found for this ' + (mob ? 'number' : 'email') + '. Register first.' : (t || 'Could not send the code. Try again in a minute.')); }
     } else {
       OT.code = String(Math.floor(100000 + Math.random() * 900000)); OT.exp = Date.now() + 5 * 60000;
     }
     OT.sentAt = Date.now(); OT.tries = 0;
   }
-  async function otpCheck(email, code) {
+  async function otpCheck(contact, code) {
     const mob = MTH.m === 'mobile';
     if (otpReal()) {
-      const r = await fetch(OTP_CONFIG.supabaseUrl.replace(/\/$/, '') + '/auth/v1/verify', { method: 'POST', headers: otpHead(), body: JSON.stringify(mob ? { type: 'sms', phone: email, token: code } : { type: 'email', email: email, token: code }) });
-      return r.ok;
+      const r = await fetch(SB('/auth/v1/verify'), { method: 'POST', headers: otpHead(), body: JSON.stringify(mob ? { type: 'sms', phone: contact, token: code } : { type: 'email', email: contact, token: code }) });
+      if (!r.ok) return null;
+      let j = {}; try { j = await r.json(); } catch (e) { /* ignore */ }
+      return { token: j.access_token || '' };
     }
-    return Date.now() < OT.exp && code === OT.code;
+    return Date.now() < OT.exp && code === OT.code ? { token: '' } : null;
+  }
+  function renderLogin() {
+    const m = L.mode, reg = m === 'register', rst = m === 'reset', lg = m === 'login', s = L.step, mb = MTH.m === 'mobile';
+    $('#tabLogin').setAttribute('aria-selected', String(lg)); $('#tabReg').setAttribute('aria-selected', String(reg));
+    const T = {
+      login: ['Welcome back', 'Log in with your email or mobile number and your password.'],
+      register: [['Create your account', 'Tell us who you are. We will verify your ' + (mb ? 'number' : 'email') + ' next.'], ['Verify it is you', 'Enter the code we sent.'], ['Set a password', 'Last step. You will use it to log in next time.']][s - 1],
+      reset: [['Reset your password', 'Enter your ' + (mb ? 'number' : 'email') + ' and we will send a code.'], ['Verify it is you', 'Enter the code we sent.'], ['Choose a new password', 'Then you are logged in.']][s - 1]
+    }[m];
+    $('#ltitle').textContent = T[0]; $('#lsub').textContent = T[1];
+    $('#lsteps').hidden = lg;
+    $$('#lsteps li').forEach((li, i) => { li.className = i + 1 < s ? 'done' : i + 1 === s ? 'on' : ''; });
+    $('#roleseg').hidden = !(reg && s === 1); $('#namewrap').hidden = !(reg && s === 1);
+    $('#methodseg').hidden = s !== 1;
+    $$('#methodseg [data-method]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.method === MTH.m)));
+    $('#phonewrap').hidden = !(s === 1 && mb); $('#emailwrap').hidden = !(s === 1 && !mb);
+    $('#lpwwrap').hidden = !(lg && s === 1);
+    $('#otpwrap').hidden = s !== 2; $('#pwwrap').hidden = s !== 3;
+    $$('#loginform [data-role]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.role === L.role)));
+    $('#lgo').textContent = lg ? 'Log in' : s === 1 ? 'Send verification code' : s === 2 ? 'Verify code' : (reg ? 'Create account' : 'Save password and log in');
+    $('#lnote').textContent = otpReal() ? 'Sign-in and verification are handled by Supabase Auth over HTTPS.' : 'Prototype: accounts and passwords are saved on this device only.';
+    $('#lmsg').hidden = true;
+    if (s === 2) otpUi();
   }
   function otpUi() {
-    $('#otpwrap').hidden = !OT.stage;
-    ['#namewrap', '#roleseg'].forEach(q => { if (OT.stage) $(q).hidden = true; });
-    $('#lemail').readOnly = OT.stage; $('#lphone').readOnly = OT.stage; $('#lpw').closest('.field').hidden = OT.stage; $('#codewrap').hidden = OT.stage || L.role !== 'student';
-    $('#lgo').textContent = OT.stage ? 'Verify and create account' : (L.mode === 'register' ? 'Send verification code' : 'Log in');
-    methodUi();
-    if (!OT.stage) return;
     const mb = MTH.m === 'mobile';
+    $('#otpchange').textContent = mb ? 'Change number' : 'Change email';
     $('#otpinfo').innerHTML = otpReal() ? (mb ? 'We sent an SMS with a code to <b>' + esc(OT.email) + '</b>. It may take a minute.' : 'We emailed a code to <b>' + esc(OT.email) + '</b>. It may take a minute. Check spam too.')
       : 'We sent a code to <b>' + esc(OT.email) + '</b>.<span class="otpdemo" id="otpdemo">Demo mode: no ' + (mb ? 'SMS' : 'email') + ' is sent. Your code is ' + esc(OT.code) + '</span>';
     clearInterval(OT.timer);
     const tick = () => { const w = Math.max(0, 30 - Math.floor((Date.now() - OT.sentAt) / 1000)); const b = $('#otpresend'); b.disabled = w > 0; b.textContent = w > 0 ? 'Resend code in ' + w + 's' : 'Resend code'; if (!w) clearInterval(OT.timer); };
     tick(); OT.timer = setInterval(tick, 500);
   }
-  function otpReset() { OT.stage = false; OT.code = ''; clearInterval(OT.timer); $('#lemail').readOnly = false; $('#lpw').closest('.field').hidden = false; $('#lotp').value = ''; renderLogin(); otpUi(); }
-  $('#otpchange').addEventListener('click', () => { otpReset(); $('#lemail').focus(); });
+  function loginReset(mode) { clearInterval(OT.timer); OT.stage = false; OT.code = ''; L.step = 1; L.token = ''; if (mode) L.mode = mode; $('#lotp').value = ''; $('#lnew').value = ''; $('#lnew2').value = ''; $('#lpw').value = ''; pwMeter(); renderLogin(); }
+  function pwMeter() { const v = $('#lnew').value, sc = v ? pwScore(v) : 0; $('#pwmeter').dataset.s = sc; $('#pwhint').textContent = !v ? 'At least 8 characters with a letter and a number.' : !pwOk(v) ? 'Needs 8 or more characters, a letter and a number.' : ['', 'Weak. Longer is stronger.', 'Fair.', 'Good.', 'Strong.'][Math.max(1, sc)]; }
+  $('#lnew').addEventListener('input', pwMeter);
+  $$('.pwshow').forEach(b => b.addEventListener('click', () => { const i = $('#' + b.dataset.for), sh = i.type === 'password'; i.type = sh ? 'text' : 'password'; b.textContent = sh ? 'Hide' : 'Show'; }));
+  $$('#loginform [data-role]').forEach(b => b.addEventListener('click', () => { L.role = b.dataset.role; renderLogin(); }));
+  $$('#loginform [data-mode]').forEach(b => b.addEventListener('click', () => { if (location.hash === '#' + b.dataset.mode) loginReset(b.dataset.mode); else location.hash = '#' + b.dataset.mode; }));
+  $$('#methodseg [data-method]').forEach(b => b.addEventListener('click', () => { MTH.m = b.dataset.method; renderLogin(); }));
+  $('#forgot').addEventListener('click', () => loginReset('reset'));
+  $('#otpchange').addEventListener('click', () => { loginReset(); const f = MTH.m === 'mobile' ? $('#lphone') : $('#lemail'); f.focus(); });
   $('#otpresend').addEventListener('click', async () => {
-    try { await otpSend(OT.email); otpUi(); $('#lmsg').hidden = true; } catch (er) { lmsg(er.message); }
+    try { await otpSend(OT.email, L.mode === 'register', L.mode === 'register' ? { name: L.name, role: L.role } : null); otpUi(); $('#lmsg').hidden = true; } catch (er) { lmsg(er.message); }
   });
+  /* turn a Supabase session into this site's local profile */
+  async function sbProfile(token, key, mob) {
+    let meta = {}; try { const r = await fetch(SB('/auth/v1/user'), { headers: otpHead(token) }); if (r.ok) meta = (await r.json()).user_metadata || {}; } catch (e) { /* offline */ }
+    return { name: (meta.name || (mob ? 'Student' : key.split('@')[0])).slice(0, 24), email: key, phone: mob ? key : '', role: meta.role === 'faculty' ? 'faculty' : 'student', code: '', onboarded: meta.role === 'faculty', verified: true };
+  }
+  function enter(pr) { saveProfile(pr); location.hash = pr.role === 'faculty' ? '#faculty' : (pr.onboarded ? '#home' : '#onboarding'); }
   $('#loginform').addEventListener('submit', async e => {
     e.preventDefault();
-    const reg0 = L.mode === 'register', mob0 = reg0 && MTH.m === 'mobile';
-    let email = mob0 ? $('#lphone').value.replace(/\D/g, '') : $('#lemail').value.trim().toLowerCase();
-    const asPhone = !reg0 && /^\d{10}$/.test(email);
-    if (mob0 || asPhone) {
-      if (!/^[6-9]\d{9}$/.test(email)) { lmsg('Enter a valid 10-digit Indian mobile number.'); return; }
-      email = '+91' + email;
-    } else if (!/^\S+@\S+\.\S+$/.test(email)) { lmsg('Enter a valid email address.'); return; }
-    const acc = accounts()[email];
-    if (L.mode === 'register') {
-      if (acc) { lmsg('This ' + (mob0 ? 'number' : 'email') + ' is already registered on this device. Use Log in.'); return; }
-      if (!OT.stage) {
-        $('#lgo').disabled = true;
-        try { OT.email = email; await otpSend(email); OT.stage = true; $('#lmsg').hidden = true; otpUi(); $('#lotp').focus(); }
-        catch (er) { lmsg(er.message || 'Could not send the code.'); }
-        $('#lgo').disabled = false; return;
+    const m = L.mode, s = L.step, lgo = $('#lgo');
+    if (s === 1) {
+      let key = MTH.m === 'mobile' ? $('#lphone').value.replace(/\D/g, '') : $('#lemail').value.trim().toLowerCase();
+      if (MTH.m === 'mobile') { if (!/^[6-9]\d{9}$/.test(key)) { lmsg('Enter a valid 10-digit Indian mobile number.'); return; } key = '+91' + key; }
+      else if (!/^\S+@\S+\.\S+$/.test(key)) { lmsg('Enter a valid email address.'); return; }
+      const acc = accounts()[key];
+      if (m === 'login') {
+        const pw = $('#lpw').value;
+        if (!pw) { lmsg('Enter your password.'); return; }
+        lgo.disabled = true;
+        try {
+          if (otpReal()) {
+            const r = await fetch(SB('/auth/v1/token?grant_type=password'), { method: 'POST', headers: otpHead(), body: JSON.stringify(MTH.m === 'mobile' ? { phone: key, password: pw } : { email: key, password: pw }) });
+            if (!r.ok) { lmsg(r.status === 400 ? 'Wrong ' + (MTH.m === 'mobile' ? 'number' : 'email') + ' or password. If you forgot it, use Forgot password.' : await errText(r, 'Could not log in. Try again.')); lgo.disabled = false; return; }
+            const j = await r.json(); const loc = acc || await sbProfile(j.access_token, key, MTH.m === 'mobile');
+            lgo.disabled = false; enter(loc); return;
+          }
+          if (!acc) { lmsg('No account for this ' + (MTH.m === 'mobile' ? 'number' : 'email') + ' on this device. Register first, or continue as a guest.'); lgo.disabled = false; return; }
+          const ok = await pwCheck(key, pw);
+          if (ok === null) { lmsg('This account was made before passwords. Use Forgot password to set one.'); lgo.disabled = false; return; }
+          if (!ok) { lmsg('Wrong password. If you forgot it, use Forgot password.'); lgo.disabled = false; return; }
+          lgo.disabled = false; enter(acc);
+        } catch (er) { lmsg('Could not reach the server. Check your internet and try again.'); lgo.disabled = false; }
+        return;
       }
+      if (m === 'register') {
+        if (acc) { lmsg('This ' + (MTH.m === 'mobile' ? 'number' : 'email') + ' is already registered on this device. Use Log in.'); return; }
+        L.name = ($('#lname').value.trim() || (MTH.m === 'mobile' ? 'Student' : key.split('@')[0])).slice(0, 24);
+      } else if (!otpReal() && !acc) { lmsg('No account for this ' + (MTH.m === 'mobile' ? 'number' : 'email') + ' on this device. Register first.'); return; }
+      lgo.disabled = true;
+      try { OT.email = key; await otpSend(key, m === 'register', m === 'register' ? { name: L.name, role: L.role } : null); OT.stage = true; L.step = 2; renderLogin(); $('#lotp').focus(); }
+      catch (er) { lmsg(er.message || 'Could not send the code.'); }
+      lgo.disabled = false; return;
+    }
+    if (s === 2) {
       const code = $('#lotp').value.replace(/\s/g, '');
       if (!/^\d{6,8}$/.test(code)) { lmsg('Enter the 6-digit code you received.'); return; }
       if (OT.tries >= 5) { lmsg('Too many wrong attempts. Resend a new code.'); return; }
-      $('#lgo').disabled = true;
-      let ok = false; try { ok = await otpCheck(email, code); } catch (er) { ok = false; }
-      $('#lgo').disabled = false;
-      if (!ok) { OT.tries++; lmsg(OT.tries >= 5 ? 'Too many wrong attempts. Resend a new code.' : 'That code is not right or has expired. ' + (5 - OT.tries) + ' attempts left.'); return; }
-      let name = $('#lname').value.trim() || (mob0 ? 'Student' : email.split('@')[0]);
-      name = name.slice(0, 24);
-      const role = L.role, cd = $('#lcode').value.trim();
-      otpReset();
-      saveProfile({ name: name, email: email, phone: mob0 ? email : '', role: role, code: cd, onboarded: role === 'faculty', verified: true });
-      location.hash = role === 'faculty' ? '#faculty' : '#onboarding';
-    } else {
-      if (!acc) { lmsg('No account for this email or number on this device. Register first, or continue as a guest.'); return; }
-      saveProfile(acc);
-      location.hash = acc.role === 'faculty' ? '#faculty' : (acc.onboarded ? '#home' : '#onboarding');
+      lgo.disabled = true;
+      let res = null; try { res = await otpCheck(OT.email, code); } catch (er) { res = null; }
+      lgo.disabled = false;
+      if (!res) { OT.tries++; lmsg(OT.tries >= 5 ? 'Too many wrong attempts. Resend a new code.' : 'That code is not right or has expired. ' + (5 - OT.tries) + ' attempts left.'); return; }
+      L.token = res.token; L.step = 3; clearInterval(OT.timer); renderLogin(); $('#lnew').focus(); return;
     }
+    const p1 = $('#lnew').value, p2 = $('#lnew2').value;
+    if (!pwOk(p1)) { lmsg('Password needs 8 or more characters, with a letter and a number.'); return; }
+    if (p1 !== p2) { lmsg('The two passwords do not match.'); return; }
+    lgo.disabled = true;
+    try {
+      if (otpReal()) {
+        const r = await fetch(SB('/auth/v1/user'), { method: 'PUT', headers: otpHead(L.token), body: JSON.stringify(m === 'register' ? { password: p1, data: { name: L.name, role: L.role } } : { password: p1 }) });
+        if (!r.ok) { lmsg(await errText(r, 'Could not save the password. Try a different one.')); lgo.disabled = false; return; }
+      }
+      await pwSet(OT.email, p1);
+    } catch (er) { lmsg('Could not reach the server. Check your internet and try again.'); lgo.disabled = false; return; }
+    lgo.disabled = false;
+    const mob = MTH.m === 'mobile', key = OT.email, old = accounts()[key];
+    let pr;
+    if (m === 'register') pr = { name: L.name, email: key, phone: mob ? key : '', role: L.role, code: '', onboarded: L.role === 'faculty', verified: true };
+    else pr = old || (otpReal() ? await sbProfile(L.token, key, mob) : null);
+    loginReset();
+    if (pr) enter(pr); else location.hash = '#login';
   });
   $('#guest').addEventListener('click', () => {
     store.set('pharmasim.profile', { name: 'Guest', role: 'student', onboarded: true, guest: true, goal: 'Semester exam' });
@@ -3182,7 +3259,12 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
       '<div class="revgrid"><form class="card" id="pform"><h3>Your details</h3><div class="field"><label for="pname">Name</label><input id="pname" maxlength="24" value="' + esc(p.name || '') + '"></div><div class="field"><label for="pcol">College</label><input id="pcol" maxlength="60" value="' + esc(p.college || 'University Institute of Pharmacy, PRSU Raipur') + '"></div>' +
       '<div class="field"><label for="pyear">Year</label><select id="pyear">' + YEARS.map(y => '<option' + (p.year === y ? ' selected' : '') + '>' + y + '</option>').join('') + '</select></div><div class="field"><label for="pgoal">Goal</label><select id="pgoal">' + goals.map(g => '<option' + (p.goal === g ? ' selected' : '') + '>' + g + '</option>').join('') + '</select></div>' +
       '<button type="submit" class="btn primary">Save</button> <span class="muted" id="psaved" role="status"></span></form>' +
-      '<div class="card"><h3>Your data</h3><p class="muted">Everything is stored on this device only: rounds, mastery, revision cards and your profile.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button type="button" class="btn" id="preset">Reset my progress</button><button type="button" class="btn" id="plogout">Log out</button></div><p class="warn" id="pconf" hidden></p></div></div>';
+      '<div class="card"><h3>Your plan</h3><p class="muted">' + (p.premium === 'pro' ? 'Student Pro (demo).' : p.premium === 'institution' ? 'Institution plan through your class code.' : 'Free. One full chapter.') + ' <a class="link" href="#premium">See plans</a></p><h3 style="margin-top:18px">Your data</h3><p class="muted">Everything is stored on this device only: rounds, mastery, revision cards and your profile.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button type="button" class="btn" id="preset">Reset my progress</button><button type="button" class="btn" id="plogout">Log out</button></div><p class="warn" id="pconf" hidden></p></div></div>' +
+      '<div class="card dangercard" style="margin-top:18px"><h3>Delete my account</h3><p class="muted">This removes your profile, progress, revision cards and any communities you created from this device. It cannot be undone.</p><button type="button" class="btn" id="pdel">Delete my account</button>' +
+      '<form id="delform" hidden><p class="lab" style="margin-top:16px">Why are you leaving?</p><div class="delopts" role="radiogroup" aria-label="Reason for deleting">' +
+      ['I do not need it any more', 'Too many questions or too hard', 'Privacy or data concerns', 'Found a better app', 'Registered by mistake', 'Something is not working'].map((r, i) => '<label class="delopt"><input type="radio" name="delr" value="' + r + '"' + (i === 0 ? ' checked' : '') + '> <span>' + r + '</span></label>').join('') + '<label class="delopt"><input type="radio" name="delr" value="Other"> <span>Other (write below)</span></label></div>' +
+      '<div class="field" style="margin-top:10px"><label for="deltxt">Anything you want to tell us? (optional)</label><textarea id="deltxt" maxlength="300" rows="3" placeholder="Your feedback helps us improve"></textarea></div>' +
+      '<p class="warn" id="delerr" role="alert" hidden></p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button type="submit" class="btn dangerbtn">Yes, delete everything</button><button type="button" class="btn" id="delcancel">Keep my account</button></div></form></div>';
     $('#pform').addEventListener('submit', e => {
       e.preventDefault();
       const nm = $('#pname').value.trim() || p.name;
@@ -3194,6 +3276,22 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
       if (c.hidden) { c.hidden = false; c.innerHTML = 'This deletes all rounds, mastery and revision cards on this device. <button type="button" class="link" id="pyes">Yes, reset</button>'; $('#pyes').addEventListener('click', () => { clearAll(); cards = {}; saveCards(); X.active = X.done = false; V.active = false; renderProfile(); chrome(); }); }
     });
     $('#plogout').addEventListener('click', () => $('#logout').click());
+    $('#pdel').addEventListener('click', () => { $('#delform').hidden = false; $('#pdel').hidden = true; $('#delform').scrollIntoView({ block: 'center' }); });
+    $('#delcancel').addEventListener('click', () => { $('#delform').hidden = true; $('#pdel').hidden = false; });
+    $('#delform').addEventListener('submit', e => {
+      e.preventDefault();
+      const r = ($('#delform').querySelector('input[name=delr]:checked') || {}).value || '', t = $('#deltxt').value.trim();
+      if (r === 'Other' && !t) { const er = $('#delerr'); er.hidden = false; er.textContent = 'Please write a short reason in the box.'; $('#deltxt').focus(); return; }
+      try {
+        const rm = [];
+        for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf('pharmasim.') === 0) rm.push(k); }
+        rm.forEach(k => localStorage.removeItem(k));
+        sessionStorage.removeItem('pharmasim.splash');
+      } catch (er) { /* storage unavailable */ }
+      store.set('pharmasim.deleted', [{ reason: r, note: t.slice(0, 300), on: new Date().toISOString().slice(0, 10) }]);
+      store.set('pharmasim.tour', 1);
+      location.hash = '#welcome'; location.reload();
+    });
   }
 
 
@@ -3258,7 +3356,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
       '<div class="tblwrap"><table class="ftbl"><thead><tr><th scope="col">Student</th><th scope="col">Rounds</th><th scope="col"><button type="button" class="link" id="fsort">Accuracy' + (FAC.sort === 'acc' ? ' (low first)' : '') + '</button></th><th scope="col">Weakest class</th><th scope="col">Status</th></tr></thead><tbody>' +
       (vis.length ? vis.map(r => '<tr><th scope="row">' + r.roll + '</th><td>' + r.rounds + '</td><td>' + (r.rounds ? r.acc + '%' : '-') + '</td><td>' + (r.rounds ? esc(r.weak.short) : '-') + '</td><td><span class="st ' + STATUS[r.status][1] + '">' + STATUS[r.status][0] + '</span></td></tr>').join('') : '<tr><td colspan="5" class="muted">No students match.</td></tr>') +
       '</tbody></table></div></div>' +
-      '<div class="card" style="margin-top:18px"><h3>Class code</h3><p class="muted" style="margin:4px 0 10px">Students enter this when they register, so results group under your class.</p><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b class="mono" id="ccode" style="font-size:1.3rem;letter-spacing:.06em">' + esc((p.code || 'BP5-2026')) + '</b><button type="button" class="btn" id="ccopy">Copy code</button><span class="muted" id="cmsg" role="status"></span></div></div>';
+      '<div class="card" style="margin-top:18px"><h3>Class code</h3><p class="muted" style="margin:4px 0 10px">Students enter this code when they activate Premium or join your community, so their results group under your class.</p><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b class="mono" id="ccode" style="font-size:1.3rem;letter-spacing:.06em">' + esc((p.code || 'BP5-2026')) + '</b><button type="button" class="btn" id="ccopy">Copy code</button><span class="muted" id="cmsg" role="status"></span></div></div>';
     drawAssigns();
     $('#aform').addEventListener('submit', e => {
       e.preventDefault();
@@ -3491,6 +3589,38 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
   function tourStart() { tourI = 0; tourShow(); }
   function maybeTour() { if (profile() && !store.get('pharmasim.tour', 0) && !$('#tour')) setTimeout(tourStart, 350); }
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#tour')) tourClose(); });
+
+  /* ---------- Premium (prototype: plans are proposals, no payment is taken) ---------- */
+  const PLANS = [
+    { id: 'free', name: 'Free', price: 'Rs 0', per: 'always', pts: ['One chapter: antihypertensives', 'Prescription, dose and error rounds', 'Notes and flashcards', 'Practice history on your device'] },
+    { id: 'pro', name: 'Student Pro', price: 'Rs 149', per: 'per month, or Rs 999 a year', hot: true, pts: ['Every chapter as it launches', 'Unlimited rounds and mock exams', 'GPAT-style question bank (in build)', 'Spaced revision and progress analytics'] },
+    { id: 'inst', name: 'Institution', price: 'Rs 299 to 499', per: 'per student a year, by batch', pts: ['Institution and class code', 'Faculty dashboard and assigned practice', 'Class progress and weak-topic report', 'Set up with our team for your college'] }
+  ];
+  function renderPremium() {
+    const el = $('#premium'), p = profile(); if (!p) return;
+    const cur = p.premium || 'free', fac = p.role === 'faculty';
+    const card = x => '<div class="card plan' + (x.hot ? ' hot' : '') + (cur === x.id || (cur === 'institution' && x.id === 'inst') ? ' mine' : '') + '">' + (x.hot ? '<span class="planbadge">Most useful for students</span>' : '') +
+      '<h3>' + x.name + '</h3><p class="planprice"><b>' + x.price + '</b> <small>' + x.per + '</small></p><ul class="planlist">' + x.pts.map(t => '<li>' + t + '</li>').join('') + '</ul>' +
+      (x.id === 'free' ? '<button type="button" class="btn" disabled>' + (cur === 'free' ? 'Your plan' : 'Included') + '</button>'
+        : x.id === 'pro' ? '<button type="button" class="btn primary" id="getpro"' + (p.guest || fac ? ' disabled' : '') + '>' + (cur === 'pro' ? 'Pro is on (demo)' : 'Try Pro (demo)') + '</button>'
+        : '<button type="button" class="btn" disabled>' + (cur === 'institution' ? 'Active through your code' : 'Use the code below') + '</button>') + '</div>';
+    el.innerHTML =
+      '<div class="pagehead"><p class="lab">Premium</p><h1>Choose how you want to practise</h1><p class="lead">Free gives you one full chapter. Premium opens every chapter, the question bank and class tools.</p></div>' +
+      '<p class="learnnote" style="margin-bottom:16px"><b>Prototype.</b> Prices are proposals we will test in the pilot. No payment is taken and nothing is charged here.</p>' +
+      (p.guest ? '<div class="card" style="margin-bottom:16px"><p>Register first to activate a plan.</p><a class="btn primary" href="#register">Register</a></div>' : '') +
+      '<div class="plans">' + PLANS.map(card).join('') + '</div>' +
+      (fac ? '<div class="card" style="margin-top:18px"><h3>For faculty</h3><p class="muted">Your college licence is set up with our team. Students then enter your class code here to unlock Premium and join your community. Your code is on the Faculty page.</p></div>' :
+        '<form class="card" id="codeform" style="margin-top:18px"><h3>Have a class or institution code?</h3><p class="muted" style="margin:4px 0 12px">Enter the code your college or faculty gave you. It unlocks the institution plan and puts you in your class.</p>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap"><div class="field" style="flex:1 1 220px"><label for="pcode">Class or institution code</label><input id="pcode" type="text" autocomplete="off" placeholder="e.g. UIP-PTRSU"' + (p.guest ? ' disabled' : '') + '></div><button type="submit" class="btn primary" style="align-self:end"' + (p.guest ? ' disabled' : '') + '>Activate</button></div><p class="warn" id="pcmsg" role="alert" hidden></p></form>') +
+      '<p class="muted" style="margin-top:14px;font-size:.9rem">Why paid? Content review by faculty, hosting and SMS or email verification have a running cost. Students keep a free chapter, always.</p>';
+    const pro = $('#getpro'); if (pro) pro.addEventListener('click', () => { saveProfile(Object.assign({}, profile(), { premium: 'pro' })); renderPremium(); });
+    const cf = $('#codeform');
+    if (cf) cf.addEventListener('submit', e => {
+      e.preventDefault(); const v = $('#pcode').value.trim().toUpperCase(), m = $('#pcmsg'), f = comms().filter(x => x.code.toUpperCase() === v)[0];
+      if (!f) { m.hidden = false; m.textContent = 'This code is not recognised. Check it with your faculty.'; return; }
+      saveProfile(Object.assign({}, profile(), { premium: 'institution', code: f.code, community: f.id })); renderPremium();
+    });
+  }
 
 
   route();
