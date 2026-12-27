@@ -1,9 +1,10 @@
 <title>PharmaSim AI</title>
 <meta name="claude:search" content="Training app for pharmacy students. Practise reading simulated handwritten prescriptions and calculating doses with instant feedback, track progress with levels, streaks and a skill map, and see a faculty view of class weak spots. Blue, teal and orange with a hexagon mastery map, also known as a pharmacy simulator or dispensing practice platform.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>document.documentElement.className+=" js";try{var t=JSON.parse(localStorage.getItem("pharmasim.theme"));if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Roboto:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Reenie+Beanie&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Roboto:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Reenie+Beanie&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 /* Layout: Mastery Atlas. White top bar, Home is a 70/30 split with a hexagon mastery map; module screens reuse one session flow. */
 :root {
@@ -12,8 +13,40 @@
   --accent: #D4783A; --accent-ink: #1E1B4B; --accent-soft: #FBE9DB;
   --good: #1B7F46; --good-soft: #DCF2E4; --bad: #DC2626; --bad-soft: #FDE4E4; --ai: #7C3AED;
   --paper: #FBF8EF; --paper-ink: #1B2A6B; --paper-line: #DCD6C3;
+  --primary: var(--pr); --prt: #2563EB; --acc-text: #B35F08; --deep: #1E1B4B; --on-deep: #C9C7E6;
+  --pr-soft: #E8F0FE; --ai-soft: #F3EDFE; --line2: #D9E2E8; --glass: rgba(248,250,249,.94); --shadow-c: 30,27,75;
+  --lg1:#1E3A8A; --lg2:#2563EB; --lg3:#38BDF8; --lgf1:#2563EB; --lgf2:#1E3A8A; --chip-bg:#FFFFFF; --chip-bd:#C9D6F2; --chip-sh:rgba(30,58,138,.28);
+  --art-bg:linear-gradient(180deg,#FFFFFF 0%,#EEF3FD 100%); --art-ink:#1E3A8A; --art-g1:rgba(37,99,235,.16); --art-g2:rgba(30,58,138,.12); --art-c1:rgba(30,58,138,.20); --art-c2:rgba(37,99,235,.30);
+  --art-text:#14183F; --art-sub:#4B5675; --art-note:#6B7694; --art-bdr:rgba(30,58,138,.28); --art-btn-bg:#FFFFFF; --art-btn-ink:#1E1B4B; --art-btn-bd:rgba(30,58,138,.30); --art-sim:#2563EB; --art-ecg:#2563EB; --art-n1:30,58,138; --art-n2:37,99,235;
+  --on-pr: #fff; --warn: #B35F08; --warn-soft: #FBE9DB; --t-fast: 160ms; --edge: #B4BFC8; --sec-soft: #CFE3EC;
   --serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif; --disp: 'Space Grotesk', Arial, sans-serif; --body: 'IBM Plex Sans', Arial, sans-serif; --mono: 'IBM Plex Sans', ui-monospace, monospace;
   color-scheme: light;
+}
+
+/* dark theme: same tokens, new values. Brand blue stays for fills; --prt is the readable blue for text on dark. */
+:root[data-theme="dark"] {
+  --bg: #070D19; --surface: #0F172A; --surface2: #162036; --ink: #E6EDF7; --muted: #8A97AD; --line: rgba(255,255,255,.09); --line2: rgba(255,255,255,.09);
+  --pr: #22D3EE; --prt: #22D3EE; --on-pr: #04222B; --sec: #22D3EE; --forest: #22D3EE; --acc-text: #22D3EE;
+  --accent: #22D3EE; --accent-ink: #04222B; --accent-soft: rgba(34,211,238,.10);
+  --good: #10B981; --good-soft: rgba(16,185,129,.14); --bad: #EF4444; --bad-soft: rgba(239,68,68,.14); --ai: #A78BFA; --ai-soft: rgba(167,139,250,.12);
+  --deep: #04070F; --on-deep: #9FB0C8; --pr-soft: rgba(34,211,238,.10); --glass: rgba(7,13,25,.88); --shadow-c: 0,0,0;
+  --lg1:#5EEAD4; --lg2:#22D3EE; --lg3:#3B82F6; --lgf1:#22D3EE; --lgf2:#2563EB; --chip-bg:linear-gradient(145deg,#0B1636,#10224F); --chip-bd:rgba(255,255,255,.12); --chip-sh:rgba(34,211,238,.45);
+  --art-bg:linear-gradient(180deg,#060B18,#0A1636); --art-ink:#9FEFFF; --art-g1:rgba(34,211,238,.28); --art-g2:rgba(37,99,235,.38); --art-c1:rgba(34,211,238,.28); --art-c2:rgba(59,130,246,.45);
+  --art-text:#FFFFFF; --art-sub:#B6C3DA; --art-note:#7E8CA6; --art-bdr:rgba(255,255,255,.25); --art-btn-bg:rgba(255,255,255,.06); --art-btn-ink:#FFFFFF; --art-btn-bd:rgba(255,255,255,.28); --art-sim:#22D3EE; --art-ecg:#22D3EE; --art-n1:34,211,238; --art-n2:94,234,212;
+  --warn: #F5B14C; --warn-soft: rgba(245,177,76,.12); --edge: #2A3550; --sec-soft: rgba(34,211,238,.16); --hdr: #22D3EE; --hdr-ink: #04222B; color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #070D19; --surface: #0F172A; --surface2: #162036; --ink: #E6EDF7; --muted: #8A97AD; --line: rgba(255,255,255,.09); --line2: rgba(255,255,255,.09);
+    --pr: #22D3EE; --prt: #22D3EE; --on-pr: #04222B; --sec: #22D3EE; --forest: #22D3EE; --acc-text: #22D3EE;
+    --accent: #22D3EE; --accent-ink: #04222B; --accent-soft: rgba(34,211,238,.10);
+    --good: #10B981; --good-soft: rgba(16,185,129,.14); --bad: #EF4444; --bad-soft: rgba(239,68,68,.14); --ai: #A78BFA; --ai-soft: rgba(167,139,250,.12);
+    --deep: #04070F; --on-deep: #9FB0C8; --pr-soft: rgba(34,211,238,.10); --glass: rgba(7,13,25,.88); --shadow-c: 0,0,0;
+    --lg1:#5EEAD4; --lg2:#22D3EE; --lg3:#3B82F6; --lgf1:#22D3EE; --lgf2:#2563EB; --chip-bg:linear-gradient(145deg,#0B1636,#10224F); --chip-bd:rgba(255,255,255,.12); --chip-sh:rgba(34,211,238,.45);
+  --art-bg:linear-gradient(180deg,#060B18,#0A1636); --art-ink:#9FEFFF; --art-g1:rgba(34,211,238,.28); --art-g2:rgba(37,99,235,.38); --art-c1:rgba(34,211,238,.28); --art-c2:rgba(59,130,246,.45);
+  --art-text:#FFFFFF; --art-sub:#B6C3DA; --art-note:#7E8CA6; --art-bdr:rgba(255,255,255,.25); --art-btn-bg:rgba(255,255,255,.06); --art-btn-ink:#FFFFFF; --art-btn-bd:rgba(255,255,255,.28); --art-sim:#22D3EE; --art-ecg:#22D3EE; --art-n1:34,211,238; --art-n2:94,234,212;
+  --warn: #F5B14C; --warn-soft: rgba(245,177,76,.12); --edge: #2A3550; --sec-soft: rgba(34,211,238,.16); --hdr: #22D3EE; --hdr-ink: #04222B; color-scheme: dark;
+  }
 }
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); }
@@ -25,23 +58,23 @@ a { color: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 main { padding-block: 28px 56px; }
-section[hidden], .screen[hidden] { display: none; }
+section[hidden], .screen[hidden], main > section[hidden] { display: none !important; }
 
 /* app bar */
 header.top { background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
 .topin { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; padding-block: 10px; }
 .navl { display: flex; align-items: center; gap: 6px 26px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--pr); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--prt); }
 .brand b { font: 700 1.25rem var(--disp); }
 nav { display: flex; gap: 2px; flex-wrap: wrap; }
 nav a { text-decoration: none; padding: 8px 12px; font-weight: 500; font-size: .95rem; color: var(--muted); }
 nav a:hover { color: var(--ink); }
-nav a[aria-current="page"] { color: var(--pr); box-shadow: inset 0 -2px 0 var(--pr); }
+nav a[aria-current="page"] { color: var(--prt); box-shadow: inset 0 -2px 0 var(--pr); }
 .stat { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
-.duepill { font: 500 .86rem var(--mono); color: var(--pr); border: 1.5px solid var(--pr); border-radius: 99px; padding: 3px 12px; text-decoration: none; }
-.duepill:hover { background: var(--pr); color: #fff; }
+.duepill { font: 500 .86rem var(--mono); color: var(--prt); border: 1.5px solid var(--pr); border-radius: 99px; padding: 3px 12px; text-decoration: none; }
+.duepill:hover { background: var(--pr); color: var(--on-pr); }
 .mono { font-family: var(--mono); font-size: .86rem; }
-.acc { color: #B35F08; font-weight: 500; }
+.acc { color: var(--acc-text); font-weight: 500; }
 .mut { color: var(--muted); }
 
 /* shared */
@@ -219,6 +252,8 @@ a.mcard:hover { border-color: var(--forest); }
 .flag { background: var(--bad-soft); border-radius: 10px; padding: 12px 14px; font-size: .94rem; }
 
 /* about */
+.abpub{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line);color:var(--prt)}
+body.bare .abpub{display:flex}.abpub .brand b{font:700 1.2rem var(--disp)}.abpubr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.abpubr .btn{text-decoration:none;padding:8px 16px}
 .steps3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
 .phase { display: grid; gap: 8px; align-content: start; }
 .phase h3 { color: var(--accent); }
@@ -232,8 +267,8 @@ footer { border-top: 1px solid var(--line); padding-block: 18px 28px; color: var
 /* Mastery Atlas additions */
 .card, .mcard, .fbcard, .act li, .facts div, .sumstats div, .kpis div, .reslist li, .opt, .note, .hint, .banner, .flag, .score, .slips li { border-radius: 4px; }
 .btn, .seg button, .ansrow input, .nameinp, .field input { border-radius: 4px; }
-.link { color: var(--pr); }
-.st.build, .tag { color: #8A4A05; }
+.link { color: var(--prt); }
+.st.build, .tag { color: var(--warn); }
 .lab { font: 500 .75rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 body.bare header.top, body.bare footer, body.bare .rxpill, body.insession .rxpill { display: none; }
 .homegrid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: 48px; align-items: start; }
@@ -242,8 +277,8 @@ body.bare header.top, body.bare footer, body.bare .rxpill, body.insession .rxpil
 .hleft h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 500; margin-top: 4px; }
 .mapbox { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 8px; }
 .mapsvg { display: block; width: 100%; height: auto; max-width: 100%; }
-.mapsvg line { stroke: #C5CFD6; stroke-width: 1.5; }
-.mapsvg .ml { font: 400 13px var(--body); fill: #1E1B4B; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.mapsvg line { stroke: var(--line); stroke-width: 1.5; }
+.mapsvg .ml { font: 400 13px var(--body); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
 .mapsvg .mn { font: 400 13px var(--mono); text-anchor: middle; }
 .mapsvg a polygon { transition: stroke-width .15s; }
 .mapsvg a:hover polygon { stroke-width: 4; }
@@ -260,7 +295,7 @@ body.bare header.top, body.bare footer, body.bare .rxpill, body.insession .rxpil
 .src { display: flex; gap: 6px; align-items: center; font: normal 400 .8rem var(--body); color: var(--muted); margin-top: 6px; }
 .nrow { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); text-decoration: none; color: inherit; }
 .nrow:last-child { border-bottom: 1px solid var(--line); }
-.nrow:hover b { color: var(--pr); }
+.nrow:hover b { color: var(--prt); }
 .nrow i { width: 4px; background: var(--pr); border-radius: 2px; flex: none; }
 .drugrow { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
 .drugrow:last-child { border-bottom: 1px solid var(--line); }
@@ -271,7 +306,7 @@ body.bare header.top, body.bare footer, body.bare .rxpill, body.insession .rxpil
 /* login and onboarding */
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: calc(100vh - 80px); margin-inline: calc(50% - 50vw); }
 @media (max-width: 800px) { .split { grid-template-columns: minmax(0, 1fr); min-height: 0; } }
-.splitl { background: var(--ink); color: #fff; padding: 48px max(24px, env(safe-area-inset-left, 0px)) 48px 56px; display: grid; gap: 28px; align-content: space-between; position: relative; overflow: hidden; }
+.splitl { background: var(--deep); color: #fff; padding: 48px max(24px, env(safe-area-inset-left, 0px)) 48px 56px; display: grid; gap: 28px; align-content: space-between; position: relative; overflow: hidden; }
 .splitl .brand { color: #fff; }
 .splitl h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.1; }
 .splitl ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; color: #D8D6F0; }
@@ -293,7 +328,7 @@ body.bare header.top, body.bare footer, body.bare .rxpill, body.insession .rxpil
 .goal[aria-checked="true"] { border: 2px solid var(--pr); padding: 17px; }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .chips button { font: 500 .95rem var(--body); height: 42px; padding: 0 18px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
-.chips button[aria-pressed="true"] { border: 2px solid var(--pr); background: #E8F0FE; color: var(--pr); padding: 0 17px; }
+.chips button[aria-pressed="true"] { border: 2px solid var(--pr); background: var(--pr-soft); color: var(--prt); padding: 0 17px; }
 .rowbtns { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 .maplist { display: none; }
@@ -338,7 +373,7 @@ body.bare .tutorpanel,body.insession .tutorpanel{display:none}
 .paper .errline{font:inherit}
 .errline:hover:not(:disabled){border-color:var(--paper-ink);background:rgba(27,42,107,.05)}
 .errline:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
-.errline[aria-pressed="true"]{border:1px solid var(--primary);background:rgba(37,99,235,.08)}
+.errline[aria-pressed="true"]{border:1px solid var(--primary);background:color-mix(in srgb, var(--pr) 10%, transparent)}
 .errline.right{border:1px solid var(--good);background:var(--good-soft)}
 .errline.wrong{border:1px solid var(--bad);background:var(--bad-soft)}
 .errline:disabled{cursor:default}
@@ -357,20 +392,20 @@ body.bare .tutorpanel,body.insession .tutorpanel{display:none}
 .pcard .who{color:var(--muted);font-size:.9rem}
 .bubble{max-width:92%;padding:9px 12px;border-radius:4px;font-size:.93rem;line-height:1.45;overflow-wrap:anywhere}
 .bubble.pt{background:var(--surface2);justify-self:start}
-.bubble.you{background:rgba(37,99,235,.09);border:1px solid rgba(37,99,235,.25);justify-self:end}
+.bubble.you{background:color-mix(in srgb, var(--pr) 12%, transparent);border:1px solid rgba(37,99,235,.25);justify-self:end}
 .bubble small{display:block;color:var(--muted);font-size: .9rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
 .stepnote{font-size:.9rem;line-height:1.45;padding:10px 12px;border-radius:4px;border:1px solid var(--line);background:var(--surface)}
 .stepnote.best{border-color:var(--good);background:var(--good-soft)}
 .stepnote.bad{border-color:var(--bad);background:var(--bad-soft)}
 .billbox{background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden}
-.billbar{background:var(--ink);color:#fff;padding:8px 14px;font:500 .82rem 'IBM Plex Sans',ui-monospace,monospace;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.billbar{background:var(--deep);color:#fff;padding:8px 14px;font:500 .82rem 'IBM Plex Sans',ui-monospace,monospace;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .bitem{border:0;border-top:1px solid var(--line);margin:0;padding:12px 14px;display:grid;gap:8px;min-width:0}
 .bitem:first-of-type{border-top:0}
 .bitem legend{font:700 1rem var(--disp);padding:0}
 .bmeta{font-size:.86rem;color:var(--muted)}
 .batchrow{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:4px;cursor:pointer;font:500 .84rem/1.4 'IBM Plex Sans',ui-monospace,monospace;overflow-wrap:anywhere}
 .batchrow input{margin-top:3px}
-.batchrow:has(input:checked){border-color:var(--primary);background:rgba(37,99,235,.07)}
+.batchrow:has(input:checked){border-color:var(--primary);background:color-mix(in srgb, var(--pr) 10%, transparent)}
 .batchrow.right{border-color:var(--good)!important;background:var(--good-soft)!important}
 .batchrow.wrong{border-color:var(--bad)!important;background:var(--bad-soft)!important}
 .bqty{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -386,14 +421,14 @@ h1,h2,h3{letter-spacing:-.015em}
 .pagehead h1{font-size:clamp(2rem,4.6vw,3.1rem);letter-spacing:-.025em;line-height:1.08}
 .pagehead .lead{font-size:1.1rem}
 h2{font-size:1.65rem}
-.avatar{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:inline-grid;place-items:center;font:600 .95rem var(--disp);text-decoration:none;flex:none}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;display:inline-grid;place-items:center;font:600 .95rem var(--disp);text-decoration:none;flex:none}
 .avatar:hover{background:var(--pr)}
 header.top .topin{padding-block:12px}
 .appfoot{background:var(--surface);margin-top:24px;padding-block:34px 28px}
 .fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px 32px}
 .fgrid h4{margin:0 0 10px;font:500 .74rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .fgrid a{display:block;text-decoration:none;padding:3px 0;font-size:.92rem}
-.fgrid a:hover{color:var(--pr)}
+.fgrid a:hover{color:var(--prt)}
 .fbrand p{margin-top:10px;max-width:34ch;font-size:.9rem}
 .fnote{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size: .9rem}
 @media (max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
@@ -409,21 +444,21 @@ header.top .topin{padding-block:12px}
 .landing{background:var(--bg)}
 .landing[hidden]{display:none}
 .lin{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.lhead{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:rgba(248,250,249,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.lhead{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--glass);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .lhead .lin{display:flex;align-items:center;gap:12px 28px;padding-block:12px;flex-wrap:wrap}
 .lnav{display:flex;gap:4px;flex:1;justify-content:center}
 .lnav button{font:500 .95rem var(--body);background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;min-height:40px}
 .lnav button:hover{color:var(--ink)}
 .lauth{display:flex;align-items:center;gap:14px;margin-left:auto}
 .llog{font:600 .95rem var(--body);text-decoration:none;color:var(--ink);padding:8px 4px}
-.llog:hover{color:var(--pr)}
+.llog:hover{color:var(--prt)}
 .lauth .btn{padding:9px 18px}
 @media (max-width:760px){.lnav{display:none}}
 .lhero{padding-block:clamp(36px,7vw,92px) clamp(36px,6vw,72px)}
 .herogrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px 48px;align-items:center}
 @media (max-width:900px){.herogrid{grid-template-columns:1fr}}
 .lhero h1{font-size:clamp(2.7rem,7.2vw,5.4rem);line-height:.98;letter-spacing:-.045em;font-weight:700;margin:14px 0 22px;text-wrap:balance}
-.lhero h1 .serif{color:var(--pr);letter-spacing:-.02em;font-weight:500}
+.lhero h1 .serif{color:var(--prt);letter-spacing:-.02em;font-weight:500}
 .herolead{font-size:clamp(1.08rem,1.9vw,1.3rem);line-height:1.55;color:var(--muted);max-width:52ch}
 .herocta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn.big{padding:14px 26px;font-size:1.02rem}
@@ -432,7 +467,7 @@ header.top .topin{padding-block:12px}
 .heromap{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:18px 18px 14px}
 .heromap svg{width:100%;height:auto;display:block}
 .heromap figcaption{margin-top:8px;font-size: .9rem;color:var(--muted);display:grid;gap:2px}
-.strip{background:var(--ink);color:#fff}
+.strip{background:var(--deep);color:#fff}
 .strip .lin{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;padding-block:14px;font:500 .8rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .strip i{width:7px;height:7px;background:var(--accent);transform:rotate(45deg);flex:none}
 .lsec{padding-block:clamp(48px,8vw,104px)}
@@ -449,7 +484,7 @@ header.top .topin{padding-block:12px}
 @media (max-width:700px){.gap4{grid-template-columns:1fr}.gap4 article,.gap4 article:nth-child(even){padding:22px 0;border-left:0}}
 .modgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
 .modgrid .mcard{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:22px;display:grid;gap:8px;align-content:start}
-.modgrid .mcard:first-child{grid-column:span 2;background:var(--ink);color:#fff;border-color:var(--ink)}
+.modgrid .mcard:first-child{grid-column:span 2;background:var(--deep);color:#fff;border-color:var(--ink)}
 .modgrid .mcard:first-child p{color:#D5D3EE}
 .modgrid .mcard svg{color:var(--sec)}
 .modgrid .mcard:first-child svg{color:#9CC9DB}
@@ -474,10 +509,10 @@ header.top .topin{padding-block:12px}
 .fb2:nth-child(3) i::after{background:var(--accent)}
 .fb2 b{font:500 .85rem var(--mono);text-align:right}
 @media (max-width:480px){.fb2{grid-template-columns:1fr 2.2rem}.fb2 i{grid-column:1/-1;order:3}}
-.ctaband{background:var(--pr);color:#fff;padding-block:clamp(44px,7vw,84px)}
+.ctaband{background:var(--pr);color:var(--on-pr);padding-block:clamp(44px,7vw,84px)}
 .ctaband h2{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.035em;color:#fff}
 .ctaband p{margin-top:8px;font-size:1.1rem;color:#DCE7FF}
-.lfoot{background:var(--ink);color:#C9C7E6;padding-block:36px}
+.lfoot{background:var(--deep);color:var(--on-deep);padding-block:36px}
 .lfgrid{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:28px}
 .lfoot h4{margin:0 0 8px;font:500 .74rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff}
 .lfoot a{display:block;color:#C9C7E6;text-decoration:none;padding:3px 0;font-size:.92rem}
@@ -492,17 +527,17 @@ header.top .topin{padding-block:12px}
 .revgrid>*{min-width:0}
 .revnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .revnums div{display:grid;gap:2px}
-.revnums b{font:700 2rem/1 var(--disp);color:var(--pr)}
+.revnums b{font:700 2rem/1 var(--disp);color:var(--prt)}
 .revnums span{font-size: .9rem;color:var(--muted)}
 .plainlist{margin:10px 0 0;padding-left:1.1rem;display:grid;gap:7px}
 .revtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
-.link{background:none;border:0;padding:0;font:600 .95rem var(--body);color:var(--pr);text-decoration:underline;cursor:pointer}
+.link{background:none;border:0;padding:0;font:600 .95rem var(--body);color:var(--prt);text-decoration:underline;cursor:pointer}
 #revise .stepbar i{transition:width .25s}
 .flash{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,4vw,34px);margin-top:16px;max-width:760px}
 .fcmeta{margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .fcfront{font:600 clamp(1.15rem,3.2vw,1.5rem)/1.35 var(--disp);margin-top:6px;overflow-wrap:anywhere}
 .fcfront.mono{font:500 1rem/1.5 var(--mono)}
-.fcback{margin-top:18px;padding:16px;border-left:4px solid var(--ai);background:#F3EDFE;border-radius:4px;line-height:1.6;overflow-wrap:anywhere}
+.fcback{margin-top:18px;padding:16px;border-left:4px solid var(--ai);background:var(--ai-soft);border-radius:4px;line-height:1.6;overflow-wrap:anywhere}
 .fcback .src{margin-top:10px;font-size: .9rem;color:var(--muted);display:flex;gap:6px;align-items:center}
 .rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
 .rate small,.btn small{font:500 .72rem var(--mono);opacity:.6;margin-left:4px}
@@ -520,15 +555,15 @@ header.top .topin{padding-block:12px}
 .xopts{display:grid;gap:8px}
 .xopt{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:11px 12px;border:1.5px solid var(--line);border-radius:4px;background:var(--surface);cursor:pointer;overflow-wrap:anywhere}
 .xopt input{position:absolute;opacity:0;pointer-events:none}
-.xopt:has(input:checked){border-color:var(--pr);background:#EAF1FE}
-.xopt:has(input:checked) .ltr{background:var(--pr);color:#fff}
+.xopt:has(input:checked){border-color:var(--prt);background:var(--pr-soft)}
+.xopt:has(input:checked) .ltr{background:var(--pr);color:var(--on-pr)}
 .xopt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
 .xfoot{display:grid;gap:8px;margin:8px 0 24px}
 .xrev summary{cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:600}
 .xrev p,.xrev ol{margin-top:10px}
 .xrev.good{border-left:4px solid var(--good)}.xrev.bad{border-left:4px solid var(--bad)}
 .profhead{display:flex;gap:18px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
-.bigav{width:76px;height:76px;border-radius:50%;background:var(--pr);color:#fff;display:grid;place-items:center;font:700 2rem var(--disp);flex:none}
+.bigav{width:76px;height:76px;border-radius:50%;background:var(--pr);color:var(--on-pr);display:grid;place-items:center;font:700 2rem var(--disp);flex:none}
 .badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:12px}
 .badge{display:grid;gap:3px;justify-items:start;padding:12px;border:1px dashed var(--line);border-radius:4px;color:var(--muted)}
 .badge span{font-size: .9rem}
@@ -552,15 +587,15 @@ header.top .topin{padding-block:12px}
 /* need section on landing */
 .needgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;margin-top:28px;border-top:1px solid var(--line)}
 .needgrid article{padding:22px 22px 22px 0;border-bottom:1px solid var(--line);display:grid;gap:8px;align-content:start}
-.needgrid b{font:700 clamp(2.4rem,5vw,3.4rem)/1 var(--disp);letter-spacing:-.04em;color:var(--pr)}
+.needgrid b{font:700 clamp(2.4rem,5vw,3.4rem)/1 var(--disp);letter-spacing:-.04em;color:var(--prt)}
 .needgrid p{color:var(--muted);max-width:34ch}
 .needgrid a{font:500 .8rem var(--mono);color:var(--sec)}
 .neednote{margin-top:18px;max-width:70ch;color:var(--muted);font-size:.95rem}
 
-.miniq{padding:clamp(16px,3vw,24px);display:grid;gap:12px;box-shadow:0 18px 40px -22px rgba(30,27,75,.35)}
+.miniq{padding:clamp(16px,3vw,24px);display:grid;gap:12px;box-shadow:0 18px 40px -22px rgba(var(--shadow-c),.35)}
 .miniq .xrx{font-size:.95rem}
 .miniopt{text-align:left;font:500 .95rem/1.4 var(--body);padding:10px 12px;border:1.5px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);cursor:pointer;display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;overflow-wrap:anywhere}
-.miniopt:hover:not(:disabled){border-color:var(--pr)}
+.miniopt:hover:not(:disabled){border-color:var(--prt)}
 .miniopt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .miniopt:disabled{cursor:default}
 .miniopt.right{border-color:var(--good);background:var(--good-soft)}
@@ -573,16 +608,16 @@ header.top .topin{padding-block:12px}
 /* exam prep screen */
 .modetabs{display:inline-flex;border:1.5px solid var(--line);border-radius:4px;overflow:hidden;margin:6px 0 22px}
 .modetabs button{font:600 .95rem var(--body);padding:10px 18px;border:0;background:var(--surface);color:var(--ink);cursor:pointer}
-.modetabs button[aria-pressed=true]{background:var(--pr);color:#fff}
+.modetabs button[aria-pressed=true]{background:var(--pr);color:var(--on-pr)}
 .modetabs button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .subgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:12px}
 .subc{border:1px solid var(--line);border-radius:4px;padding:16px;background:var(--surface);display:grid;gap:8px;align-content:start}
-.subc.live{border-color:var(--pr);box-shadow:0 0 0 1px var(--pr) inset}
+.subc.live{border-color:var(--prt);box-shadow:0 0 0 1px var(--pr) inset}
 .subc h3{font-size:1.02rem}.subc p{color:var(--muted);font-size:.9rem}
 .subc .st{justify-self:start}
 .planrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .prepstrip{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.cdown b{font:700 2.2rem/1 var(--disp);color:var(--pr)}
+.cdown b{font:700 2.2rem/1 var(--disp);color:var(--prt)}
 
 /* motion: short, calm, and off when the viewer prefers reduced motion */
 @keyframes psIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
@@ -600,7 +635,7 @@ main > section:not([hidden]), #welcome:not([hidden]), .screen:not([hidden]){anim
 .btn:hover:not(:disabled){transform:translateY(-1px)}
 .btn:active:not(:disabled),.opt:active:not(:disabled),.miniopt:active:not(:disabled){transform:translateY(0) scale(.98)}
 .opt:hover:not(:disabled),.miniopt:hover:not(:disabled),.xopt:hover{transform:translateX(3px)}
-.modc:hover,.subc:hover,.goal:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px rgba(30,27,75,.35)}
+.modc:hover,.subc:hover,.goal:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px rgba(var(--shadow-c),.35)}
 .opt.right,.miniopt.right{animation:psPop .25s ease-out}
 .opt.wrong,.miniopt.wrong{animation:psShake .3s ease-out}
 @keyframes psShake{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
@@ -612,7 +647,7 @@ html{scroll-behavior:smooth}
 #fb{display:grid;gap:10px;margin-top:14px}
 #fb .btn{justify-self:start}
 .opt.explbtn{align-items:center;border-style:dashed}
-.opt.explbtn .ltr{background:var(--ink);color:#fff;font-family:var(--serif);font-style:italic}
+.opt.explbtn .ltr{background:var(--deep);color:#fff;font-family:var(--serif);font-style:italic}
 .opt.explbtn.good{border-color:var(--good);background:var(--good-soft)}
 .opt.explbtn.bad{border-color:var(--bad);background:var(--bad-soft)}
 .opt.explbtn[aria-expanded=true]{border-style:solid}
@@ -629,19 +664,19 @@ html{scroll-behavior:smooth}
 .drugrow.focus{background:var(--accent-soft);margin-inline:-8px;padding-inline:8px;border-radius:4px}
 .clsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:8px}
 .clsgrid a{display:grid;gap:4px;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:var(--surface)}
-.clsgrid a:hover{border-color:var(--pr)}
+.clsgrid a:hover{border-color:var(--prt)}
 .clsgrid b{font:600 1.02rem var(--disp)}.clsgrid span{font-size:.85rem;color:var(--muted)}
 .fbcard .btn.learnbtn{margin-top:4px}
 
-.trialstrip{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:#fff;border:1px solid #D9E2E8;border-left:3px solid var(--accent,#D4783A);border-radius:8px;padding:10px 14px;margin:0 0 16px;font-size:.92rem}
-.trialnote{margin:0 0 12px;font-family:'IBM Plex Sans',Arial,sans-serif;font-size: .9rem;color:#3A8AAA}
+.trialstrip{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent,#D4783A);border-radius:8px;padding:10px 14px;margin:0 0 16px;font-size:.92rem}
+.trialnote{margin:0 0 12px;font-family:'IBM Plex Sans',Arial,sans-serif;font-size: .9rem;color:var(--sec)}
 .lockbox{max-width:620px;margin:8vh auto;padding:28px;display:grid;gap:12px}
 
 #splash{position:fixed;inset:0;z-index:9999;background:#F8FAF9;display:grid;place-items:center;align-content:center;gap:0;cursor:pointer;transition:opacity .55s ease,visibility .55s}
 #splash.out{opacity:0;visibility:hidden}
 #splash{font-family:'Roboto','IBM Plex Sans',Arial,sans-serif}
 #splash .sbox{display:grid;justify-items:center;gap:10px;padding:24px;text-align:center}
-#splash svg{width:132px;height:auto;overflow:visible;margin-bottom:14px}
+#splash .sbox > svg{width:132px;height:auto;overflow:visible;margin-bottom:14px}#splash .sp-logo{width:104px;height:104px;border-radius:30px;margin-bottom:14px}#splash .sp-logo svg{width:72px;height:72px;margin:0}
 #splash .hx{fill:none;stroke:#2563EB;stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:spDraw 1.2s cubic-bezier(.6,.1,.2,1) .2s forwards}
 #splash .dt{fill:#2563EB;opacity:0;transform-origin:60px 60px;transform:scale(.1);animation:spPop .6s cubic-bezier(.3,1.5,.5,1) 1.2s forwards}
 #splash .wl{font:400 .95rem 'Roboto',Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#3A8AAA;opacity:0;animation:spIn .6s ease 1.6s forwards}
@@ -655,7 +690,7 @@ html{scroll-behavior:smooth}
 @keyframes spPop{to{opacity:1;transform:none}}
 
 .otprow{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px}
-.otpdemo{display:block;margin-top:8px;padding:8px 10px;border:1px dashed var(--accent,#D4783A);border-radius:6px;background:#FBE9DB;color:#1E1B4B;font-family:'IBM Plex Sans',Arial,sans-serif;font-size: .9rem}
+.otpdemo{display:block;margin-top:8px;padding:8px 10px;border:1px dashed var(--accent,#D4783A);border-radius:6px;background:var(--accent-soft);color:var(--ink);font-family:'IBM Plex Sans',Arial,sans-serif;font-size: .9rem}
 #lotp{letter-spacing:.35em;font-family:'IBM Plex Sans',Arial,sans-serif;font-size:1.2rem}
 
 /* readability pass: bold, simple sans type, larger sizes */
@@ -669,13 +704,9 @@ b,strong,.btn,.chip,nav a,.eyebrow,.lab,.mono{font-weight:700}
 .mono,.lab,.eyebrow,.st,.tiles span,.facts dt{font-family:var(--body);text-transform:none;letter-spacing:0}
 em,i,.ai,.serif,.think,.opt.explbtn .ltr{font-style:normal!important}
 .btn,button,input,select,textarea{font-size:1rem}
-.muted,.lead,.mcard p,.note{color:#3F3D63}
+.muted,.lead,.mcard p,.note{color:var(--muted)}
 
 /* landing top strip: brand blue */
-.lhead{background:#2563EB;border-bottom:0;box-shadow:0 2px 14px rgba(30,27,75,.18);backdrop-filter:none}
-.lhead .brand,.lhead .brand *{color:#fff}
-.lnav button{color:rgba(255,255,255,.88)}.lnav button:hover{color:#fff;background:rgba(255,255,255,.12);border-radius:8px}
-.llog{color:#fff}.llog:hover{color:#fff;text-decoration:underline}
 .lhead .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 /* community + tour */
 .comlist{display:grid;gap:10px;margin-top:10px}
@@ -683,14 +714,14 @@ em,i,.ai,.serif,.think,.opt.explbtn .ltr{font-style:normal!important}
 .comrow span{display:grid;gap:2px;min-width:0;flex:1 1 220px}.comrow small{color:var(--muted)}
 .board li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px}
 .board li.me{background:var(--accent-soft);font-weight:700}
-#community textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);resize:vertical}
+#community textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);resize:vertical}
 #tour{position:fixed;inset:0;z-index:9000;background:rgba(30,27,75,.55);display:grid;place-items:center;padding:16px}
-.tourbox{background:#fff;border-radius:14px;max-width:460px;width:100%;padding:24px;display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.tourbox{background:var(--surface);color:var(--ink);border-radius:14px;max-width:460px;width:100%;padding:24px;display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .tourbox h2{font-size:1.5rem}.tourbox p{line-height:1.55}
-.tdots{display:flex;gap:6px}.tdots i{width:8px;height:8px;border-radius:50%;background:#D5DCE3}.tdots i.on{background:var(--pr);width:22px;border-radius:4px}
+.tdots{display:flex;gap:6px}.tdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.tdots i.on{background:var(--pr);width:22px;border-radius:4px}
 .trow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
 
-.dangercard{border-color:#DC2626}.dangercard h3{color:#DC2626}
+.dangercard{border-color:var(--bad)}.dangercard h3{color:var(--bad)}
 .delopts{display:grid;gap:8px;margin-top:6px}.delopt{display:flex;gap:10px;align-items:center;font-size:1rem;cursor:pointer}.delopt input{width:18px;height:18px;accent-color:#2563EB}
 .field textarea{font:400 1rem var(--body);padding:12px 14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%;border-radius:4px;resize:vertical}
 .field textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
@@ -699,10 +730,10 @@ em,i,.ai,.serif,.think,.opt.explbtn .ltr{font-style:normal!important}
 .lsteps{display:flex;gap:6px;list-style:none;margin:0;padding:0;counter-reset:st}
 .lsteps li{flex:1;counter-increment:st;display:flex;align-items:center;gap:8px;font:600 .88rem var(--body);color:var(--muted);padding-top:8px;border-top:3px solid var(--line)}
 .lsteps li::before{content:counter(st);width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--line);color:var(--ink);font-size:.78rem}
-.lsteps li.on{color:var(--ink);border-top-color:#2563EB}.lsteps li.on::before{background:#2563EB;color:#fff}
-.lsteps li.done{color:var(--ink);border-top-color:#3A8AAA}.lsteps li.done::before{content:"\2713";background:#3A8AAA;color:#fff}
+.lsteps li.on{color:var(--ink);border-top-color:var(--pr)}.lsteps li.on::before{background:#2563EB;color:#fff}
+.lsteps li.done{color:var(--ink);border-top-color:var(--sec)}.lsteps li.done::before{content:"\2713";background:#3A8AAA;color:#fff}
 .pwbox{position:relative;display:flex}.pwbox input{width:100%;padding-right:72px}
-.pwshow{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;color:#2563EB;font:600 .88rem var(--body);padding:10px;cursor:pointer}
+.pwshow{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--prt);font:600 .88rem var(--body);padding:10px;cursor:pointer}
 .pwmeter{display:flex;gap:4px}.pwmeter i{flex:1;height:6px;border-radius:3px;background:var(--line)}
 .pwmeter[data-s="1"] i:nth-child(1){background:#DC2626}.pwmeter[data-s="2"] i:nth-child(-n+2){background:#D4783A}.pwmeter[data-s="3"] i:nth-child(-n+3){background:#3A8AAA}.pwmeter[data-s="4"] i{background:#2563EB}
 #loginform [hidden]{display:none!important}
@@ -713,9 +744,193 @@ em,i,.ai,.serif,.think,.opt.explbtn .ltr{font-style:normal!important}
 .planbadge{position:absolute;top:-12px;left:16px;background:#D4783A;color:#1E1B4B;font:700 .78rem var(--body);padding:4px 12px;border-radius:999px}
 .planprice b{font:700 1.9rem var(--disp)}.planprice small{display:block;color:var(--muted);font-size:.85rem}
 .planlist{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px;flex:1}.planlist li{padding-left:22px;position:relative;line-height:1.4}.planlist li::before{content:"\2713";position:absolute;left:0;color:#3A8AAA;font-weight:700}
+
+.chsel{font:600 .9rem var(--body);padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);max-width:210px}
+.chsel:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+
+
+/* about */
+#about{display:grid;gap:20px}
+.abhero{display:grid;gap:12px;padding-block:8px 4px;max-width:820px}
+.abhero h1{font-size:clamp(1.8rem,4.6vw,2.9rem);letter-spacing:-.01em}
+.abchips{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.abchips li{display:flex;align-items:baseline;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px}
+.abchips b{font:700 1.35rem var(--disp);color:var(--prt)}.abchips span{color:var(--muted);font-size:.95rem}
+.num{font-variant-numeric:tabular-nums}
+.abgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px}
+.abgrid>.card{min-width:0;display:grid;gap:14px;align-content:start}
+.abtabs{display:flex;gap:6px;flex-wrap:wrap}
+.abtabs button{font:600 .92rem var(--body);padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:background-color var(--t-fast),color var(--t-fast),border-color var(--t-fast)}
+.abtabs button:hover{border-color:var(--prt);color:var(--ink)}
+.abtabs button[aria-selected="true"]{background:var(--pr);border-color:var(--pr);color:var(--on-pr)}
+.abpanel{display:grid;gap:8px;padding:16px;border-radius:10px;background:var(--surface2);animation:abIn 180ms ease-out both}
+.abpanel[hidden]{display:none}.abpanel p{color:var(--ink)}
+@keyframes abIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.abscroll{overflow-x:auto}
+.abcmp table{width:100%;border-collapse:collapse;font-size:.92rem;table-layout:auto}
+@media (max-width:520px){.abcmp table{font-size:.86rem}.abcmp th,.abcmp td{padding:8px 6px}}
+.abcmp th,.abcmp td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word;hyphens:auto}.abcmp th[scope=row]{white-space:nowrap}
+.abcmp thead th{font:600 .8rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.abcmp tbody th{font-weight:600;color:var(--ink)}.abcmp td:last-child{color:var(--good);font-weight:600}.abcmp td:nth-child(2){color:var(--muted)}
+.abflow{display:grid;gap:14px}
+.abfsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative}
+.abfsteps li{display:grid;gap:6px;align-content:start;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.abn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pr);color:var(--on-pr);font:700 .95rem var(--disp)}
+.abfsteps li p{color:var(--muted);font-size:.95rem}
+.abbuild{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
+.abav{width:64px;height:64px;border-radius:14px;background:var(--deep);color:#fff;display:grid;place-items:center;font:700 1.3rem var(--disp)}
+.abbody{display:grid;gap:10px;min-width:0}
+.abrole{color:var(--muted)}
+.abtags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.abtags li{font:600 .82rem var(--body);padding:4px 12px;border-radius:999px;background:var(--pr-soft);color:var(--prt)}
+.abmission{font-size:1.02rem;color:var(--ink)}
+.ablinks{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 0}.ablinks .btn{text-decoration:none}
+.abdisc{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;max-width:900px}
+@media (max-width:820px){.abfsteps{grid-template-columns:minmax(0,1fr)}.abbuild{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.abpanel{animation:none}}
+
+
+/* dark clinical look: panels, hairline borders, cyan accent */
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .miniq{box-shadow:none}
+.num,.mono,.tiles b,.abchips b{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.card,.modc,.subc,.mcard{transition:border-color 200ms ease,transform 200ms ease,background-color 200ms ease}
+
+
+/* pharma visuals */
+.telem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:center;margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);max-width:560px}
+.telem .mol{width:64px;height:54px;color:var(--prt);opacity:.9}
+.telem .ecg{width:100%;height:46px;display:block;color:var(--prt)}
+.ecgp{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:480;stroke-dashoffset:480;animation:ecgRun 2.6s linear infinite}
+@keyframes ecgRun{0%{stroke-dashoffset:480}60%{stroke-dashoffset:0}100%{stroke-dashoffset:-480}}
+.tnums{display:flex;gap:18px;flex-wrap:wrap;margin-top:4px}
+.tnums span{display:flex;align-items:baseline;gap:5px}.tnums i{font:600 .72rem var(--body);letter-spacing:.08em;color:var(--muted);font-style:normal!important}
+.tnums b{font-size:1.02rem;color:var(--ink)}.tnums u{text-decoration:none;font-size:.74rem;color:var(--muted)}
+.tnote{grid-column:1/-1;font-size:.78rem;color:var(--muted);margin:0}
+.abic{width:64px;height:40px;color:var(--prt);margin-bottom:4px}
+.abfsteps .curve{stroke-dasharray:90;stroke-dashoffset:90;animation:abCurve 1.6s ease-out .3s forwards}
+@keyframes abCurve{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ecgp{animation:none;stroke-dashoffset:0}.abfsteps .curve{animation:none;stroke-dashoffset:0}}
+@media (max-width:480px){.telem{grid-template-columns:minmax(0,1fr)}.telem .mol{display:none}}
+
+
+/* graphic-first landing + reveal on scroll */
+.gi{color:var(--prt);flex:none}
+.nc{align-content:start}.nvis{position:relative;width:76px;height:76px;display:grid;place-items:center;color:var(--prt);margin-bottom:4px}
+.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4}.rbg{stroke:var(--line)}
+.rfg{stroke:var(--prt);stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1.1s cubic-bezier(.2,.7,.2,1) .25s}
+.in .rfg,.nc.in .rfg{stroke-dasharray:var(--p) 100}
+.rn{position:relative;font-size:.95rem;font-weight:600;color:var(--ink)}
+.needgrid b{font-size:clamp(1.9rem,3.6vw,2.6rem)}
+.gap4{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-top:0}
+.gap4 article,.gap4 article:nth-child(even){padding:24px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);align-content:start;gap:8px;transition:border-color 200ms,transform 200ms}
+.gap4 article:hover{border-color:var(--prt);transform:translateY(-3px)}
+.gvis{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;background:var(--pr-soft);margin-bottom:6px}
+.gap4 h3{font-size:1.15rem}
+@media (max-width:900px){.gap4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.gap4{grid-template-columns:1fr}}
+.modgrid .mcard,.modc{border-radius:14px}
+.modc .mic{width:60px;height:60px;border-radius:16px;background:var(--pr-soft);display:grid;place-items:center;color:var(--prt);margin-bottom:6px}
+.modc .mic svg{width:32px;height:32px}
+.tvis{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;background:var(--pr-soft)}
+.three li{border-top:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:22px;position:relative}
+.three .num{position:absolute;right:18px;top:12px;font-size:2.2rem;opacity:.35}
+.lead2{font-size:1.1rem;color:var(--muted)}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity 650ms cubic-bezier(.2,.7,.2,1),transform 650ms cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .modgrid > *,.js .needgrid > *{animation:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.rfg{stroke-dasharray:var(--p) 100;transition:none}}
+
+/* shared header (landing and app look the same) */
+.lnav .lnavlink{color:var(--muted);text-decoration:none;padding:8px 12px;font-weight:500;font-size:.95rem}.lnav .lnavlink:hover{color:var(--ink)}
+.lgchip{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--chip-bg);box-shadow:inset 0 0 0 1px var(--chip-bd),0 4px 12px -6px var(--chip-sh);flex:none}
+.brand b .sim{color:var(--prt)}.brand b{letter-spacing:-.01em}
+.lhead .brand{color:var(--ink)}
+
+/* ===== 5-slide landing, smaller type ===== */
+.slide{min-height:100svh;display:grid;align-content:center;padding-block:clamp(56px,9vh,96px);scroll-margin-top:60px}
+.slide.alt{background:var(--surface);border-block:1px solid var(--line)}
+.slide .lin{width:100%}
+.lh2{font-size:clamp(1.35rem,2.5vw,2rem);line-height:1.18;letter-spacing:-.02em;max-width:26ch}
+.lov{font-size:.72rem}
+.needgrid{margin-top:26px}.needgrid b{font-size:clamp(1.5rem,2.6vw,2.1rem)}.needgrid p{font-size:.9rem}
+.nvis{width:60px;height:60px}.rn{font-size:.8rem}
+.neednote{font-size:.8rem;margin-top:18px}
+.herogrid{gap:32px 56px}
+.modgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.modgrid .modc,.modc{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:grid;gap:4px;align-content:start}
+.slide.alt .modc{background:var(--bg)}
+.modc h3{font-size:1rem}.modc p{font-size:.86rem;color:var(--muted)}
+.modc .mic{width:44px;height:44px;border-radius:12px}.modc .mic svg{width:24px;height:24px}
+.three{margin-top:22px;gap:12px}.three li{padding:14px 16px;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+.three .tvis{width:48px;height:48px;border-radius:12px;grid-row:span 2}.three h3{font-size:1rem;align-self:end}.three p{font-size:.86rem;align-self:start}
+.endgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.endcard{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:20px;display:grid;gap:12px;align-content:start}
+.endcard h3{font-size:1.15rem}
+.endcard .chatex{max-width:none;padding:0;border:0;background:none;gap:8px}
+.endcta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;padding:22px 24px;border-radius:14px;background:linear-gradient(135deg,#0A1636,#10307A);color:#fff}
+.endcta h2{font-size:clamp(1.2rem,2.2vw,1.6rem)}
+.endcta .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}.endcta .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (max-width:860px){.endgrid{grid-template-columns:1fr}.modgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.modgrid{grid-template-columns:1fr}.slide{min-height:auto}.slide.s-hero{min-height:calc(100svh - 64px)}}
+.telem{margin-top:18px;padding:12px 14px}.telem .mol{width:52px;height:44px}
+/* hero image slide */
+.s-hero{position:relative;overflow:hidden;min-height:calc(100svh - 66px);padding:0;background:var(--art-bg);color:var(--art-text);border-bottom:1px solid var(--line)}
+.hart{position:absolute;inset:0;overflow:hidden}
+.hart canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hart .glow{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+.hart .g1{width:46%;aspect-ratio:1;right:-6%;top:-12%;background:var(--art-g1)}
+.hart .g2{width:52%;aspect-ratio:1;left:-12%;bottom:-24%;background:var(--art-g2)}
+.ho{position:absolute;color:var(--art-ink);transform:translate(var(--tx,0px),var(--ty,0px));transition:transform 260ms ease-out;pointer-events:none}
+.ho svg{display:block;width:100%;height:auto;animation:hoFloat 7s ease-in-out infinite;animation-delay:var(--fd,0s)}
+@keyframes hoFloat{0%,100%{transform:translateY(0) rotate(var(--r0,0deg))}50%{transform:translateY(-12px) rotate(var(--r1,3deg))}}
+.hart .ecg2{position:absolute;left:0;right:0;bottom:7%;height:64px;opacity:.55;color:var(--art-ecg)}
+.hart .ecg2 path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:420 900;animation:ecgSlide 5s linear infinite}
+@keyframes ecgSlide{from{stroke-dashoffset:1320}to{stroke-dashoffset:0}}
+.hcenter{position:relative;z-index:2;min-height:calc(100svh - 66px);display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
+.lgchip.big{width:92px;height:92px;border-radius:26px;box-shadow:inset 0 0 0 1px var(--chip-bd),0 18px 50px -12px var(--chip-sh);animation:hoPulse 4.5s ease-in-out infinite}
+@keyframes hoPulse{0%,100%{box-shadow:inset 0 0 0 1px var(--chip-bd),0 18px 44px -14px var(--chip-sh)}50%{box-shadow:inset 0 0 0 1px var(--chip-bd),0 18px 60px -8px var(--chip-sh)}}
+.hname{font:700 clamp(2rem,4.6vw,3.2rem)/1.05 var(--disp);letter-spacing:-.03em;margin:0;color:var(--art-text)}.hname .sim{color:var(--art-sim)}
+.htag{font-size:clamp(.95rem,1.6vw,1.1rem);color:var(--art-sub);max-width:40ch}
+.s-hero .herocta{justify-content:center;margin-top:6px}.s-hero .btn:not(.primary){background:var(--art-btn-bg);color:var(--art-btn-ink);border-color:var(--art-btn-bd)}
+.s-hero .heronote{color:var(--art-note);font-size:.8rem;margin:0}
+.hscroll{position:absolute;z-index:2;left:50%;bottom:16px;transform:translateX(-50%);background:none;border:1px solid var(--art-bdr);color:var(--art-text);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;animation:hsBob 2.2s ease-in-out infinite}
+@keyframes hsBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+@media (max-width:700px){.ho.hide-s{display:none}.lgchip.big{width:76px;height:76px}.lgchip.big svg{width:52px;height:52px}}
+@media (prefers-reduced-motion:reduce){.ho svg,.hart .ecg2 path,.lgchip.big,.hscroll{animation:none}.hart .ecg2 path{stroke-dasharray:none}}
+/* logged-in home banner (same image, shorter) */
+.hbanner{position:relative;overflow:hidden;border-radius:16px;background:var(--art-bg);border:1px solid var(--line);color:var(--art-text);margin-bottom:22px;min-height:200px;display:grid;align-items:center}
+.hbanner .hart{border-radius:16px}.hbin{position:relative;z-index:2;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:26px clamp(18px,4vw,36px)}
+.hbin .lgchip{width:64px;height:64px;border-radius:18px}.hbin .lgchip svg{width:44px;height:44px}
+.hbin h1{font:700 clamp(1.3rem,2.6vw,1.9rem)/1.15 var(--disp);color:var(--art-text);margin:0;letter-spacing:-.02em}.hbin p{color:var(--art-sub);font-size:.92rem;margin:2px 0 0}
+.hbin .hbact{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}.hbin .btn:not(.primary){background:var(--art-btn-bg);color:var(--art-btn-ink);border-color:var(--art-btn-bd)}
+.hbanner .ho{opacity:.8}
+
+.hcenter > *{animation:hIn .8s cubic-bezier(.2,.7,.2,1) both}.hcenter > *:nth-child(2){animation-delay:.1s}.hcenter > *:nth-child(3){animation-delay:.2s}.hcenter > *:nth-child(4){animation-delay:.3s}.hcenter > *:nth-child(5){animation-delay:.4s}
+@keyframes hIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hcenter > *{animation:none}}
+#splash .sp-logo{animation:spLogo .9s cubic-bezier(.3,1.4,.5,1) .1s both,hoPulse 4.5s ease-in-out 1s infinite}@keyframes spLogo{from{opacity:0;transform:scale(.5) rotate(-12deg)}to{opacity:1;transform:none}}
+/* theme toggle */
+.lright{display:flex;align-items:center;gap:12px;margin-left:auto}
+.thbtn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;padding:0;transition:background var(--t-fast),border-color var(--t-fast),transform var(--t-fast)}
+.thbtn:hover{border-color:var(--prt);transform:translateY(-1px)}
+.thbtn .i-sun{display:none}
+:root[data-theme="dark"] .thbtn .i-sun{display:block}:root[data-theme="dark"] .thbtn .i-moon{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .thbtn .i-sun{display:block}:root:not([data-theme="light"]) .thbtn .i-moon{display:none}}
+body,.card,header.top,.chsel,.paper{transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lg1)"/><stop offset=".5" style="stop-color:var(--lg2)"/><stop offset="1" style="stop-color:var(--lg3)"/></linearGradient>
+<linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lgf1)"/><stop offset="1" style="stop-color:var(--lgf2)"/></linearGradient>
+<symbol id="lgm" viewBox="0 0 64 64">
+<polygon points="32,3.5 57,18 57,46 32,60.5 7,46 7,18" fill="none" stroke="url(#lgg)" stroke-width="3" stroke-linejoin="round"/>
+<g transform="rotate(-40 32 32)"><rect x="15" y="24.5" width="34" height="15" rx="7.5" fill="none" stroke="url(#lgg)" stroke-width="2.4"/>
+<path d="M32 24.5h-9.5a7.5 7.5 0 000 15H32z" fill="url(#lgf)"/><path d="M32 24.5v15" stroke="url(#lgg)" stroke-width="2.4"/></g>
+<circle cx="57" cy="18" r="3.2" fill="url(#lgg)"/><circle cx="7" cy="46" r="3.2" fill="url(#lgg)"/><circle cx="32" cy="3.5" r="2.2" fill="url(#lgg)"/>
+</symbol></defs></svg>
 <div id="splash" role="dialog" aria-label="Welcome to PharmaSim"><div class="sbox">
-<svg viewBox="0 0 120 120" aria-hidden="true"><polygon class="hx" pathLength="1" points="60,6 106.8,33 106.8,87 60,114 13.2,87 13.2,33"/><circle class="dt" cx="60" cy="60" r="7"/></svg>
+<span class="lgchip big sp-logo"><svg width="64" height="64" aria-hidden="true"><use href="#lgm"/></svg></span>
 <span class="wl">Welcome to</span>
 <h1 aria-label="PharmaSim"><span style="--i:0">P</span><span style="--i:1">h</span><span style="--i:2">a</span><span style="--i:3">r</span><span style="--i:4">m</span><span style="--i:5">a</span><span style="--i:6">S</span><span style="--i:7">i</span><span style="--i:8">m</span></h1>
 <p>Created by Digvijay Singh</p></div><small>Tap anywhere to skip</small></div>
@@ -727,9 +942,10 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
 <header class="top">
   <div class="wrap topin">
     <div class="navl">
-      <a class="brand" href="#home" aria-label="PharmaSim home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="22,12 17,20.7 7,20.7 2,12 7,3.3 17,3.3"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><b>PharmaSim</b></a>
+      <a class="brand" href="#home" aria-label="PharmaSim home"><span class="lgchip"><svg width="26" height="26" aria-hidden="true"><use href="#lgm"/></svg></span><b>Pharma<i class="sim">Sim</i></b></a>
       <nav aria-label="Sections">
         <a href="#home" data-nav="home">Home</a>
+        <a href="#about" data-nav="about">About</a>
         <a href="#train" data-nav="train">Practice</a>
         <a href="#cases" data-nav="cases">Cases</a>
         <a href="#exams" data-nav="exams">Exams</a>
@@ -740,104 +956,100 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
         <a href="#premium" data-nav="premium">Premium</a>
       </nav>
     </div>
-    <div class="stat"><a class="duepill" href="#revise">Due Today <b id="dueN">0</b></a><span class="mono acc" id="stk"></span><span class="mono mut" id="lh"></span><a class="avatar" id="avatar" href="#profile" aria-label="Your profile">S</a></div>
+    <div class="stat"><select id="chsel" class="chsel" aria-label="Chapter"></select><button type="button" class="thbtn" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="duepill" href="#revise">Due Today <b id="dueN">0</b></a><span class="mono acc" id="stk"></span><span class="mono mut" id="lh"></span><a class="avatar" id="avatar" href="#profile" aria-label="Your profile">S</a></div>
   </div>
 </header>
 
 <section id="welcome" class="landing" aria-label="PharmaSim" hidden>
   <header class="lhead"><div class="lin">
-    <a class="brand" href="#welcome" aria-label="PharmaSim"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="22,12 17,20.7 7,20.7 2,12 7,3.3 17,3.3"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg><b>PharmaSim</b></a>
-    <nav class="lnav" aria-label="Page sections"><button type="button" data-scroll="lneed">The need</button><button type="button" data-scroll="lwhy">Why</button><button type="button" data-scroll="lmodules">Modules</button><button type="button" data-scroll="lhow">How it works</button><button type="button" data-scroll="lfac">For faculty</button></nav>
-    <div class="lauth" id="lauth"><a class="llog" href="#login">Log in</a><a class="btn primary" href="#register">Register</a></div>
+    <a class="brand" href="#welcome" aria-label="PharmaSim"><span class="lgchip"><svg width="26" height="26" aria-hidden="true"><use href="#lgm"/></svg></span><b>Pharma<i class="sim">Sim</i></b></a>
+    <nav class="lnav" aria-label="Page sections"><a class="lnavlink" href="#about">About</a><button type="button" data-scroll="ltry">Try it</button><button type="button" data-scroll="lneed">The need</button><button type="button" data-scroll="lmodules">Modules</button><button type="button" data-scroll="lfac">Faculty</button></nav>
+    <div class="lright"><button type="button" class="thbtn" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><div class="lauth" id="lauth"><a class="llog" href="#login">Log in</a><a class="btn primary" href="#register">Register</a></div></div>
   </div></header>
 
-  <div class="lhero"><div class="lin herogrid">
-    <div class="herotxt">
-      <p class="lov">PharmaSim &middot; Pharmacist training simulator</p>
-      <h1>Practise the <em class="serif">counter</em> before you stand at&nbsp;it.</h1>
-      <p class="herolead">Read real-looking prescriptions, work out doses, catch errors, talk to simulated patients and make the bill. Every mistake is free here, and every one comes back later for revision.</p>
+  <!-- slide 1: hero image -->
+  <section class="slide s-hero" id="lhome" aria-label="PharmaSim">
+    <div class="hart" id="hart" aria-hidden="true"></div>
+    <div class="hcenter">
+      <span class="lgchip big"><svg width="64" height="64" aria-hidden="true"><use href="#lgm"/></svg></span>
+      <h1 class="hname">Pharma<i class="sim">Sim</i></h1>
+      <p class="htag">Practise the counter before you stand at it.</p>
       <div class="herocta"><button type="button" class="btn primary big" id="wguest">Try the live demo</button><a class="btn big" href="#register">Create your account</a></div>
-      <p class="heronote" style="margin-top:10px">No sign-up. The demo opens with sample progress so every screen has something to show.</p>
-      <p class="heronote">Built by B.Pharm students at Pt. Ravishankar Shukla University, Raipur. A prototype for training only.</p>
+      <p class="heronote">No sign-up needed. Prototype for training only.</p>
+    </div>
+    <button type="button" class="hscroll" data-scroll="ltry" aria-label="Scroll to the next section"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  </section>
+
+  <!-- slide 2: try one -->
+  <section class="slide" id="ltry"><div class="lin herogrid">
+    <div class="herotxt">
+      <p class="lov">Try one now</p>
+      <h2 class="lh2">Read. Calculate. <em class="serif">Catch the error.</em> Counsel.</h2>
+      <div class="telem" aria-label="Sample patient vitals, simulated">
+        <svg class="mol" viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="40,18 62,30 62,54 40,66 18,54 18,30"/><polygon points="40,18 62,30 62,54 40,66 18,54 18,30" transform="translate(44 22) scale(.7)"/><path d="M62 42h14M18 42H6"/></g><g fill="currentColor"><circle cx="76" cy="42" r="3.2"/><circle cx="6" cy="42" r="3.2"/><circle cx="40" cy="18" r="2.6"/><circle cx="62" cy="54" r="2.6"/></g></svg>
+        <div class="tmain"><svg class="ecg" viewBox="0 0 240 56" preserveAspectRatio="none" aria-hidden="true"><path class="ecgp" d="M0 30h38l6-4 6 4h14l5 12 6-34 7 40 6-18h22l6-5 7 5h30l6-4 6 4h26l5 12 6-34 7 40 6-18h22"/></svg>
+          <div class="tnums"><span><i>HR</i><b class="num">78</b><u>bpm</u></span><span><i>BP</i><b class="num">142/90</b><u>mmHg</u></span><span><i>K<sup>+</sup></i><b class="num">4.6</b><u>mmol/L</u></span></div></div>
+        <p class="tnote">Simulated vitals. Sample only.</p>
+      </div>
     </div>
     <div class="heromap"><div class="miniq card" id="miniq" aria-live="polite"></div></div>
-  </div></div>
+  </div></section>
 
-  <div class="strip"><div class="lin"><span>Antihypertensive drugs</span><i></i><span>10 drug classes</span><i></i><span>6 training modules</span><i></i><span>Rx tutor</span><i></i><span>Faculty view</span></div></div>
-
-    <section class="lsec" id="lneed"><div class="lin">
+  <!-- slide 3: the need -->
+  <section class="slide alt" id="lneed"><div class="lin">
     <p class="lov">The need</p>
-    <h2 class="lh2">Medication errors cost the world billions, and blood pressure is where <em class="serif">India's counters</em> meet them daily.</h2>
+    <h2 class="lh2">Errors are costly. Blood pressure is <em class="serif">everywhere.</em></h2>
     <div class="needgrid">
-      <article><b>$42 billion</b><p>Estimated yearly global cost associated with medication errors. WHO launched a challenge to halve severe avoidable medication harm.</p><a href="https://www.who.int/initiatives/medication-without-harm" target="_blank" rel="noopener">WHO, Medication Without Harm</a></article>
-      <article><b>18.1%</b><p>of Indians aged 15 to 49 had hypertension in NFHS-4 (2015-16), a sample of 731,864 people.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6499417" target="_blank" rel="noopener">Prenissl et al., PLOS Medicine, 2019</a></article>
-      <article><b>7.9%</b><p>of those with hypertension had it controlled. 44.7% knew their diagnosis and 13.3% were on treatment.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6499417" target="_blank" rel="noopener">Prenissl et al., PLOS Medicine, 2019</a></article>
-      <article><b>73 studies</b><p>in a systematic review of errors in community pharmacies. Most looked at prescribing and dispensing errors, and rates varied too much for one global figure.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12091811/" target="_blank" rel="noopener">Systematic review, PubMed Central</a></article>
+      <article class="nc"><div class="nvis"><svg class="gi" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 13v22M29 18.5c-1.2-1.6-3.1-2.3-5-2.3-3 0-5 1.5-5 3.7 0 5.3 10.3 2.6 10.3 8 0 2.2-2.1 3.8-5.3 3.8-2.1 0-4.2-.8-5.4-2.4"/></svg></div><b>$42 billion</b><p>yearly cost of medication errors (estimate)</p><a href="https://www.who.int/initiatives/medication-without-harm" target="_blank" rel="noopener">WHO</a></article>
+      <article class="nc"><div class="nvis"><svg class="ring" viewBox="0 0 42 42" aria-hidden="true"><circle class="rbg" cx="21" cy="21" r="16"/><circle class="rfg" cx="21" cy="21" r="16" pathLength="100" style="--p:18.1"/></svg><span class="rn num">18%</span></div><b>18.1%</b><p>of Indians aged 15 to 49 had hypertension</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6499417" target="_blank" rel="noopener">NFHS-4, PLOS Med 2019</a></article>
+      <article class="nc"><div class="nvis"><svg class="ring" viewBox="0 0 42 42" aria-hidden="true"><circle class="rbg" cx="21" cy="21" r="16"/><circle class="rfg" cx="21" cy="21" r="16" pathLength="100" style="--p:7.9"/></svg><span class="rn num">8%</span></div><b>7.9%</b><p>of them had it under control</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6499417" target="_blank" rel="noopener">NFHS-4, PLOS Med 2019</a></article>
+      <article class="nc"><div class="nvis"><svg class="gi" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8l16 8-16 8-16-8z"/><path d="M8 24l16 8 16-8M8 32l16 8 16-8"/></svg></div><b>73 studies</b><p>reviewed on community pharmacy errors</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12091811/" target="_blank" rel="noopener">PubMed Central review</a></article>
     </div>
-    <p class="neednote">These figures describe the problem, not PharmaSim. We have not yet measured our own effect. The pilot with B.Pharm juniors will, and its results will replace this note.</p>
+    <p class="neednote">These figures describe the problem, not PharmaSim. Our own effect is not measured yet. The pilot will.</p>
   </div></section>
 
-<section class="lsec" id="lwhy"><div class="lin">
-    <p class="lov">The gap</p>
-    <h2 class="lh2">Textbooks explain what a drug does. They rarely let you practise <em class="serif">what to do</em> at the counter.</h2>
-    <div class="gap4">
-      <article><span class="gk">Read it</span><h3>A prescription is not a printed page.</h3><p>Abbreviations, brand names and fast handwriting hide the dose, the timing and the duration.</p></article>
-      <article><span class="gk">Calculate it</span><h3>Dose maths under pressure.</h3><p>Weight-based doses, drip rates, tablet counts and strips, with real numbers each time.</p></article>
-      <article><span class="gk">Catch it</span><h3>One planted error in every prescription.</h3><p>Ten times the dose, two drugs from one class, an interaction, a look-alike name.</p></article>
-      <article><span class="gk">Say it</span><h3>Patients do not ask textbook questions.</h3><p>Decide what to ask, what to give and when to send someone to the doctor, then make the bill.</p></article>
-    </div>
-  </div></section>
-
-  <section class="lsec alt" id="lmodules"><div class="lin">
+  <!-- slide 4: modules + how it works -->
+  <section class="slide" id="lmodules"><div class="lin">
     <p class="lov">Six ways to train</p>
-    <h2 class="lh2">One topic at a time. Choose a chapter, then a drug class, and every round is built from it.</h2>
+    <h2 class="lh2">Pick a chapter. Train on it.</h2>
     <div class="modgrid" id="lmods"></div>
-  </div></section>
-
-  <section class="lsec" id="lhow"><div class="lin">
-    <p class="lov">How it works</p>
-    <h2 class="lh2">From chapter to counter in three moves.</h2>
-    <ol class="three">
-      <li><span class="num">1</span><h3>Pick a topic</h3><p>Start with a chapter such as antihypertensives, then a drug class like ACE inhibitors or beta blockers.</p></li>
-      <li><span class="num">2</span><h3>Train on cases</h3><p>Prescriptions, doses, errors, patient charts, counter talk and billing, all drawn from that class.</p></li>
-      <li><span class="num">3</span><h3>Watch it stick</h3><p>The mastery map updates after each round. Missed questions return as flashcards on a spaced schedule.</p></li>
+    <ol class="three" id="lhow">
+      <li><div class="tvis"><svg class="gi" width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h14l3 4h19v22a3 3 0 01-3 3H9a3 3 0 01-3-3z"/><path d="M16 28l5 5 11-11"/></svg></div><h3>Pick</h3><p>Chapter, then class</p></li>
+      <li><div class="tvis"><svg class="gi" width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="2.5" fill="currentColor"/></svg></div><h3>Train</h3><p>Cases and counter</p></li>
+      <li><div class="tvis"><svg class="gi" width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 36h36M6 36V10"/><path d="M10 30l9-9 6 6 13-15"/><circle cx="38" cy="12" r="2.4" fill="currentColor"/></svg></div><h3>Stick</h3><p>Map and spaced cards</p></li>
     </ol>
   </div></section>
 
-  <section class="lsec alt" id="lteach"><div class="lin teachgrid">
-    <div>
-      <p class="lov violet">Rx tutor</p>
-      <h2 class="lh2" style="font-size:clamp(1.7rem,3.4vw,2.5rem)">Need to refresh a class first? <em class="serif">Ask Rx.</em></h2>
-      <p class="lead2">Rx asks before it tells. You try the answer, it shows what you covered, then explains and names its source. It never gives a dose, and it says so when something is not in its notes.</p>
+  <!-- slide 5: tutor, faculty, call to action -->
+  <section class="slide alt s-end" id="lfac"><div class="lin">
+    <div class="endgrid">
+      <div class="endcard" id="lteach">
+        <p class="lov violet">Rx tutor</p>
+        <h3>Stuck? Ask Rx.</h3>
+        <div class="chatex" aria-label="Example conversation">
+          <div class="tmsg rx ai">ACE does two jobs. What are they?</div>
+          <div class="tmsg me">It makes angiotensin II. And breaks down bradykinin?</div>
+          <div class="tmsg rx ai">Yes. Block it and bradykinin builds up, so a dry cough can appear.<div class="src">Rx notes, ACE inhibitors &middot; mechanism</div></div>
+        </div>
+      </div>
+      <div class="endcard">
+        <p class="lov">For faculty</p>
+        <h3>See where the class is stuck.</h3>
+        <div class="facbars" aria-label="Sample faculty chart">
+          <div class="fb2"><span>Prescription reading</span><i style="--w:78%"></i><b class="num">78</b></div>
+          <div class="fb2"><span>Dose calculation</span><i style="--w:61%"></i><b class="num">61</b></div>
+          <div class="fb2"><span>Error detection</span><i style="--w:49%"></i><b class="num">49</b></div>
+          <div class="fb2"><span>Counter safety</span><i style="--w:55%"></i><b class="num">55</b></div>
+          <small>Sample class data. Not real results.</small>
+        </div>
+        <a class="btn" href="#register">Register as faculty</a>
+      </div>
     </div>
-    <div class="chatex" aria-label="Example conversation">
-      <div class="tmsg rx ai">ACE does two jobs in the body. What are they, and what happens when it is blocked?</div>
-      <div class="tmsg me">It converts angiotensin I to II. And I think it breaks down bradykinin.</div>
-      <div class="tmsg rx ai">Part of it is there. Blocking ACE lowers angiotensin II and aldosterone, and bradykinin builds up. That is why a dry cough can appear.<div class="src">Rx notes, ACE inhibitors &middot; mechanism</div></div>
-      <small>Example conversation</small>
-    </div>
+    <div class="endcta"><h2>Ready to practise?</h2><div class="herocta"><a class="btn primary big" href="#register">Create your account</a><a class="btn big" href="#login">Log in</a></div></div>
   </div></section>
-
-  <section class="lsec" id="lfac"><div class="lin facgrid">
-    <div>
-      <p class="lov">For faculty</p>
-      <h2 class="lh2" style="font-size:clamp(1.7rem,3.4vw,2.5rem)">See where the class is stuck, <em class="serif">before the exam does.</em></h2>
-      <p class="lead2">Faculty see results by skill and by drug class and can set the next practice set. Students join with a class code.</p>
-      <a class="btn" href="#register">Register as faculty</a>
-    </div>
-    <div class="facbars" aria-label="Sample faculty chart">
-      <div class="fb2"><span>Prescription reading</span><i style="--w:78%"></i><b>78</b></div>
-      <div class="fb2"><span>Dose calculation</span><i style="--w:61%"></i><b>61</b></div>
-      <div class="fb2"><span>Error detection</span><i style="--w:49%"></i><b>49</b></div>
-      <div class="fb2"><span>Counter safety</span><i style="--w:55%"></i><b>55</b></div>
-      <small>Sample class data. Not real results.</small>
-    </div>
-  </div></section>
-
-  <section class="ctaband"><div class="lin"><h2>Ready to practise?</h2><p>Create an account, or look around first as a guest.</p><div class="herocta"><a class="btn primary big" href="#register">Create your account</a><a class="btn big ghost" href="#login">Log in</a></div></div></section>
 
   <footer class="lfoot"><div class="lin lfgrid">
-    <div><a class="brand" href="#welcome" style="color:#fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="22,12 17,20.7 7,20.7 2,12 7,3.3 17,3.3"/></svg><b>PharmaSim</b></a><p>For training only. Not for use with real patients. Sample data is always labelled.</p></div>
+    <div><a class="brand" href="#welcome" style="color:#fff"><span class="lgchip"><svg width="26" height="26" aria-hidden="true"><use href="#lgm"/></svg></span><b>Pharma<i class="sim">Sim</i></b></a><p>For training only. Not for use with real patients. Sample data is always labelled.</p></div>
     <div><h4>Product</h4><a href="#login">Log in</a><a href="#register">Register</a></div>
     <div><h4>Team</h4><p>B.Pharm, University Institute of Pharmacy, Pt. Ravishankar Shukla University, Raipur</p></div>
   </div></footer>
@@ -847,7 +1059,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
   <section id="login" aria-label="Log in or register" hidden>
     <div class="split">
       <div class="splitl">
-        <a class="brand" href="#welcome" aria-label="PharmaSim home"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="22,12 17,20.7 7,20.7 2,12 7,3.3 17,3.3"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg><b>PharmaSim</b></a>
+        <a class="brand" href="#welcome" aria-label="PharmaSim home"><span class="lgchip"><svg width="26" height="26" aria-hidden="true"><use href="#lgm"/></svg></span><b>Pharma<i class="sim">Sim</i></b></a>
         <div>
           <p class="lov">Pharmacist training</p>
           <h1>Practise the <em class="serif">counter</em> before you stand at it.</h1>
@@ -920,7 +1132,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
       </div>
       <div class="levelbox" id="topicbox">
         <h3>Topic</h3>
-        <p class="lead" style="margin-top:0">Antihypertensive drugs. Pick one class or train on all ten.</p>
+        <p class="lead" style="margin-top:0">Pick one class or train on the whole chapter.</p>
         <select id="clspick" aria-label="Drug class"></select>
       </div>
       <div class="levelbox">
@@ -951,34 +1163,74 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
   <section id="profile" aria-label="Profile" hidden></section>
 
   <section id="about" aria-label="About" hidden>
-    <div class="pagehead">
-      <p class="eyebrow">About this prototype</p>
-      <h1>A safe place to make the first mistakes</h1>
-      <p class="lead">PharmaSim AI is a simulation platform for pharmacy students. Students rehearse reading, calculating, counselling and billing on simulated patients before they meet real ones.</p>
+    <div class="abpub"><a class="brand" href="#welcome" aria-label="PharmaSim home"><span class="lgchip"><svg width="26" height="26" aria-hidden="true"><use href="#lgm"/></svg></span><b>Pharma<i class="sim">Sim</i></b></a><span class="abpubr"><button type="button" class="thbtn" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="btn" href="#welcome">Back to home</a><a class="btn primary" href="#register">Register</a></span></div>
+        <div class="abhero">
+      <p class="eyebrow">About PharmaSim AI</p>
+      <h1>Make the first mistakes on a screen, not at the counter.</h1>
+      <p class="lead">A simulation platform where pharmacy students read prescriptions, catch errors and counsel simulated patients before they meet real ones.</p>
+      <ul class="abchips" aria-label="Platform at a glance">
+        <li><b class="num" id="abk1">2</b><span>chapters live</span></li>
+        <li><b class="num" id="abk2">15</b><span>drug classes</span></li>
+        <li><b class="num" id="abk3">6</b><span>training modules</span></li>
+      </ul>
     </div>
-    <div class="stack">
-      <div class="card prose">
-        <h2>How cases are made</h2>
-        <ul>
-          <li><b>Now:</b> a rule-based scenario engine generates a new prescription or patient case each time. Every answer is computed by code, so the key is always checkable.</li>
-          <li><b>Next:</b> language and handwriting models will add free-text prescriptions, realistic handwriting images and conversational patients. Answers stay rule-checked against validated drug data.</li>
-          <li><b>Data:</b> the drug set here is a small demo list. The full version is built from official Indian sources and signed off by a faculty pharmacist before use.</li>
-        </ul>
+
+    <div class="abgrid">
+      <div class="abproof card">
+        <h2>Why a simulator?</h2>
+        <div class="abtabs" role="tablist" aria-label="Why the platform is needed">
+          <button type="button" role="tab" id="abt1" aria-controls="abp1" aria-selected="true" tabindex="0">Practice is scarce</button>
+          <button type="button" role="tab" id="abt2" aria-controls="abp2" aria-selected="false" tabindex="-1">Errors are costly</button>
+          <button type="button" role="tab" id="abt3" aria-controls="abp3" aria-selected="false" tabindex="-1">Feedback is late</button>
+          <button type="button" role="tab" id="abt4" aria-controls="abp4" aria-selected="false" tabindex="-1">Progress is invisible</button>
+        </div>
+        <div class="abpanel" role="tabpanel" id="abp1" aria-labelledby="abt1"><h3>Few safe chances to rehearse</h3><p>Students meet real prescriptions mostly during internships. Until then, practice is theory and notes. PharmaSim gives unlimited, generated cases at any hour.</p></div>
+        <div class="abpanel" role="tabpanel" id="abp2" aria-labelledby="abt2" hidden><h3>Look-alike names and interactions</h3><p>Look-alike drug names and interacting pairs are well-known causes of dispensing errors. Here a student learns to spot them where a slip harms nobody.</p></div>
+        <div class="abpanel" role="tabpanel" id="abp3" aria-labelledby="abt3" hidden><h3>A reason, straight away</h3><p>On the job, a mistake may be noticed hours later, if at all. In PharmaSim every answer returns at once with a reason, and missed items come back for revision.</p></div>
+        <div class="abpanel" role="tabpanel" id="abp4" aria-labelledby="abt4" hidden><h3>Teachers cannot see practice</h3><p>Faculty rarely see which topics a class finds hard. The faculty view is built to show per-class mastery so teaching can target the weak spots (sample data in this prototype).</p></div>
       </div>
-      <div class="steps3">
-        <div class="card phase"><span class="live">Prototype scope</span><h3>Seed</h3><ul><li>Prescription reading</li><li>Dosage calculation</li><li>Pilot with juniors</li></ul></div>
-        <div class="card phase"><span class="live">Prototype scope</span><h3>Grow</h3><ul><li>Virtual dispensing counter</li><li>Faculty dashboard</li><li>1 to 2 pilot colleges</li></ul></div>
-        <div class="card phase"><span class="live">Prototype scope</span><h3>Scale</h3><ul><li>Error and interaction detection</li><li>Marg-style billing simulation</li><li>Institutional licensing</li></ul></div>
+      <div class="abcmp card">
+        <h2>Two ways to practise</h2>
+        <div class="abscroll"><table>
+          <thead><tr><th scope="col">&nbsp;</th><th scope="col">Traditional</th><th scope="col">PharmaSim</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Cases</th><td>Fixed, few</td><td>Generated, endless</td></tr>
+            <tr><th scope="row">A mistake</th><td>Real consequence</td><td>Free, then revised</td></tr>
+            <tr><th scope="row">Feedback</th><td>Late or none</td><td>Instant, with reason</td></tr>
+            <tr><th scope="row">Repeat</th><td>When available</td><td>Spaced cards</td></tr>
+            <tr><th scope="row">Faculty view</th><td>Marks only</td><td>Topic-level mastery</td></tr>
+          </tbody></table></div>
       </div>
-      <div class="card prose"><h2>Limits</h2><p>For training only. Doses here are simplified teaching examples and must not be used for real patients.</p></div>
     </div>
+
+    <div class="abflow card">
+      <h2>One scenario, three steps</h2>
+      <ol class="abfsteps">
+        <li><svg class="abic" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="4" width="26" height="32" rx="3"/><path d="M16 14h14M16 20h14M16 26h8"/><path d="M42 12h12M42 20h12M42 28h12"/></g></svg><span class="abn num" aria-hidden="true">1</span><h3>Read</h3><p>A prescription or patient chart appears, with vitals, labs and current drugs.</p></li>
+        <li><svg class="abic" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M26 4h12M29 4v12L18 34a3 3 0 002.6 4.4h22.8A3 3 0 0046 34L35 16V4"/><path d="M22 28h20"/><circle cx="30" cy="31" r="1.4"/><circle cx="37" cy="33" r="1.1"/></g></svg><span class="abn num" aria-hidden="true">2</span><h3>Decide</h3><p>Pick the reading, the dose, the flagged error or the right counselling reply.</p></li>
+        <li><svg class="abic" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 34h52M6 34V6"/><path class="curve" d="M10 30C20 30 22 12 32 14s12 14 22 6"/><circle cx="54" cy="20" r="2.4" fill="currentColor"/></g></svg><span class="abn num" aria-hidden="true">3</span><h3>Learn</h3><p>See the reason, ask Rx for a nudge, and get missed items back as revision cards.</p></li>
+      </ol>
+    </div>
+
+    <div class="abbuild card">
+      <div class="abav" aria-hidden="true">DS</div>
+      <div class="abbody">
+        <p class="eyebrow">Built by</p>
+        <h2>Digvijay Singh</h2>
+        <p class="abrole">B.Pharm student, Semester V, University Institute of Pharmacy, Pt. Ravishankar Shukla University, Raipur</p>
+        <ul class="abtags"><li>B.Pharm</li><li>Pharmacy training</li><li>Community pharmacy internship</li><li>Software prototype</li></ul>
+        <p class="abmission">Mission: give every pharmacy student a safe place to practise, and give teachers a clear view of where help is needed.</p>
+        <p class="ablinks"><a class="btn" href="https://pharmasimuid17.github.io/" target="_blank" rel="noopener">Website</a><a class="btn" href="#premium">Plans</a></p>
+      </div>
+    </div>
+    <p class="abdisc">Educational simulation. Not medical advice. Doses are simplified teaching examples and must not be used for real patients. Notes are drafts pending faculty review, and sample data is labelled in the app.</p>
   </section>
 </main>
 <footer class="appfoot"><div class="wrap fgrid">
-  <div class="fbrand"><a class="brand" href="#home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="22,12 17,20.7 7,20.7 2,12 7,3.3 17,3.3"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg><b>PharmaSim</b></a><p>A pharmacy training simulator. For training only. Not for use with real patients.</p></div>
+  <div class="fbrand"><a class="brand" href="#home"><span class="lgchip"><svg width="26" height="26" aria-hidden="true"><use href="#lgm"/></svg></span><b>Pharma<i class="sim">Sim</i></b></a><p>A pharmacy training simulator. For training only. Not for use with real patients.</p></div>
   <div><h4>Train</h4><a href="#rx">Prescription reading</a><a href="#calc">Dose calculation</a><a href="#errors">Find the error</a><a href="#cases">Clinical cases</a></div>
   <div><h4>Practise</h4><a href="#counter">Dispensing counter</a><a href="#billing">Billing</a><a href="#exams">Mock exam</a><a href="#revise">Revision</a></div>
-  <div><h4>Project</h4><a href="#faculty">Faculty view</a><a href="#community">Community</a><a href="#premium">Premium</a><a href="#profile">Profile</a><a href="#" id="retour">Take the tour</a><a href="#" id="logout">Log out</a></div>
+  <div><h4>Project</h4><a href="#faculty">Faculty view</a><a href="#community">Community</a><a href="#premium">Premium</a><a href="#about">About</a><a href="#profile">Profile</a><a href="#" id="retour">Take the tour</a><a href="#" id="logout">Log out</a></div>
   <p class="fnote">Team PharmaSim &middot; B.Pharm, University Institute of Pharmacy, Pt. Ravishankar Shukla University, Raipur &middot; Prototype. Sample data is always labelled.</p>
 </div></footer>
 <a class="rxpill" id="rxpill" href="#tutor" data-tutor><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><polygon points="22,12 17,20.7 7,20.7 2,12 7,3.3 17,3.3"/><circle cx="12" cy="12" r="2.6" fill="#7C3AED" stroke="none"/></svg><span><b style="font-family:var(--disp);font-weight:500">Rx</b> <i>Ask me before you look it up</i></span></a>
@@ -1090,6 +1342,25 @@ CLASS_RX.all = [].concat.apply([], Object.keys(CLASS_RX).map(k => CLASS_RX[k].ma
 Object.keys(CLASS_RX).forEach(k => { if (k !== 'all') CLASS_RX[k].forEach(d => { d.cls = k; }); });
 const rxPool = cls => (cls === 'general' ? RX_DRUGS : (CLASS_RX[cls] || CLASS_RX.all));
 const unitOf = str => /mcg$/.test(str) ? 'mcg' : 'mg';
+
+/* ---------- Chapter packs ----------
+   A pack is one textbook chapter's training data: classes, drug records, notes, error scenarios, cases and counter scenarios.
+   The antihypertensive chapter is the built-in one; others are added with registerPack(). */
+const PACKS = {};
+let ACTIVE = 'antihtn';
+const classIdsOf = id => PACKS[id].classIds;
+const chapterDrugs = id => [].concat.apply([], classIdsOf(id).map(k => CLASS_RX[k] || []));
+function setChapter(id) {
+  if (!PACKS[id]) id = 'antihtn';
+  ACTIVE = id;
+  CLASS_RX.all = chapterDrugs(id);
+  return id;
+}
+function registerPack(p) {
+  p.classIds = p.classes.map(c => c.id);
+  Object.keys(p.rx).forEach(k => { CLASS_RX[k] = p.rx[k]; p.rx[k].forEach(d => { d.cls = k; BYCLS[d.g] = k; }); });
+  PACKS[p.id] = p;
+}
 const numOf = str => parseFloat(str);
 
 const DAYS_POOL = [3, 5, 7, 10, 14, 28, 30];
@@ -1376,6 +1647,8 @@ function checkCalc(q, val) {
 const ERR_TYPES = ['Dose too high', 'Duplicate therapy', 'Drug interaction', 'Contraindicated for this patient', 'Look-alike drug mix-up'];
 const BYCLS = {};
 Object.keys(CLASS_RX).forEach(k => { if (k !== 'all') CLASS_RX[k].forEach(d => { BYCLS[d.g] = k; }); });
+PACKS.antihtn = { id: 'antihtn', name: 'Antihypertensive drugs', short: 'Antihypertensives', code: 'HTN', note: 'Based on the antihypertensive chapter of KD Tripathi, rewritten in our own words. Draft, pending faculty review.', classIds: Object.keys(CLASS_RX).filter(k => k !== 'all') };
+CLASS_RX.all = chapterDrugs('antihtn');
 const DECOYS = [
   { t: 'Metformin 500 mg BD after meals' }, { t: 'Atorvastatin 10 mg HS' }, { t: 'Pantoprazole 40 mg OD before breakfast' }, { t: 'Cetirizine 10 mg HS' }, { t: 'Paracetamol 500 mg SOS' }
 ];
@@ -1400,6 +1673,7 @@ const LASA = [
 ];
 
 function genErr(level, cls) {
+  if (ACTIVE !== 'antihtn') return genErrPack(level, cls);
   const adv = level === 'advanced';
   const pool = errPool(cls);
   const cands = [];
@@ -1443,7 +1717,7 @@ function genErr(level, cls) {
   });
   if (pairCls(cls, ['ace', 'arb'])) inter.push(() => {
     const a = findDrug(R.pick(ACEI)), b = findDrug(R.pick(ARBS));
-    return { a: a, b: b, cid: cls === 'arb' ? 'arb' : 'ace', why: [a.g + ' is an ACE inhibitor and ' + b.g + ' is an ARB: both block the same hormone system.', 'Together they raise the risk of high potassium and kidney injury without clear extra benefit in most patients.', 'Action: this combination is usually avoided; ask the prescriber.'] };
+    return { a: a, b: b, cid: cls === 'arb' ? 'arb' : 'ace', why: [a.g + ' is an ACE inhibitor and ' + b.g + ' is an ARB: both block the same hormone system.', 'Both act on the same hormone system, so potassium and kidney function need close watching.', 'Action: confirm with the prescriber that the combination is intended.'] };
   });
   if (inter.length) cands.push(['Drug interaction', ['intermediate', 'advanced'], () => {
     const x = R.pick(inter)();
@@ -1454,14 +1728,14 @@ function genErr(level, cls) {
   if (pairCls(cls, ['ace', 'arb', 'diuretics'])) cands.push(['Drug interaction', ['intermediate', 'advanced'], () => {
     const d = R.pick(pool.filter(x => ['ace', 'arb', 'diuretics'].indexOf(x.cls) >= 0 && x.g !== 'Spironolactone'));
     const a = rxText(d, adv);
-    return { d: d, lines: [{ text: a.text }, { text: 'Tab. Diclofenac 50 mg BD pc × 5 days' }], errLines: [0, 1], dx: 'Hypertension with knee pain', type: 'Drug interaction', cid: d.cls, steps: ['Diclofenac (an NSAID) holds back salt and water and narrows the kidney vessels.', d.g + ' needs those kidney vessels open; together they can cut its effect and strain the kidneys.', 'Action: ask the prescriber about a safer pain option, such as paracetamol.'] };
+    return { d: d, lines: [{ text: a.text }, { text: 'Tab. Diclofenac 50 mg BD pc × 5 days' }], errLines: [0, 1], dx: 'Hypertension with knee pain', type: 'Drug interaction', cid: d.cls, steps: ['Diclofenac (an NSAID) can hold back salt and water.', 'NSAIDs are known to weaken the pressure-lowering effect of diuretics, and similar blunting can occur with other BP drugs.', 'Action: ask the prescriber about a safer pain option, such as paracetamol.'] };
   }]);
   /* contraindication from the patient note */
   const contra = [];
   if (pairCls(cls, ['ace', 'arb', 'renin'])) contra.push(() => {
     const id = cls && ['ace', 'arb', 'renin'].indexOf(cls) >= 0 ? cls : R.pick(['ace', 'arb', 'renin']);
     const d = R.pick(CLASS_RX[id]);
-    return { d: d, note: 'Pregnant, 14 weeks', steps: [d.g + ' acts on the renin-angiotensin system, which is harmful to the baby in the second and third trimester.', 'Drugs of this group are contraindicated in pregnancy.', 'Action: do not dispense. Call the prescriber about a pregnancy-safe option.'] };
+    return { d: d, note: 'Pregnant', steps: [d.g + ' acts on the renin-angiotensin system, which can damage the baby and slow its growth.', 'Drugs of this group are contraindicated in pregnancy.', 'Action: do not dispense. Call the prescriber about a pregnancy-safe option.'] };
   });
   if (pairCls(cls, ['beta', 'betaalpha'])) contra.push(() => {
     const d = R.pick(CLASS_RX[cls === 'betaalpha' ? 'betaalpha' : 'beta']);
@@ -1488,6 +1762,11 @@ function genErr(level, cls) {
     return { d: findDrug(z.wrong), lines: [{ text: z.line }], errLines: [0], dx: z.dx, type: 'Look-alike drug mix-up', cid: z.cls, steps: [z.why, 'The diagnosis (' + z.dx + ') does not fit ' + z.wrong + '. It fits ' + z.want + '.', 'Action: do not dispense. Confirm the drug name with the prescriber.'] };
   }]);
 
+  return errFinish(cands, level);
+}
+
+
+function errFinish(cands, level) {
   let ok = cands.filter(c => c[1].indexOf(level) >= 0);
   if (!ok.length) ok = cands;
   const e = R.pick(ok)[2]();
@@ -1510,6 +1789,48 @@ function genErr(level, cls) {
     flagged: flagged, steps: e.steps,
     limit: level === 'advanced' ? 60 : null
   };
+}
+
+/* error generator for packs: scenarios come from the pack's err block */
+function genErrPack(level, cls) {
+  const P = PACKS[ACTIVE], E = P.err, adv = level === 'advanced';
+  const scoped = !!(cls && cls !== 'all' && cls !== 'general' && P.classIds.indexOf(cls) >= 0);
+  const pool = scoped ? CLASS_RX[cls] : CLASS_RX.all;
+  const okc = c => !scoped || c === cls;
+  const ALL3 = ['beginner', 'intermediate', 'advanced'];
+  const cands = [];
+  cands.push(['Dose too high', ALL3, () => {
+    const d = R.pick(pool);
+    const bad = rxText(d, adv, tenfold(d.str));
+    return { d: d, lines: [{ text: bad.text }], errLines: [0], dx: E.dx, type: 'Dose too high', steps: [bad.text.replace(/^Tab\. /, '').split(' × ')[0] + ' has the strength written ten times higher than the ' + d.str + ' tablet that exists for ' + d.g + '.', 'A tablet of that strength is not made, so this is a writing or copying mistake.', 'Action: do not dispense. Call the prescriber to confirm the dose.'] };
+  }]);
+  const dups = (E.dup || []).filter(c => okc(c) && (CLASS_RX[c] || []).length >= 2);
+  if (dups.length) cands.push(['Duplicate therapy', ALL3, () => {
+    const cid = R.pick(dups), two = R.shuffle(CLASS_RX[cid]).slice(0, 2), nm = (P.classes.filter(c => c.id === cid)[0] || {}).name || 'same class';
+    if (adv && two[0].b && Math.random() < 0.5) {
+      const g = rxText(two[0], false), br = rxText(two[0], true);
+      return { d: two[0], lines: [{ text: g.text }, { text: br.text }], errLines: [0, 1], dx: E.dx, type: 'Duplicate therapy', cid: cid, steps: [two[0].g + ' and ' + two[0].b + ' are the same drug, once by generic name and once by brand.', 'The patient would take a double dose without knowing.', 'Action: do not dispense both. Confirm one drug with the prescriber.'] };
+    }
+    const a = rxText(two[0], false), b = rxText(two[1], false);
+    return { d: two[0], lines: [{ text: a.text }, { text: b.text }], errLines: [0, 1], dx: E.dx, type: 'Duplicate therapy', cid: cid, steps: [two[0].g + ' and ' + two[1].g + ' belong to the same group (' + nm + ').', 'Taking two drugs of one group adds side effects without a clear extra benefit.', 'Action: do not dispense both. Ask the prescriber which one is intended.'] };
+  }]);
+  const line = (g, t) => { const d = findDrug(g); return d ? rxText(d, adv).text : t; };
+  const inter = (E.inter || []).filter(x => okc(x.cid));
+  if (inter.length) cands.push(['Drug interaction', ['intermediate', 'advanced'], () => {
+    const x = R.pick(inter);
+    return { d: findDrug(x.a) || null, lines: [{ text: line(x.a, x.at) }, { text: line(x.b, x.bt) }], errLines: [0, 1], dx: E.dx, type: 'Drug interaction', cid: x.cid, steps: x.why };
+  }]);
+  const contra = (E.contra || []).filter(x => okc(x.cid) && findDrug(x.g));
+  if (contra.length) cands.push(['Contraindicated for this patient', ['intermediate', 'advanced'], () => {
+    const x = R.pick(contra), d = findDrug(x.g), l = rxText(d, adv);
+    return { d: d, lines: [{ text: l.text }], errLines: [0], dx: E.dx, note: x.note, type: 'Contraindicated for this patient', cid: x.cid, steps: x.why };
+  }]);
+  const lasa = (E.lasa || []).filter(z => okc(z.cid));
+  if (lasa.length) cands.push(['Look-alike drug mix-up', ['advanced'], () => {
+    const z = R.pick(lasa);
+    return { d: findDrug(z.wrong) || null, lines: [{ text: z.line }], errLines: [0], dx: z.dx, type: 'Look-alike drug mix-up', cid: z.cid, steps: [z.why, 'The diagnosis (' + z.dx + ') does not fit ' + z.wrong + '. It fits ' + z.want + '.', 'Action: do not dispense. Confirm the intended drug with the prescriber.'] };
+  }]);
+  return errFinish(cands, level);
 }
 
 /* ---------- Clinical cases: choose the drug class from a chart ----------
@@ -1545,10 +1866,10 @@ const CASES = [
     cands: ['diuretics', 'ccb', 'vaso', 'central'], ok: 'ccb',
     alerts: { diuretics: 'Thiazide and loop diuretics raise uric acid and can set off gout.', vaso: 'Reflex fast heartbeat and fluid retention. Not first-line.', central: 'Sedation and rebound on stopping. Not first-line.' },
     why: ['Frequent gout makes diuretics a poor first choice because they raise uric acid.', 'A calcium channel blocker lowers pressure without that problem.', 'Vasodilators and central agents are kept for later steps.'],
-    fu: { q: 'During a gout attack he asks for a painkiller. What should you flag?', o: ['NSAIDs such as diclofenac can raise pressure and weaken BP medicine; ask the doctor first', 'Any painkiller is fine with BP tablets', 'He must stop his BP tablet while he takes it', 'Double his BP tablet on pain days'], ok: 0, why: 'NSAIDs hold back salt and water and strain the kidneys, so the prescriber should choose.' } },
+    fu: { q: 'During a gout attack he asks for a painkiller. What should you flag?', o: ['NSAIDs such as diclofenac can weaken BP medicine; ask the doctor first', 'Any painkiller is fine with BP tablets', 'He must stop his BP tablet while he takes it', 'Double his BP tablet on pain days'], ok: 0, why: 'NSAIDs can hold back salt and water and blunt BP drugs, so the prescriber should choose.' } },
   { id: 'hf', title: 'High pressure with heart failure', hx: ['67-year-old man', 'Breathless on stairs, ankle swelling', 'Heart pumping is weak (EF 30%)', 'No pregnancy or asthma issue'], bp: [142, 90, 86], labs: [['Creatinine', '1.1 mg/dL'], ['Potassium', '4.6 mmol/L']], meds: ['Furosemide'],
     cands: ['ace', 'ccb', 'alpha', 'central'], ok: 'ace',
-    alerts: { ccb: 'Verapamil and diltiazem weaken the heart and are avoided when the pump is weak.', alpha: 'Does not help survival in heart failure.', central: 'No benefit in heart failure and causes sedation.' },
+    alerts: { ccb: 'Verapamil and diltiazem weaken the heart and are avoided when the pump is weak.', alpha: 'Can cause fluid retention and may worsen heart failure.', central: 'No benefit in heart failure and causes sedation.' },
     why: ['With a weak pump, an ACE inhibitor lowers pressure and also improves outcomes in heart failure.', 'Verapamil or diltiazem would reduce the pumping further.', 'Alpha blockers and central agents have no such benefit.'],
     fu: { q: 'After the first dose he feels dizzy on standing. What do you advise?', o: ['First-dose low pressure is known; rise slowly and sit or lie down, and tell the doctor if it continues', 'Stop the drug forever', 'Take a second dose at once', 'Drink only salty water'], ok: 0, why: 'First-dose hypotension is a known effect of ACE inhibitors, especially with a diuretic on board.' } },
   { id: 'ckd-k', title: 'High pressure with high potassium', hx: ['60-year-old woman', 'Chronic kidney disease', 'Feels weak, occasional palpitations'], bp: [156, 94, 78], labs: [['eGFR', '28 mL/min'], ['Potassium', '5.8 mmol/L'], ['Creatinine', '2.2 mg/dL']], meds: ['Calcium carbonate'],
@@ -1569,7 +1890,7 @@ const CASES = [
 ];
 
 function genCase(level) {
-  const c = R.pick(CASES);
+  const c = R.pick(ACTIVE === 'antihtn' ? CASES : PACKS[ACTIVE].cases);
   const ds = R.int(-4, 4), dd = R.int(-3, 3);
   const bp = (c.bp[0] + ds) + '/' + (c.bp[1] + dd) + ' mmHg';
   const opts = R.shuffle(c.cands.slice());
@@ -1742,7 +2063,7 @@ const COUNTER = [
 ];
 
 function genCounter(level) {
-  const c = R.pick(COUNTER);
+  const c = R.pick(ACTIVE === 'antihtn' ? COUNTER : PACKS[ACTIVE].counter);
   const steps = c.steps.map(s => ({ q: s.q, o: R.shuffle(s.o.map(x => ({ t: x[0], s: x[1], r: x[2], w: x[3] }))) }));
   return { kind: 'counter', level: level, cls: c.cls, tag: 'Patient safety', key: 'ctr' + c.id, cid: c.id, title: c.title, pt: c.pt, open: c.open, hint: level === 'beginner' ? c.hint : '', steps3: steps,
     steps: c.steps.map((s, i) => ['Ask', 'Decide', 'Counsel'][i] + ': ' + s.o.filter(x => x[1] === 2)[0][0]), limit: null };
@@ -1785,7 +2106,188 @@ function genBill(level, cls) {
     patientLines: items.map(i => 'Tab. ' + i.g + ' ' + i.str + ' ' + i.directions), steps: items.map(i => i.why), limit: level === 'advanced' ? 120 : null };
 }
 
-if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc, FREQ, CLASS_RX, genErr, genCase, CASES, ERR_TYPES, genCounter, genBill, COUNTER };
+/* ---------- Chapter pack: Antianginal drugs ----------
+   Written in our own words from standard pharmacology teaching points. Brands, strengths and schedules are typical
+   Indian-market values for training only. Pending validation against CIMS / MIMS India and faculty sign-off. */
+registerPack({
+  id: 'angina', name: 'Antianginal drugs', short: 'Angina', code: 'ANG',
+  note: 'Written in our own words from standard pharmacology teaching points. Draft, pending faculty review.',
+  classes: [
+    { id: 'nitrates', name: 'Nitrates', short: 'Nitrates', drugs: [['Glyceryl trinitrate', 'C01DA02'], ['Isosorbide dinitrate', 'C01DA08'], ['Isosorbide mononitrate', 'C01DA14']] },
+    { id: 'aabeta', name: 'Beta blockers (angina)', short: 'Beta blockers', drugs: [['Atenolol', 'C07AB03'], ['Metoprolol', 'C07AB02'], ['Propranolol', 'C07AA05']] },
+    { id: 'aaccb', name: 'Calcium channel blockers (angina)', short: 'Ca-channel blockers', drugs: [['Amlodipine', 'C08CA01'], ['Diltiazem', 'C08DB01'], ['Verapamil', 'C08DA01']] },
+    { id: 'kopener', name: 'Potassium channel opener', short: 'K-channel opener', drugs: [['Nicorandil', 'C01DX16']] },
+    { id: 'aaother', name: 'Other anti-anginal drugs', short: 'Others', drugs: [['Ranolazine', 'C01EB18'], ['Ivabradine', 'C01EB17'], ['Trimetazidine', 'C01EB15']] }
+  ],
+  rx: {
+    nitrates: [
+      { g: 'Isosorbide mononitrate', b: 'Monotrate', form: 'Tab', str: '20 mg', alt: ['10 mg', '40 mg'], freqs: ['BD'], meal: null, days: [30] },
+      { g: 'Isosorbide dinitrate', b: 'Sorbitrate', form: 'Tab', str: '10 mg', alt: ['5 mg', '20 mg'], freqs: ['BD', 'TDS'], meal: null, days: [30] },
+      { g: 'Glyceryl trinitrate SR', b: 'Nitrocontin', form: 'Tab', str: '2.6 mg', alt: ['6.4 mg'], freqs: ['BD'], meal: null, days: [30] }
+    ],
+    aabeta: [
+      { g: 'Atenolol', b: 'Aten', form: 'Tab', str: '50 mg', alt: ['25 mg', '100 mg'], freqs: ['OD'], meal: null, days: [30] },
+      { g: 'Metoprolol', b: 'Metolar', form: 'Tab', str: '50 mg', alt: ['25 mg', '100 mg'], freqs: ['BD'], meal: null, days: [30] },
+      { g: 'Propranolol', b: 'Ciplar', form: 'Tab', str: '40 mg', alt: ['10 mg', '20 mg', '80 mg'], freqs: ['BD', 'TDS'], meal: null, days: [30] }
+    ],
+    aaccb: [
+      { g: 'Amlodipine', b: 'Amlokind', form: 'Tab', str: '5 mg', alt: ['2.5 mg', '10 mg'], freqs: ['OD'], meal: null, days: [30] },
+      { g: 'Diltiazem', b: 'Dilzem', form: 'Tab', str: '30 mg', alt: ['60 mg', '90 mg'], freqs: ['TDS'], meal: null, days: [30] },
+      { g: 'Verapamil', b: 'Calaptin', form: 'Tab', str: '40 mg', alt: ['80 mg', '120 mg'], freqs: ['TDS'], meal: null, days: [30] }
+    ],
+    kopener: [
+      { g: 'Nicorandil', b: 'Nikoran', form: 'Tab', str: '10 mg', alt: ['5 mg', '20 mg'], freqs: ['BD'], meal: null, days: [30] }
+    ],
+    aaother: [
+      { g: 'Ranolazine', b: 'Ranozex', form: 'Tab', str: '500 mg', alt: ['375 mg', '1000 mg'], freqs: ['BD'], meal: null, days: [30] },
+      { g: 'Ivabradine', b: 'Ivabrad', form: 'Tab', str: '5 mg', alt: ['2.5 mg', '7.5 mg'], freqs: ['BD'], meal: 'PC', days: [30] },
+      { g: 'Trimetazidine', b: 'Vastarel MR', form: 'Tab', str: '35 mg', alt: ['20 mg', '70 mg'], freqs: ['BD'], meal: 'PC', days: [30] }
+    ]
+  },
+  kb: {
+    nitrates: {
+      mech: { q: 'How do nitrates relieve angina, and which blood vessels do they widen the most?', k: [['nitric oxide', 'no release', 'cgmp'], ['vein', 'venous', 'venodilat', 'preload']],
+        a: 'Nitrates release nitric oxide, which raises cyclic GMP in vessel muscle and relaxes it. They widen the veins the most, so less blood returns to the heart and the heart works less and needs less oxygen. They mainly relax the large coronary arteries and relieve spasm, which is why they work so well in variant angina, and they help move blood to the inner heart wall rather than greatly raising total flow.' },
+      adverse: { q: 'Why do nitrates cause headache and dizziness?', k: [['vasodilat', 'widen', 'dilat', 'relax'], ['headache', 'pressure', 'hypotens', 'postural', 'standing']],
+        a: 'Widening of the vessels in the head and body gives throbbing headache, flushing, a fall in pressure on standing, and sometimes a fast pulse with large doses. The headache often eases with continued use. Tolerance builds up if the drug is taken round the clock, so long-acting tablets are given so that there is a nitrate-free gap of several hours (the last dose is usually in the afternoon). Stopping a long-acting nitrate suddenly after long use can bring spasm and a heart attack, so it is withdrawn gradually.' },
+      caution: { q: 'Which group of tablets for erectile dysfunction must never be combined with a nitrate, and why?', k: [['sildenafil', 'tadalafil', 'pde'], ['pressure', 'hypotens', 'collapse', 'faint']],
+        a: 'Sildenafil and related drugs. Both widen vessels through the same cyclic GMP pathway, so together the pressure can fall sharply, and a nitrate is not given for at least 24 hours after sildenafil. Nitrates are also avoided in very low blood pressure, a very slow or very fast pulse, right ventricular infarction and severe anaemia.' },
+      counsel: { q: 'How should a patient use a sublingual nitrate tablet, and when should they call for emergency help?', k: [['under the tongue', 'sublingual', 'sit'], ['not relieved', 'minutes', 'emergency', 'ambulance', 'hospital']],
+        a: 'Put the tablet under the tongue and let it dissolve; once the pain is relieved, the rest may be spat out. If you feel faint or sweaty, lie down and raise your legs rather than standing; alcohol makes faintness worse. If the pain is not relieved within about five minutes, or gets worse, call emergency services, and use a repeat tablet only as the doctor has advised. Keep the tablets in the original tight glass bottle.' }
+    },
+    aabeta: {
+      mech: { q: 'Why do beta blockers prevent angina, and why do they not stop an attack that has already started?', k: [['heart rate', 'rate', 'slow'], ['contractil', 'force', 'oxygen demand', 'demand', 'workload']],
+        a: 'They block beta-1 receptors in the heart, which slows the rate and lowers the force of contraction, so the heart needs less oxygen. This works over time as a preventer; it does not give fast relief, so the patient still needs a fast-acting nitrate for an attack.' },
+      adverse: { q: 'What happens to the pulse and to breathing in a patient on a beta blocker?', k: [['bradycard', 'slow', 'pulse'], ['bronchospasm', 'asthma', 'wheez', 'airway']],
+        a: 'A slow pulse, tiredness, cold hands and feet and disturbed sleep are common. Non-selective drugs such as propranolol can narrow the airways.' },
+      caution: { q: 'In which patients are beta blockers avoided or used with great care?', k: [['asthma', 'copd', 'airway'], ['heart block', 'bradycard', 'block'], ['vasospastic', 'prinzmetal']],
+        a: 'In asthma, in severe slow pulse or heart block, and in acute heart failure. In vasospastic (Prinzmetal) angina they can make the spasm worse, especially non-selective propranolol, so calcium channel blockers are preferred there. Atenolol and metoprolol are the usual choices when a beta blocker is suitable.' },
+      counsel: { q: 'What do you tell a patient about stopping a beta blocker on their own?', k: [['do not stop', 'not stop', 'suddenly', 'abrupt'], ['rebound', 'angina', 'heart attack', 'worse']],
+        a: 'Do not stop it suddenly, even when the chest pain has settled, because stopping abruptly can bring rebound angina or a heart attack. Report a very slow pulse, dizziness or fainting.' }
+    },
+    aaccb: {
+      mech: { q: 'How do calcium channel blockers reduce angina, and how does amlodipine differ from verapamil?', k: [['calcium', 'l-type', 'channel'], ['vasodilat', 'artery', 'arteries', 'coronary', 'relax'], ['heart rate', 'slow', 'sa node', 'av node', 'rate']],
+        a: 'They block L-type calcium channels. In the vessels this relaxes the arteries, lowers the load the heart pumps against and relieves coronary spasm. Verapamil and diltiazem also act on the heart itself, slowing the rate and lowering the force. Amlodipine acts mostly on vessels with little effect on the heart rate.' },
+      adverse: { q: 'Which side effect is typical of amlodipine, and which of verapamil?', k: [['ankle', 'oedema', 'edema', 'swelling'], ['constipation']],
+        a: 'Amlodipine commonly causes ankle swelling; because it is absorbed slowly, flushing and headache are less of a problem than with nifedipine-type drugs. Verapamil causes constipation more than the others, and both verapamil and diltiazem can slow the pulse too much.' },
+      caution: { q: 'Which two calcium channel blockers need care with a beta blocker, and why?', k: [['verapamil', 'diltiazem'], ['heart block', 'bradycard', 'slow', 'conduction']],
+        a: 'Verapamil and diltiazem. Both slow the heart and slow conduction through the AV node, so with a beta blocker the pulse can become very slow or a heart block can appear. Verapamil is not given with a beta blocker, and diltiazem only at a low dose under the prescriber. They are also avoided in AV block, sick sinus syndrome and weak-heart failure, and both can raise digoxin levels.' },
+      counsel: { q: 'What do you tell a patient about constipation on verapamil, and about a slow pulse?', k: [['fibre', 'fiber', 'fluid', 'water', 'diet'], ['pulse', 'dizz', 'faint']],
+        a: 'Take more fibre and fluids for constipation. Report dizziness, fainting or a very slow pulse. Ankle swelling on amlodipine is usually caused by the drug itself, but it should still be reported so the doctor can check.' }
+    },
+    kopener: {
+      mech: { q: 'Which two actions does nicorandil combine?', k: [['potassium'], ['nitrate', 'nitric oxide', 'no donor']],
+        a: 'Nicorandil opens ATP-sensitive potassium channels, which relaxes the arteries and lowers the load on the heart. It also has a nitrate-like part that releases nitric oxide and widens the veins and coronary vessels. So one tablet gives two actions.' },
+      adverse: { q: 'What are the common side effects of nicorandil, and which unusual one must be reported?', k: [['headache', 'flush'], ['ulcer', 'mouth', 'anal', 'gut']],
+        a: 'Mouth ulcers are the unusual effect to look for and are a reason to report early. Headache, flushing, palpitation and nausea can also occur, though it does not build up the same tolerance as nitrates.' },
+      caution: { q: 'Can nicorandil be taken together with sildenafil?', k: [['no', 'not', 'avoid', 'never'], ['hypotens', 'pressure', 'collapse']],
+        a: 'No. Because it has a nitrate-like action, it should not be combined with sildenafil-type drugs, since the pressure can fall sharply. Take care in low blood pressure.' },
+      counsel: { q: 'What do you tell a patient about mouth sores while on nicorandil?', k: [['report', 'tell', 'doctor', 'stop'], ['ulcer', 'sore', 'mouth']],
+        a: 'Report any mouth sores, painful ulcers or bleeding from the gut early. Take it regularly as told. It is a preventer, so it does not replace the fast-acting nitrate for an attack.' }
+    },
+    aaother: {
+      mech: { q: 'How do ranolazine, ivabradine and trimetazidine each work, in one line each?', k: [['late sodium', 'sodium'], ['if channel', 'funny', 'sa node', 'heart rate'], ['metabol', 'fatty acid', 'glucose']],
+        a: 'Ranolazine blocks the late sodium current in heart muscle, which cuts calcium overload without much change in rate or pressure. Ivabradine blocks the If (funny) channel in the SA node and slows the heart rate only. Trimetazidine shifts heart muscle metabolism from fatty acids to glucose, which uses oxygen more efficiently.' },
+      adverse: { q: 'Name one important side effect of each of the three.', k: [['qt'], ['visual', 'phosphen', 'bright', 'luminous'], ['tremor', 'parkinson', 'movement']],
+        a: 'Ranolazine can lengthen the QT interval and cause dizziness and constipation. Ivabradine can cause visual disturbance (bright patches) and a slow pulse. Trimetazidine can cause stomach burning, dizziness and cramps, and reversible parkinsonism has been reported in older people.' },
+      caution: { q: 'Which drugs raise ranolazine levels, and what is checked before ivabradine?', k: [['diltiazem', 'verapamil', 'cyp3a4', 'inhibitor', 'ketoconazole', 'clarithromycin'], ['heart rate', 'pulse']],
+        a: 'Strong and moderate CYP3A4 inhibitors such as diltiazem, verapamil, ketoconazole and clarithromycin raise ranolazine levels, so they should not be given together, and ranolazine is also not given with other drugs that prolong the QT interval. Ivabradine needs a resting heart rate check first; it is not used when the rate is below 60, in sick sinus syndrome or in atrial fibrillation, and it is mainly used when a beta blocker is not tolerated.' },
+      counsel: { q: 'What do you tell a patient about taking these three drugs?', k: [['meal', 'food', 'with meals'], ['vision', 'dizz', 'pulse', 'whole']],
+        a: 'Ivabradine and trimetazidine are taken with meals. For ivabradine, report visual brightness, dizziness or a very slow pulse. Ranolazine extended-release tablets are swallowed whole. All three are preventers, not treatment for an attack.' }
+    }
+  },
+  err: {
+    dx: 'Angina',
+    dup: ['nitrates', 'aabeta', 'aaccb', 'aaother'],
+    inter: [
+      { a: 'Isosorbide mononitrate', b: 'Sildenafil', bt: 'Tab. Sildenafil 50 mg SOS', cid: 'nitrates', why: ['A nitrate and sildenafil both widen blood vessels through the same cyclic GMP pathway.', 'Together the pressure can fall sharply enough to cause collapse.', 'Action: do not dispense both. Refer the patient to the prescriber.'] },
+      { a: 'Isosorbide dinitrate', b: 'Tadalafil', bt: 'Tab. Tadalafil 20 mg SOS', cid: 'nitrates', why: ['Tadalafil and nitrates both widen vessels through the same pathway.', 'The combination can drop the blood pressure dangerously, and tadalafil stays active for a long time.', 'Action: do not dispense both. Refer the patient to the prescriber.'] },
+      { a: 'Verapamil', b: 'Atenolol', cid: 'aaccb', why: ['Verapamil and atenolol both slow the heart and slow conduction through the AV node.', 'Together they can cause a very slow pulse or heart block, and verapamil is not meant to be given with a beta blocker.', 'Action: do not dispense both. Refer to the prescriber.'] },
+      { a: 'Diltiazem', b: 'Metoprolol', cid: 'aaccb', why: ['Diltiazem and metoprolol both slow the heart and the AV node.', 'The pulse can become very slow, and a heart block can appear.', 'Action: ask the prescriber before dispensing both.'] },
+      { a: 'Ranolazine', b: 'Diltiazem', cid: 'aaother', why: ['Diltiazem blocks the enzyme CYP3A4 that clears ranolazine, so ranolazine levels rise.', 'Higher levels raise the risk of dizziness and QT prolongation.', 'Action: do not dispense both. Refer to the prescriber.'] },
+      { a: 'Ivabradine', b: 'Verapamil', cid: 'aaother', why: ['Ivabradine and verapamil both slow the heart rate, and verapamil also raises ivabradine levels.', 'The pulse can become dangerously slow.', 'Action: do not dispense both. Ask the prescriber.'] }
+    ],
+    contra: [
+      { g: 'Isosorbide mononitrate', note: 'Blood pressure 80/50 mmHg, dizzy', cid: 'nitrates', why: ['Nitrates widen vessels and lower the pressure further.', 'With a pressure already very low, this can lead to fainting or shock.', 'Action: do not dispense. Call the prescriber.'] },
+      { g: 'Atenolol', note: 'Known bronchial asthma', cid: 'aabeta', why: ['Atenolol blocks beta receptors, which can narrow the airways.', 'In asthma this can bring on an attack, so beta blockers are usually avoided.', 'Action: do not dispense. Ask the prescriber for a different drug.'] },
+      { g: 'Metoprolol', note: 'Resting pulse 46 per minute', cid: 'aabeta', why: ['Metoprolol slows the heart.', 'A pulse already near 46 can fall further, causing fainting or heart block.', 'Action: do not dispense. Call the prescriber.'] },
+      { g: 'Verapamil', note: 'Heart failure with weak pumping (low EF)', cid: 'aaccb', why: ['Verapamil lowers the force of the heart.', 'In heart failure with low ejection fraction this can make the failure worse.', 'Action: do not dispense. Ask the prescriber.'] },
+      { g: 'Ivabradine', note: 'Resting pulse 48 per minute', cid: 'aaother', why: ['Ivabradine works by slowing the heart rate.', 'It should not be started when the resting rate is already low.', 'Action: do not dispense. Call the prescriber.'] },
+      { g: 'Ranolazine', note: 'Also on Tab. Ketoconazole', cid: 'aaother', why: ['Ketoconazole blocks the enzyme CYP3A4 that clears ranolazine.', 'Ranolazine levels rise, which raises the risk of QT prolongation.', 'Action: do not dispense. Ask the prescriber for another option.'] }
+    ],
+    lasa: [
+      { dx: 'Fluid swelling in kidney disease', wrong: 'Metoprolol', line: 'Tab. Metoprolol BD × 30 days', want: 'metolazone', why: 'Metoprolol is a beta blocker; metolazone is a diuretic. The names look and sound alike.', cid: 'aabeta' },
+      { dx: 'Fluid retention with low potassium', wrong: 'Amlodipine', line: 'Tab. Amlodipine OD × 30 days', want: 'amiloride', why: 'Amlodipine is a calcium channel blocker; amiloride is a potassium-sparing diuretic. A well-known look-alike pair.', cid: 'aaccb' },
+      { dx: 'Urinary tract infection', wrong: 'Trimetazidine', line: 'Tab. Trimetazidine BD × 7 days', want: 'trimethoprim', why: 'Trimetazidine is an anti-anginal; trimethoprim is an antibiotic used in urinary infections. The names are easy to confuse.', cid: 'aaother' }
+    ]
+  },
+  cases: [
+    { id: 'ang-stable', title: 'Chest tightness on climbing stairs', hx: ['54-year-old man', 'Chest tightness on climbing two floors, settles in 3 minutes with rest', 'No asthma, no diabetes'], bp: [134, 84, 84], labs: [['Total cholesterol', '212 mg/dL'], ['Resting ECG', 'Normal']], meds: ['Aspirin', 'Atorvastatin'],
+      cands: ['aabeta', 'nitrates', 'kopener', 'aaother'], ok: 'aabeta',
+      alerts: { nitrates: 'Long-acting nitrates are used as preventers, but a beta blocker is the usual first choice here.', kopener: 'Kept for when other drugs fail or are not tolerated.', aaother: 'Usually added later if first-line drugs are not enough.' },
+      why: ['This is stable exertional angina with a normal resting pulse and no breathing problem.', 'A beta blocker lowers heart rate and workload and prevents attacks over time.', 'The other options are add-on drugs or kept for when first-line drugs fail.'],
+      fu: { q: 'Along with the daily preventer, what should this patient also carry for an attack?', o: ['A sublingual nitrate', 'A second beta blocker', 'Verapamil', 'Ranolazine'], ok: 0, why: 'A fast-acting sublingual nitrate stops an attack within minutes. The others are preventers and do not work that quickly.' } },
+    { id: 'ang-asthma', title: 'Angina in a patient with asthma', hx: ['60-year-old woman', 'Chest tightness on walking uphill', 'Bronchial asthma for 12 years, uses an inhaler'], bp: [142, 88, 80], labs: [['Resting ECG', 'Normal']], meds: ['Salbutamol inhaler', 'Aspirin'],
+      cands: ['aabeta', 'aaccb', 'aaother', 'nitrates'], ok: 'aaccb',
+      alerts: { aabeta: 'Can narrow the airways and bring on an asthma attack.', aaother: 'Usually added later, not the first preventer.', nitrates: 'Nitrates are mainly add-on preventers; a calcium channel blocker is the better first choice here.' },
+      why: ['Beta blockers can narrow the airways, so they are usually avoided in asthma.', 'A calcium channel blocker such as amlodipine prevents angina without that problem.', 'The other options are add-on or quick-relief drugs.'],
+      fu: { q: 'Which calcium channel blocker acts mostly on the vessels, with little effect on the heart rate?', o: ['Amlodipine', 'Verapamil', 'Diltiazem', 'Propranolol'], ok: 0, why: 'Amlodipine relaxes the arteries and hardly changes the rate. Verapamil and diltiazem also slow the heart, and propranolol is a beta blocker.' } },
+    { id: 'ang-attack', title: 'A sudden attack: what works fastest?', hx: ['57-year-old man with known angina', 'Chest pressure started while walking, he has stopped and stands still', 'Pulse 96, no sweating'], bp: [150, 92, 96], labs: [['Symptom duration', '2 minutes']], meds: ['Atenolol', 'Amlodipine'],
+      cands: ['nitrates', 'aabeta', 'aaccb', 'aaother'], ok: 'nitrates',
+      alerts: { aabeta: 'A preventer. It does not stop an attack that has already started.', aaccb: 'A preventer. It works over hours, not minutes.', aaother: 'A preventer. Not for relief of an attack.' },
+      why: ['For an attack that has already started, the aim is fast relief.', 'A sublingual nitrate is absorbed under the tongue and works within minutes by widening veins and coronary vessels.', 'The other three are daily preventers and do not give quick relief.'],
+      fu: { q: 'If the pain is not relieved after the first sublingual tablet, what is the right next step?', o: ['Follow the doctor\'s advice on a repeat tablet and call emergency services if it is not relieved', 'Take a double dose of atenolol', 'Wait for an hour and see', 'Drive to a clinic alone'], ok: 0, why: 'Pain that does not settle may be a heart attack. Use a repeat tablet only as the doctor has advised and call for emergency help promptly.' } }
+  ],
+  counter: [
+    { id: 'ang-sild', title: 'Sildenafil and a heart tablet', cls: 'nitrates', pt: ['Mr. Rao', '58, male'], open: '"I need Sildenafil 50, same as last time. I also take my heart tablet, Monotrate, every morning."',
+      hint: 'A nitrate and sildenafil must never be given together.',
+      steps: [
+        { q: 'What do you do first?', o: [
+          ['Ask what the heart tablet is for and confirm it is a nitrate', 2, '"It is for my angina. Doctor said it is for chest pain."', 'Identifying the nitrate is the key safety fact.'],
+          ['Sell the sildenafil because he is a regular customer', 0, '"Thanks."', 'Unsafe: a nitrate with sildenafil can drop the pressure sharply.'],
+          ['Ask only whether he has a prescription', 1, '"I did not bring it."', 'Reasonable, but it misses the real danger, the nitrate.'],
+          ['Ask his age and weight', 0, '"58 and 70 kg."', 'Not the safety question here.']
+        ] },
+        { q: 'What do you decide?', o: [
+          ['Do not dispense. Refer him to his doctor', 2, '"Oh, I did not know that."', 'A nitrate with sildenafil is a dangerous pair. The prescriber must decide on alternatives.'],
+          ['Give half the usual tablet', 0, '"Okay."', 'A smaller dose is still unsafe.'],
+          ['Give it and tell him to take it before the nitrate', 0, '"Fine."', 'Timing tricks do not make the pair safe.'],
+          ['Give it and ask him to sit down when he takes it', 0, '"Alright."', 'The risk is a sudden pressure fall, which sitting does not remove.']
+        ] },
+        { q: 'What do you tell him before he leaves?', o: [
+          ['Do not take them together, tell your doctor you use both, and do not stop your heart tablet by yourself', 2, '"I will call the doctor today."', 'Clear, safe and it keeps his angina treatment going.'],
+          ['Stop the heart tablet on days you need sildenafil', 0, '"Okay, I will do that."', 'Unsafe: skipping the nitrate on his own leaves angina uncontrolled.'],
+          ['Nothing more is needed', 0, '"Thanks."', 'Misses the counselling.'],
+          ['Take it with plenty of water', 0, '"Okay."', 'Water does not change the interaction.']
+        ] }
+      ] },
+    { id: 'ang-sl', title: 'Chest pain that is not settling', cls: 'nitrates', pt: ['Mrs. Iyer', '62, female'], open: '"I have chest pain for ten minutes. I took my tablet under the tongue twice. It is not going away."',
+      hint: 'Pain that does not settle is an emergency, not a counter sale.',
+      steps: [
+        { q: 'What do you ask first?', o: [
+          ['Is the pain still there, and are you sweating, breathless or faint?', 2, '"Yes, still there, and I am sweating."', 'These signs point to a possible heart attack, which is an emergency.'],
+          ['Which brand of tablet is it?', 0, '"Sorbitrate."', 'Not the urgent question.'],
+          ['Do you want to buy more tablets?', 0, '"Maybe."', 'Selling tablets is not the answer here.'],
+          ['Have you eaten today?', 0, '"Yes."', 'Not relevant right now.']
+        ] },
+        { q: 'What do you decide?', o: [
+          ['Ask her to rest and call emergency services now', 2, '"Please call."', 'Pain not relieved by a nitrate, with sweating, needs emergency care straight away.'],
+          ['Sell a strip of the same tablet', 0, '"Okay."', 'More tablets will not help and it delays care.'],
+          ['Advise her to rest at home', 0, '"Okay."', 'Unsafe delay.'],
+          ['Give her an antacid', 0, '"Fine."', 'Do not assume it is acidity.']
+        ] },
+        { q: 'What do you do while help is coming?', o: [
+          ['Keep her resting and calm (lying down with legs raised if she feels faint), stay with her, and tell the team what she took and when', 2, '"Thank you."', 'That information helps the emergency team, and she is not left alone.'],
+          ['Give her another medicine from the shelf', 0, '"Okay."', 'Do not give other medicines without a doctor.'],
+          ['Walk her to a hospital', 0, '"Alright."', 'Walking is unsafe. Let help come to her.'],
+          ['Ask her to lie flat and leave to find a doctor', 0, '"Okay."', 'She should not be left alone.']
+        ] }
+      ] }
+  ]
+});
+
+
+if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registerPack, genRx, genCalc, checkCalc, FREQ, CLASS_RX, genErr, genCase, CASES, ERR_TYPES, genCounter, genBill, COUNTER };
 
 </script>
 <script>
@@ -1826,12 +2328,12 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
   const icon = name => '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
 
   const MODULES = [
-    { id: 'rx', name: 'Prescription reading', live: true, desc: 'Decode abbreviations, 1-0-1 notation, brand names and meal timing, then confirm what the patient should be told.' },
-    { id: 'calc', name: 'Dosage calculation', live: true, desc: "Tablet counts, syrup volumes, mg/kg doses, Young's rule, kidney clearance and IV drip rates." },
-    { id: 'errors', name: 'Error and interaction detection', live: true, desc: 'Find the planted error in a prescription: wrong dose, duplicate, interaction, contraindication or a look-alike drug.' },
-    { id: 'cases', name: 'Clinical cases', live: true, desc: 'A patient chart with vitals, labs and current drugs. Choose the drug class, then answer one follow-up.' },
-    { id: 'counter', name: 'Virtual dispensing counter', live: true, desc: 'Talk to a simulated patient. Decide what to ask, what to give and when to refer to a physician.' },
-    { id: 'billing', name: 'Billing simulation', live: true, desc: 'A Marg-style billing screen with batches, expiry, strength, GST and the Jan Aushadhi saving.' }
+    { id: 'rx', name: 'Prescription reading', live: true, short: 'Decode the handwriting', desc: 'Decode abbreviations, 1-0-1 notation, brand names and meal timing, then confirm what the patient should be told.' },
+    { id: 'calc', name: 'Dosage calculation', live: true, short: 'Doses, drips, tablet counts', desc: "Tablet counts, syrup volumes, mg/kg doses, Young's rule, kidney clearance and IV drip rates." },
+    { id: 'errors', name: 'Error and interaction detection', live: true, short: 'Spot the planted error', desc: 'Find the planted error in a prescription: wrong dose, duplicate, interaction, contraindication or a look-alike drug.' },
+    { id: 'cases', name: 'Clinical cases', live: true, short: 'Chart, vitals, one decision', desc: 'A patient chart with vitals, labs and current drugs. Choose the drug class, then answer one follow-up.' },
+    { id: 'counter', name: 'Virtual dispensing counter', live: true, short: 'Talk to a simulated patient', desc: 'Talk to a simulated patient. Decide what to ask, what to give and when to refer to a physician.' },
+    { id: 'billing', name: 'Billing simulation', live: true, short: 'Batches, expiry, GST', desc: 'A Marg-style billing screen with batches, expiry, strength, GST and the Jan Aushadhi saving.' }
   ];
   const MOD = {}; MODULES.forEach(m => { MOD[m.id] = m; });
   const EXTRA = {
@@ -1855,6 +2357,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     { id: 'central', name: 'Central sympatholytics', short: 'Central agents', sample: 20, drugs: [['Clonidine', 'C02AC01'], ['Methyldopa', 'C02AB01']] },
     { id: 'vaso', name: 'Vasodilators', short: 'Vasodilators', sample: 0, drugs: [['Hydralazine', 'C02DB02'], ['Minoxidil', 'C02DC01'], ['Diazoxide', 'C02DA01'], ['Sodium nitroprusside', 'C02DD01']] }
   ];
+  const CLASSES_HTN = CLASSES.slice();
   const LEVELNOTE = {
     beginner: 'Clean printed prescriptions and simple one-step sums. No time limit.',
     intermediate: 'Handwriting, abbreviations and paediatric doses. No time limit.',
@@ -1947,8 +2450,21 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
   const S = { module: 'rx', cls: 'all', level: 'beginner', qs: [], i: 0, res: [], answered: false, active: false, t0: 0, timer: null, hint: false };
 
   /* ---------- routing ---------- */
+  let CH = 'antihtn';
+  const chPack = () => PACKS[CH];
+  const chName = () => (PACKS[CH].short || PACKS[CH].name);
+  function applyChapter(id, keep) {
+    if (!PACKS[id]) id = 'antihtn';
+    CH = id; setChapter(id);
+    CLASSES.length = 0;
+    (id === 'antihtn' ? CLASSES_HTN : PACKS[id].classes.map(c => Object.assign({ sample: 0 }, c))).forEach(c => CLASSES.push(c));
+    if (PACKS[id].kb) Object.keys(PACKS[id].kb).forEach(k => { KB[k] = PACKS[id].kb[k]; });
+    T.cls = (CLASSES.filter(c => KB[c.id])[0] || CLASSES[0]).id;
+    S.cls = 'all'; LF.drug = null; if (typeof FAC !== 'undefined') FAC.rows = facCohort();
+    if (!keep) store.set('pharmasim.chapter', id);
+  }
   const ROUTES = { welcome: 'welcome', learn: 'learn', register: 'login', profile: 'profile', login: 'login', onboarding: 'onboarding', home: 'home', topics: 'soon', cases: 'session', prep: 'prep', exams: 'exams', revise: 'revise', tutor: 'soon', train: 'train', rx: 'session', calc: 'session', counter: 'session', errors: 'session', billing: 'session', progress: 'progress', faculty: 'faculty', about: 'about', community: 'community', premium: 'premium' };
-  const NAVOF = { premium: 'premium', community: 'community', home: 'home', learn: 'topics', topics: 'topics', cases: 'cases', exams: 'exams', revise: 'revise', prep: 'home', profile: 'home', welcome: 'home', register: 'home', tutor: 'home', train: 'train', rx: 'train', calc: 'train', counter: 'train', errors: 'train', billing: 'train', progress: 'progress' };
+  const NAVOF = { premium: 'premium', community: 'community', home: 'home', learn: 'topics', topics: 'topics', cases: 'cases', exams: 'exams', revise: 'revise', prep: 'home', profile: 'home', welcome: 'home', register: 'home', tutor: 'home', train: 'train', rx: 'train', calc: 'train', counter: 'train', errors: 'train', billing: 'train', progress: 'progress', about: 'about' };
   const ALIAS = { practice: 'train', dashboard: 'faculty', topics: 'learn' };
   const PANELS = ['learn', 'prep', 'welcome', 'revise', 'exams', 'profile', 'login', 'onboarding', 'home', 'train', 'session', 'soon', 'progress', 'faculty', 'about', 'community', 'premium'];
   const profile = () => store.get('pharmasim.profile', null);
@@ -1985,7 +2501,10 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     $('#stk').textContent = st.streak + '-day streak';
     const hrs = history.reduce((a, h) => a + h.avg * h.total, 0) / 3600;
     $('#lh').textContent = 'Lab Hours ' + hrs.toFixed(1);
+    const cs = $('#chsel'), ids = Object.keys(PACKS);
+    if (cs) { cs.hidden = ids.length < 2; if (cs.dataset.n !== String(ids.length)) { cs.dataset.n = String(ids.length); cs.innerHTML = ids.map(id => '<option value="' + id + '">' + esc(PACKS[id].name) + '</option>').join(''); } cs.value = CH; }
   }
+  $('#chsel').addEventListener('change', e => { applyChapter(e.target.value); const h = location.hash; if (/^#(topic|learn)-/.test(h)) location.hash = '#home'; else route(); });
 
   function history_replaceHome() { location.replace('#home'); setTimeout(() => tOpen(true), 0); }
   function route() {
@@ -1997,7 +2516,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     if (h === 'tutor') { history_replaceHome(); return; }
     if (!ROUTES[h] && !cls && !/^learn-[a-z]+$/.test(h)) h = p ? 'home' : 'welcome';
     const open = h === 'welcome' || h === 'login' || h === 'register';
-    if (!p && !open) { location.replace('#welcome'); return; }
+    if (!p && !open && h !== 'about') { location.replace('#welcome'); return; }
     if (p && (h === 'login' || h === 'register')) { location.replace('#home'); return; }
     if (p && p.role === 'student' && !p.onboarded && !open && h !== 'onboarding') { location.replace('#onboarding'); return; }
     if (h === 'login' || h === 'register') { L.mode = h; L.step = 1; L.token = ''; if (typeof OT !== 'undefined') { OT.stage = false; clearInterval(OT.timer); } }
@@ -2005,7 +2524,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     const panel = lm ? 'learn' : cls ? 'soon' : ROUTES[h];
     if (S.active && h !== S.module && !lm && h !== 'learn') abandon();
     PANELS.forEach(id => { $('#' + id).hidden = id !== panel; });
-    document.body.classList.toggle('bare', open || h === 'onboarding');
+    document.body.classList.toggle('bare', open || h === 'onboarding' || (h === 'about' && !p));
     document.body.classList.toggle('insession', panel === 'session');
     const navKey = (cls || lm) ? 'topics' : NAVOF[h];
     $$('nav a').forEach(a => a.setAttribute('aria-current', a.dataset.nav === navKey ? 'page' : 'false'));
@@ -2062,27 +2581,27 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     const cx = 340, cy = 220, rx = 250, ry = 160;
     let edges = '', nodes = '';
     CLASSES.forEach((c, i) => {
-      const a = (-90 + i * 36) * Math.PI / 180, x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a), p = m[c.id] || 0;
+      const a = (-90 + i * (360 / CLASSES.length)) * Math.PI / 180, x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a), p = m[c.id] || 0;
       const solid = p >= 65, started = p > 0;
       edges += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '"/>';
       nodes += '<a href="#topic-' + c.id + '" aria-label="' + esc(c.name) + ', mastery ' + p + ' percent">' +
-        '<polygon points="' + hexPts(x, y, 28) + '" fill="' + (solid ? '#3A8AAA' : started ? '#FFFFFF' : '#E9EDF0') + '" stroke="' + (started ? '#3A8AAA' : '#B4BFC8') + '" stroke-width="' + (started ? 2.5 : 1.5) + '"/>' +
-        '<text class="mn" x="' + x.toFixed(1) + '" y="' + (y + 5).toFixed(1) + '" fill="' + (solid ? '#FFFFFF' : started ? '#1E1B4B' : '#5A5878') + '">' + p + '</text>' +
+        '<polygon points="' + hexPts(x, y, 28) + '" fill="' + (solid ? 'var(--sec)' : started ? 'var(--surface)' : 'var(--surface2)') + '" stroke="' + (started ? 'var(--sec)' : 'var(--edge)') + '" stroke-width="' + (started ? 2.5 : 1.5) + '"/>' +
+        '<text class="mn" x="' + x.toFixed(1) + '" y="' + (y + 5).toFixed(1) + '" fill="' + (solid ? '#fff' : started ? 'var(--ink)' : 'var(--muted)') + '">' + p + '</text>' +
         '<text class="ml" x="' + x.toFixed(1) + '" y="' + (y + 48).toFixed(1) + '">' + esc(c.short) + '</text></a>';
     });
-    return '<svg class="mapsvg" viewBox="0 0 680 450" role="group" aria-label="Mastery map of ten antihypertensive classes">' + edges +
-      '<polygon points="' + hexPts(cx, cy, 38) + '" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>' +
-      '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" font-family="Space Grotesk, Arial" font-weight="700" font-size="15" fill="#1E1B4B">HTN</text>' +
-      '<text x="' + cx + '" y="' + (cy + 14) + '" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="10" fill="#5A5878">10 classes</text>' + nodes + '</svg>';
+    return '<svg class="mapsvg" viewBox="0 0 680 450" role="group" aria-label="Mastery map of ' + CLASSES.length + ' ' + chName().toLowerCase() + ' classes">' + edges +
+      '<polygon points="' + hexPts(cx, cy, 38) + '" fill="var(--surface)" stroke="var(--prt)" stroke-width="2.5"/>' +
+      '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" font-family="Space Grotesk, Arial" font-weight="700" font-size="15" fill="var(--ink)">' + esc(chPack().code) + '</text>' +
+      '<text x="' + cx + '" y="' + (cy + 14) + '" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="10" fill="var(--muted)">' + CLASSES.length + ' classes</text>' + nodes + '</svg>';
   }
   function mapList(m) {
     return '<div class="maplist">' + CLASSES.map(c => {
       const p = m[c.id] || 0, solid = p >= 65, started = p > 0;
-      return '<a href="#topic-' + c.id + '" aria-label="' + esc(c.name) + ', mastery ' + p + ' percent"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="' + hexPts(22, 22, 20) + '" fill="' + (solid ? '#3A8AAA' : started ? '#FFFFFF' : '#E9EDF0') + '" stroke="' + (started ? '#3A8AAA' : '#B4BFC8') + '" stroke-width="' + (started ? 2.5 : 1.5) + '"/><text x="22" y="26.5" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="13" fill="' + (solid ? '#FFFFFF' : started ? '#1E1B4B' : '#5A5878') + '">' + p + '</text></svg><span>' + esc(c.short) + '</span></a>';
+      return '<a href="#topic-' + c.id + '" aria-label="' + esc(c.name) + ', mastery ' + p + ' percent"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="' + hexPts(22, 22, 20) + '" fill="' + (solid ? 'var(--sec)' : started ? 'var(--surface)' : 'var(--surface2)') + '" stroke="' + (started ? 'var(--sec)' : 'var(--edge)') + '" stroke-width="' + (started ? 2.5 : 1.5) + '"/><text x="22" y="26.5" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="13" fill="' + (solid ? '#fff' : started ? 'var(--ink)' : 'var(--muted)') + '">' + p + '</text></svg><span>' + esc(c.short) + '</span></a>';
     }).join('') + '</div>';
   }
   const HEX = (stroke, fill, sw) => '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><polygon points="22,12 17,20.7 7,20.7 2,12 7,3.3 17,3.3" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/></svg>';
-  const RXMARK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><polygon points="22,12 17,20.7 7,20.7 2,12 7,3.3 17,3.3"/><circle cx="12" cy="12" r="2.6" fill="#7C3AED" stroke="none"/></svg>';
+  const RXMARK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ai)" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><polygon points="22,12 17,20.7 7,20.7 2,12 7,3.3 17,3.3"/><circle cx="12" cy="12" r="2.6" fill="var(--ai)" stroke="none"/></svg>';
   const CLIP = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12l-8.5 8.5a5 5 0 01-7-7L14 5a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 8"/></svg>';
 
   const TAGQ = {
@@ -2122,17 +2641,18 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
 
     $('#home').innerHTML =
       (demo ? '<div class="banner"><span><b>Sample progress loaded.</b> The numbers are made up for the presentation. Your first real round replaces them.</span><button type="button" class="link" id="demooff">Clear sample data</button></div>' : '') +
-      '<div class="homegrid"><div class="hleft"><div><p class="muted">' + greet + (p.name ? ', ' + esc(p.name) : '') + '</p><p class="lab" style="margin-top:6px">Pharmacist training / Antihypertensives</p><h1>Today\'s training</h1></div>' +
+      '<div class="hbanner"><div class="hart" aria-hidden="true"></div><div class="hbin"><span class="lgchip"><svg width="44" height="44" aria-hidden="true"><use href="#lgm"/></svg></span><div><h1>' + greet + (p.name ? ', ' + esc(p.name) : '') + '</h1><p>Pharmacist training / ' + esc(chName()) + '</p></div><div class="hbact"><a class="btn primary" href="#rx">Start a round</a><a class="btn" href="#cases">Open a case</a></div></div></div>' +
+      '<div class="homegrid"><div class="hleft"><div><h1 class="h1s">Today\'s training</h1></div>' +
       cont +
       '<div><div class="sechead"><h2>Training modules</h2></div><div class="mgrid">' + MODULES.map(moduleCard).join('') + '</div></div>' +
       '<div><div class="sechead"><h2>Recent rounds</h2></div><ul class="act">' + act + '</ul></div>' +
       '<div><div class="sechead"><h2>Coverage by drug class</h2><span class="muted">Optional: learn a class before you train on it</span></div><div class="mapbox">' + mapSvg(m) + mapList(m) +
-      '<div class="legend"><span>' + HEX('#B4BFC8', '#E9EDF0', 2) + 'not started</span><span>' + HEX('#3A8AAA', '#FFFFFF', 2.5) + 'in progress</span><span>' + HEX('#3A8AAA', '#3A8AAA', 0) + 'mastered, 65 and up</span><span style="margin-left:auto">Mastery %. ' + (demo ? 'Sample data.' : 'Tap a class to begin.') + '</span></div></div></div></div>' +
+      '<div class="legend"><span>' + HEX('var(--edge)', 'var(--surface2)', 2) + 'not started</span><span>' + HEX('var(--sec)', 'var(--surface)', 2.5) + 'in progress</span><span>' + HEX('var(--sec)', 'var(--sec)', 0) + 'mastered, 65 and up</span><span style="margin-left:auto">Mastery %. ' + (demo ? 'Sample data.' : 'Tap a class to begin.') + '</span></div></div></div></div>' +
       '<aside class="hright"><div><p class="lab">Due today</p><div class="duebig"><b>' + dn + '</b><span class="muted">' + (demo ? 'flashcards across 3 classes' : dn === 1 ? 'card due' : 'cards due') + '</span></div>' +
       (demo ? '<div style="margin-top:12px"><a class="btn primary" href="#revise">Start review</a></div>'
         : dn ? '<ul class="slips" style="margin-top:10px">' + dlist.map(c => '<li><span>' + esc((c.drug || c.front.split(':')[0]) + ' · ' + c.tag) + '</span></li>').join('') + '</ul><div style="margin-top:12px"><a class="btn primary" href="#revise">Start review</a></div>'
         : '<p class="muted" style="margin-top:6px">Missed questions from your rounds land here for revision.</p><div style="margin-top:12px"><a class="btn" href="#revise">Review class notes</a></div>') + '</div>' +
-      '<div class="hexdiv"><i></i>' + HEX('#5A5878', 'none', 1.8) + '<i></i></div>' +
+      '<div class="hexdiv"><i></i>' + HEX('var(--muted)', 'none', 1.8) + '<i></i></div>' +
       '<div style="display:grid;gap:8px"><div class="rxhd">' + RXMARK + 'Rx</div>' + nudge + '<a class="link" href="#tutor" data-tutor>Open Rx</a></div>' +
       '<div><p class="lab" style="margin-bottom:6px">Train next</p>' + next + '</div></aside></div>' +
       '<div class="tools">' + (demo ? '' : '<button type="button" class="link" id="demoon">Load sample progress for a presentation</button>') + '</div>';
@@ -2153,7 +2673,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
   }
   function renderTopicSoon(c) {
     $('#soon').innerHTML =
-      '<div class="pagehead"><p class="lab">Antihypertensives / Train on a class</p><h1>' + esc(c.name) + '</h1><p class="lead">Every round below uses only these drugs, with brand names, strengths and usual schedules.</p></div>' +
+      '<div class="pagehead"><p class="lab">' + esc(chName()) + ' / Train on a class</p><h1>' + esc(c.name) + '</h1><p class="lead">Every round below uses only these drugs, with brand names, strengths and usual schedules.</p></div>' +
       '<div class="card soonbox"><h3>Start training on this class</h3><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" href="#rx" data-cls="' + c.id + '" data-go="rx">Read prescriptions</a><a class="btn" href="#calc" data-cls="' + c.id + '" data-go="calc">Dose calculation</a><a class="btn" href="#errors" data-cls="' + c.id + '" data-go="errors">Find the error</a></div>' +
       '<h3 style="margin-top:18px">Drugs in this class (' + c.drugs.length + ')</h3><div>' +
       c.drugs.map(d => '<div class="drugrow"><span class="mono mut">' + esc(d[1]) + '</span><b style="font-weight:500">' + esc(d[0]) + '</b></div>').join('') +
@@ -2173,7 +2693,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     $$('#setup .seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.level === S.level)));
     $('#levelnote').textContent = (MODNOTE[S.module] || LEVELNOTE)[S.level];
     const pk = $('#clspick');
-    if (!pk.options.length) pk.innerHTML = '<option value="all">All antihypertensive classes</option>' + CLASSES.filter(c => CLASS_RX[c.id]).map(c => '<option value="' + c.id + '">' + esc(c.name) + '</option>').join('') + '<option value="general">General drug set (not topic-based)</option>';
+    if (pk.dataset.ch !== CH) { pk.dataset.ch = CH; pk.innerHTML = '<option value="all">All ' + esc(chName().toLowerCase()) + ' classes</option>' + CLASSES.filter(c => CLASS_RX[c.id]).map(c => '<option value="' + c.id + '">' + esc(c.name) + '</option>').join('') + '<option value="general">General drug set (not topic-based)</option>'; }
     pk.value = S.cls;
     trialNote();
   }
@@ -2787,7 +3307,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
   function renderWelcome() {
     const p = profile();
     $('#lauth').innerHTML = p ? '<a class="btn primary" href="#home">Open app</a><a class="avatar" href="#profile" aria-label="Your profile">' + esc((p.name || 'S')[0].toUpperCase()) + '</a>' : '<a class="llog" href="#login">Log in</a><a class="btn primary" href="#register">Register</a>';
-    $('#lmods').innerHTML = MODULES.map(md => '<article class="modc"><span class="mic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[md.id] || '') + '</svg></span><h3>' + esc(md.name) + '</h3><p>' + esc(md.desc) + '</p></article>').join('');
+    $('#lmods').innerHTML = MODULES.map(md => '<article class="modc"><span class="mic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[md.id] || '') + '</svg></span><h3>' + esc(md.name) + '</h3><p>' + esc(md.short || md.desc) + '</p></article>').join('');
     if (typeof miniQ === 'function') miniQ();
     if (!$('#lhex')) return;
     const lab = ['DIU', 'ACE', 'ARB', 'REN', 'CCB', 'BB', 'B+A', 'A1', 'CNS', 'VAS'], val = [48, 80, 66, 0, 71, 55, 0, 0, 20, 0];
@@ -2795,8 +3315,8 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     lab.forEach((t, i) => {
       const row = Math.floor(i / cols), col = i % cols, cx = 48 + col * (w + 6) + (row ? w / 2 + 3 : 0), cy = 52 + row * (r * 1.5 + 6);
       const pts = [0, 1, 2, 3, 4, 5].map(k => { const a = Math.PI / 180 * (60 * k - 30); return (cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1); }).join(' ');
-      const v = val[i], fill = v >= 65 ? '#3A8AAA' : v > 0 ? '#CFE3EC' : '#E9EDF0', ink = v >= 65 ? '#fff' : '#1E1B4B';
-      g += '<polygon points="' + pts + '" fill="' + fill + '" stroke="#B4BFC8" stroke-width="1.2"/><text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" font-family="Space Grotesk,Arial" font-weight="700" font-size="11" fill="' + ink + '">' + t + '</text><text x="' + cx + '" y="' + (cy + 12) + '" text-anchor="middle" font-family="IBM Plex Sans,monospace" font-size="10" fill="' + ink + '">' + (v ? v + '%' : '-') + '</text>';
+      const v = val[i], fill = v >= 65 ? 'var(--sec)' : v > 0 ? 'var(--sec-soft)' : 'var(--surface2)', ink = v >= 65 ? '#fff' : 'var(--ink)';
+      g += '<polygon points="' + pts + '" fill="' + fill + '" stroke="var(--edge)" stroke-width="1.2"/><text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" font-family="Space Grotesk,Arial" font-weight="700" font-size="11" fill="' + ink + '">' + t + '</text><text x="' + cx + '" y="' + (cy + 12) + '" text-anchor="middle" font-family="IBM Plex Sans,monospace" font-size="10" fill="' + ink + '">' + (v ? v + '%' : '-') + '</text>';
     });
     $('#lhex').innerHTML = '<svg viewBox="0 0 ' + (48 * 2 + 4 * (w + 6) + w / 2 + 3) + ' 170" role="img" aria-label="Sample mastery map of ten drug classes" style="width:100%;height:auto">' + g + '</svg>';
   }
@@ -2842,7 +3362,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
       adverse: { q: 'Which ACE inhibitor side effect is explained by bradykinin, and why would an ARB not cause it as often?', k: [['cough'], ['bradykinin'], ['angioedema', 'swelling']],
         a: 'A dry, persistent cough is the common one, linked to bradykinin in the airways. Angioedema is rare but serious and also bradykinin-linked. First-dose low pressure, high potassium and a rise in creatinine can occur. ARBs leave ACE alone, so bradykinin does not rise and cough is much less common.' },
       caution: { q: 'Which group of patients must not get an ACE inhibitor, and which two lab values do you want to see?', k: [['pregnan'], ['renal artery', 'stenosis', 'bilateral'], ['potassium'], ['creatinine']],
-        a: 'Pregnancy is the main stop, because of harm to the baby in the second and third trimester. Bilateral renal artery stenosis and earlier angioedema on an ACE inhibitor are also stops. Check potassium and creatinine at the start and after any change.' },
+        a: 'Pregnancy is the main stop, because of the risk of harm to the baby (foetal damage and poor growth). Bilateral renal artery stenosis and earlier angioedema on an ACE inhibitor are also stops. Check potassium and creatinine at the start and after any change.' },
       counsel: { q: 'A patient on enalapril develops a dry cough. What do you tell them and what do you do next?', k: [['not.*(infection|dangerous)', 'known', 'side effect', 'common'], ['prescriber', 'doctor', 'switch', 'arb']],
         a: 'Tell them the cough is a known effect, not an infection, and that they should not stop on their own. The pharmacist informs the prescriber, who may switch to an ARB. Avoid potassium supplements and salt substitutes unless told, and report swelling of lips or face at once.' }
     },
@@ -2850,9 +3370,9 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
       mech: { q: 'At which step of the renin-angiotensin system do sartans act, and how is that different from ACE inhibitors?', k: [['at1', 'receptor'], ['block'], ['bradykinin', 'ace .*(not|untouched)', 'production']],
         a: 'Sartans block the AT1 receptor, so angiotensin II cannot act on it, whichever enzyme made it. ACE inhibitors cut production instead. Because ACE is untouched, bradykinin does not rise.' },
       adverse: { q: 'Which effects do ARBs share with ACE inhibitors, and which common ACE inhibitor effect is mostly missing?', k: [['hypotens', 'dizz'], ['potassium', 'hyperkal'], ['cough']],
-        a: 'Low pressure, high potassium and a rise in creatinine are shared. Cough is uncommon with ARBs. Angioedema is much rarer but can still happen.' },
+        a: 'Low pressure, high potassium and a rise in creatinine are shared. Cough is not a usual problem with ARBs. Angioedema is much rarer but can still happen.' },
       caution: { q: 'What are the pregnancy and kidney rules for a sartan?', k: [['pregnan'], ['renal', 'kidney', 'stenosis']],
-        a: 'Contraindicated in pregnancy. Caution in bilateral renal artery stenosis, severe kidney impairment, and with potassium-sparing diuretics or potassium supplements. Combining an ACE inhibitor with an ARB is a prescriber decision, not something to dispense casually.' },
+        a: 'Contraindicated in pregnancy. Caution in bilateral renal artery stenosis, severe kidney impairment, and with potassium-sparing diuretics or potassium supplements. Combining an ACE inhibitor with an ARB is a prescriber decision and is for faculty to confirm.' },
       counsel: { q: 'A patient asks why the doctor changed enalapril to telmisartan. What is the most likely reason?', k: [['cough']],
         a: 'The usual reason is the dry cough. Take it at the same time daily, do not stop suddenly, tell the doctor if pregnancy is planned, and report dizziness.' }
     },
@@ -2900,7 +3420,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
       mech: { q: 'Prazosin blocks one receptor on blood vessels. Which, and what happens to resistance?', k: [['alpha ?-?1', 'α1'], ['vasodilat', 'relax', 'resistance', 'fall', 'lower']],
         a: 'Prazosin and the related drugs block alpha-1 receptors on vascular smooth muscle, so vessels relax and peripheral resistance falls.' },
       adverse: { q: 'What is the first-dose problem with prazosin?', k: [['first', 'syncope', 'faint', 'hypotens', 'dizz']],
-        a: 'First-dose fainting from a sharp fall in pressure when standing, plus dizziness, headache and blocked nose. This is why treatment starts low.' },
+        a: 'First-dose fainting from a sharp fall in pressure when standing, plus dizziness, headache and blocked nose. This is why treatment starts low. Fluid retention can also occur, and alpha blockers are not first-line.' },
       caution: { q: 'Which timing of the first dose lowers the risk of a fall?', k: [['bed', 'night', 'lying', 'hs']],
         a: 'The first dose is taken at bedtime, and doses are increased slowly by the prescriber. Care with other blood-pressure drugs and with erectile dysfunction medicines, which add to the fall in pressure.' },
       counsel: { q: 'What do you say to a patient who feels faint after standing up?', k: [['sit', 'lie', 'slow', 'rise']],
@@ -2908,11 +3428,11 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     },
     central: {
       mech: { q: 'Where does clonidine act, and what happens to sympathetic outflow?', k: [['alpha ?-?2', 'α2'], ['brain', 'central', 'brainstem', 'medulla'], ['sympathetic', 'outflow', 'decrease', 'reduce']],
-        a: 'Clonidine stimulates alpha-2 receptors in the brainstem, which reduces sympathetic outflow, so heart rate and vascular tone fall. Methyldopa becomes alpha-methylnorepinephrine, a false transmitter that acts on the same central receptors.' },
+        a: 'Clonidine stimulates alpha-2 receptors in the brainstem, which reduces sympathetic outflow, so heart rate and vascular tone fall. Methyldopa is converted in the body to alpha-methylnorepinephrine, which also acts on central alpha-2 receptors; it may work on a somewhat different set of neurones than clonidine.' },
       adverse: { q: 'Name the typical clonidine effects, and one specific problem with methyldopa.', k: [['dry mouth', 'sedat', 'drows'], ['coombs', 'liver', 'hepat', 'hemoly', 'haemoly']],
         a: 'Clonidine causes dry mouth, drowsiness and a slow pulse. Methyldopa causes drowsiness, can give a positive Coombs test and rarely haemolysis or liver injury.' },
       caution: { q: 'What happens if clonidine is stopped abruptly, and when is it worse?', k: [['rebound', 'withdrawal', 'crisis', 'surge'], ['beta']],
-        a: 'Sudden stopping can cause rebound high pressure with anxiety and headache, and the risk is higher with a beta blocker taken at the same time. Methyldopa is among the drugs prescribers use for high pressure in pregnancy.' },
+        a: 'Sudden stopping can cause rebound high pressure with anxiety and headache, and an alpha or beta blocker taken with clonidine can blunt its effect, so such combinations need the prescriber. Tricyclic antidepressants also oppose clonidine and methyldopa. Methyldopa is among the drugs prescribers use for high pressure in pregnancy.' },
       counsel: { q: 'What do you tell a patient about drowsiness and about missed doses?', k: [['drows', 'sleep', 'drive'], ['miss', 'stop', 'abrupt']],
         a: 'It can cause drowsiness, so be careful driving. Do not miss doses or stop suddenly, and avoid alcohol.' }
     },
@@ -2981,7 +3501,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     const it = INTENTS.filter(i => i[2].test(txt))[0];
     if (it && KB[T.cls]) { tAsk(T.cls, it[0]); return; }
     if (c) { tSay('rx', 'I have four notes on ' + esc(c.name) + ': mechanism, side effects, cautions and counselling. Which one do you want to try first? Use the buttons above.'); return; }
-    tSay('rx', 'That is not in my notes yet. I only cover the ten antihypertensive classes, and for each: mechanism, side effects, cautions and counselling. Choose a class and a topic above, or ask about one of them.', 'Source: none. Not in the notes');
+    tSay('rx', 'That is not in my notes yet. I only cover the ' + CLASSES.length + ' ' + chName().toLowerCase() + ' classes, and for each: mechanism, side effects, cautions and counselling. Choose a class and a topic above, or ask about one of them.', 'Source: none. Not in the notes');
   }
   function tOpen(on) {
     T.open = on;
@@ -3309,7 +3829,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
       const roll = rng();
       const rounds = roll < 0.12 ? 0 : Math.round(2 + rng() * 12);
       const skill = (rng() - 0.5) * 36, m = {};
-      CLASSES.forEach(c => { m[c.id] = rounds ? clamp(Math.round(FAC_BASE[c.id] + skill + (rng() - 0.5) * 26), 0, 98) : 0; });
+      CLASSES.forEach(c => { m[c.id] = rounds ? clamp(Math.round((FAC_BASE[c.id] || 56) + skill + (rng() - 0.5) * 26), 0, 98) : 0; });
       const vals = CLASSES.map(c => m[c.id]);
       const acc = rounds ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length + 8) : 0;
       const idle = rounds ? Math.round(rng() * 9) : 99;
@@ -3472,10 +3992,10 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
   function renderLearn(id) {
     const el = $('#learn'), c = id ? CLASSES.filter(x => x.id === id)[0] : null;
     if (!c || !KB[c.id]) {
-      el.innerHTML = '<div class="pagehead"><p class="lab">Learn / Antihypertensives</p><h1>Pick a class, <em class="serif">then read it properly.</em></h1><p class="lead">Short notes for each drug class: how it works, side effects, cautions and what to tell the patient. Each section starts with a question to think about first.</p></div>' +
+      el.innerHTML = '<div class="pagehead"><p class="lab">Learn / ' + esc(chName()) + '</p><h1>Pick a class, <em class="serif">then read it properly.</em></h1><p class="lead">Short notes for each drug class: how it works, side effects, cautions and what to tell the patient. Each section starts with a question to think about first.</p></div>' +
         (backBtn() ? '<div style="margin-bottom:16px">' + backBtn() + '</div>' : '') +
         '<div class="clsgrid">' + CLASSES.filter(x => KB[x.id]).map(x => '<a href="#learn-' + x.id + '"><b>' + esc(x.name) + '</b><span>' + x.drugs.length + ' drugs &middot; ' + (classMastery()[x.id] ? 'mastery ' + classMastery()[x.id] + '%' : 'not trained yet') + '</span></a>').join('') + '</div>' +
-        '<p class="learnnote" style="margin-top:18px">Notes are based on the antihypertensive chapter of the standard pharmacology textbook (KD Tripathi) and rewritten in our own words. Draft, pending faculty review.</p>';
+        '<p class="learnnote" style="margin-top:18px">' + esc(chPack().note) + '</p>';
       return;
     }
     const focus = LF.drug; LF.drug = null;
@@ -3483,7 +4003,7 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
       '<div class="pagehead"><p class="lab"><a href="#learn" style="text-decoration:none">Learn</a> / ' + esc(c.name) + '</p><h1>' + esc(c.name) + '</h1>' +
       (focus ? '<p class="lead">You were just working on <b>' + esc(focus) + '</b>. It is highlighted in the drug list below.</p>' : '<p class="lead">Read each section, then try the round on this class.</p>') + '</div>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">' + backBtn() + '<a class="btn' + (backBtn() ? '' : ' primary') + '" href="#rx" data-go="rx" data-cls="' + c.id + '">Practise this class</a><button type="button" class="btn" data-tutor>Ask the Rx tutor</button></div>' +
-      '<p class="learnnote"><span class="mono">Source</span> Based on the antihypertensive chapter of KD Tripathi, rewritten in our own words. Draft, pending faculty review.</p>' +
+      '<p class="learnnote"><span class="mono">Source</span> ' + esc(chPack().note) + '</p>' +
       LSEC.map((s, i) => KB[c.id][s[0]] ? '<details class="lsection"' + (i === 0 ? ' open' : '') + '><summary>' + s[1] + '</summary><div class="lbody"><p class="think">Think first: ' + esc(KB[c.id][s[0]].q) + '</p><p>' + esc(KB[c.id][s[0]].a) + '</p></div></details>' : '').join('') +
       '<div class="card" style="margin-top:18px"><h3>Drugs in this class (' + c.drugs.length + ')</h3><div style="margin-top:8px">' +
       c.drugs.map(d => '<div class="drugrow' + (focus && d[0].toLowerCase().indexOf(focus.toLowerCase()) >= 0 ? ' focus' : '') + '"><span class="mono mut">' + esc(d[1]) + '</span><b style="font-weight:500">' + esc(d[0]) + '</b></div>').join('') + '</div></div>';
@@ -3623,7 +4143,106 @@ if (typeof module !== 'undefined') module.exports = { genRx, genCalc, checkCalc,
     });
   }
 
+/* ---- About page: live counts and keyboard-accessible tabs ---- */
+(function aboutInit() {
+  const ids = Object.keys(PACKS), cls = ids.reduce((a, k) => a + (k === 'antihtn' ? CLASSES_HTN.length : PACKS[k].classes.length), 0);
+  const set = (i, v) => { const e = document.getElementById(i); if (e) e.textContent = v; };
+  set('abk1', ids.length); set('abk2', cls); set('abk3', 6); set('stripcls', cls + ' drug classes');
+  const tabs = $$('.abtabs [role="tab"]');
+  function pick(t, focus) {
+    tabs.forEach(b => { const on = b === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; const p = document.getElementById(b.getAttribute('aria-controls')); if (p) p.hidden = !on; });
+    if (focus) t.focus();
+  }
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => pick(b, false));
+    b.addEventListener('keydown', e => {
+      const k = e.key; let j = -1;
+      if (k === 'ArrowRight' || k === 'ArrowDown') j = (i + 1) % tabs.length;
+      else if (k === 'ArrowLeft' || k === 'ArrowUp') j = (i - 1 + tabs.length) % tabs.length;
+      else if (k === 'Home') j = 0; else if (k === 'End') j = tabs.length - 1;
+      if (j >= 0) { e.preventDefault(); pick(tabs[j], true); }
+    });
+  });
+})();
 
+
+  applyChapter(store.get('pharmasim.chapter', 'antihtn'), true);
+
+  /* ---- theme: light / dark. Choice is saved; with no choice it follows the device. ---- */
+  const themeNow = () => document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  function themeSync() {
+    const d = themeNow() === 'dark';
+    $$('[data-theme-toggle]').forEach(b => { b.setAttribute('aria-pressed', d ? 'true' : 'false'); b.setAttribute('aria-label', d ? 'Switch to light theme' : 'Switch to dark theme'); });
+    const mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.content = d ? '#0E1424' : '#F8FAF9';
+  }
+  $$('[data-theme-toggle]').forEach(b => b.addEventListener('click', () => {
+    const next = themeNow() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next); store.set('pharmasim.theme', next); themeSync(); window.dispatchEvent(new Event('themechange'));
+  }));
+  themeSync();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { themeSync(); window.dispatchEvent(new Event('themechange')); });
+
+
+  /* ---- hero image: generated pharma scene (canvas network + SVG lab objects), reacts to the pointer ---- */
+  const HART_OBJ = '<div class="glow g1"></div><div class="glow g2"></div><canvas></canvas>' +
+    '<svg class="ecg2" viewBox="0 0 1200 64" preserveAspectRatio="none"><path d="M0 34h180l10-6 10 6h50l12 22 12-54 14 62 10-30h120l10-8 12 8h140l12 22 12-54 14 62 10-30h160l10-6 10 6h120l12 22 12-54 14 62 10-30h160"/></svg>' +
+    '<div class="ho" data-d="26" style="left:7%;top:24%;width:15%;--fd:-1s;--r0:-4deg;--r1:2deg"><svg viewBox="0 0 80 100" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M32 6h16M35 6v26L12 78a7 7 0 006.3 10h43.4A7 7 0 0068 78L45 32V6"/><path d="M20 66h40l8 12a4 4 0 01-3.4 6H15.4A4 4 0 0112 78z" style="fill:var(--art-c1)" stroke="none"/><circle cx="34" cy="76" r="2.2"/><circle cx="46" cy="72" r="1.6"/><circle cx="40" cy="80" r="1.4"/><path d="M28 44h8M28 52h5" opacity=".6"/></svg></div>' +
+    '<div class="ho" data-d="40" style="right:8%;top:16%;width:19%;--fd:-3s;--r0:2deg;--r1:-3deg"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="60,26 84,40 84,68 60,82 36,68 36,40"/><polygon points="60,36 76,45 76,63 60,72 44,63 44,45" opacity=".45"/><path d="M84 40l22-13M36 68L14 81M60 82v20M60 26V6" stroke-linecap="round"/><circle cx="108" cy="25" r="5" fill="currentColor"/><circle cx="11" cy="83" r="5" fill="currentColor" opacity=".7"/><circle cx="60" cy="104" r="4" fill="currentColor" opacity=".8"/><circle cx="60" cy="5" r="4" fill="currentColor" opacity=".8"/></svg></div>' +
+    '<div class="ho hide-s" data-d="18" style="left:21%;top:66%;width:9%;--fd:-2s;--r0:-18deg;--r1:-12deg"><svg viewBox="0 0 70 30" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="66" height="24" rx="12"/><path d="M35 3v24"/><path d="M14 15a12 12 0 000 0H35V3H14a12 12 0 000 24H35V15z" style="fill:var(--art-c1)" stroke="none"/></svg></div>' +
+    '<div class="ho hide-s" data-d="34" style="right:19%;top:68%;width:10%;--fd:-4s;--r0:24deg;--r1:18deg"><svg viewBox="0 0 70 30" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="66" height="24" rx="12"/><path d="M35 3v24"/><path d="M35 3h21a12 12 0 010 24H35z" style="fill:var(--art-c2)" stroke="none"/></svg></div>' +
+    '<div class="ho hide-s" data-d="22" style="left:36%;top:12%;width:5%;--fd:-5s"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="20" cy="20" r="16"/><path d="M8 20h24" opacity=".6"/></svg></div>' +
+    '<div class="ho hide-s" data-d="30" style="right:34%;top:78%;width:4%;--fd:-2.5s"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 4v22M4 15h22"/></svg></div>';
+  function heroArt(el) {
+    if (el.dataset.on) return; el.dataset.on = '1'; el.innerHTML = HART_OBJ;
+    const cv = el.querySelector('canvas'), cx = cv.getContext('2d'), objs = Array.from(el.querySelectorAll('.ho'));
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, H = 0, N = [], mx = -999, my = -999, run = false, vis = true, C1 = '34,211,238', C2 = '94,234,212';
+    const cols = () => { const cs = getComputedStyle(el); C1 = cs.getPropertyValue('--art-n1').trim() || C1; C2 = cs.getPropertyValue('--art-n2').trim() || C2; };
+    cols(); window.addEventListener('themechange', () => { cols(); if (reduce) { run = true; frame(); run = false; } });
+    function size() { const r = el.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); const n = Math.round(Math.min(46, Math.max(16, W * H / 18000))); N = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28, r: 1 + Math.random() * 1.6 })); }
+    function frame() {
+      if (!run) return; cx.clearRect(0, 0, W, H);
+      for (const a of N) { a.x += a.vx; a.y += a.vy; if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1; }
+      const L = Math.min(150, W / 6);
+      for (let i = 0; i < N.length; i++) {
+        const a = N[i];
+        for (let j = i + 1; j < N.length; j++) { const b = N[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < L) { cx.strokeStyle = 'rgba(' + C1 + ',' + (0.26 * (1 - d / L)).toFixed(3) + ')'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); } }
+        const dm = Math.hypot(a.x - mx, a.y - my); if (dm < 170) { cx.strokeStyle = 'rgba(' + C2 + ',' + (0.6 * (1 - dm / 170)).toFixed(3) + ')'; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(mx, my); cx.stroke(); }
+        cx.fillStyle = dm < 170 ? 'rgba(' + C2 + ',.95)' : 'rgba(' + C1 + ',.6)'; cx.beginPath(); cx.arc(a.x, a.y, a.r, 0, 6.2832); cx.fill();
+      }
+      if (!reduce) requestAnimationFrame(frame);
+    }
+    function start() { if (run) return; run = true; frame(); } function stop() { run = false; }
+    size(); if (reduce) { run = true; frame(); run = false; }
+    new ResizeObserver(() => { size(); if (reduce) { run = true; frame(); run = false; } }).observe(el);
+    el.parentElement.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+      if (!reduce) objs.forEach(o => { const d = +o.dataset.d || 20; o.style.setProperty('--tx', ((0.5 - mx / r.width) * d).toFixed(1) + 'px'); o.style.setProperty('--ty', ((0.5 - my / r.height) * d).toFixed(1) + 'px'); });
+    });
+    el.parentElement.addEventListener('pointerleave', () => { mx = my = -999; objs.forEach(o => { o.style.setProperty('--tx', '0px'); o.style.setProperty('--ty', '0px'); }); });
+    if (!reduce && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; if (vis && !document.hidden) start(); else stop(); })).observe(el); else if (!reduce) start();
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (vis && !reduce) start(); });
+  }
+  function initArts() { $$('.hart:not([data-on])').forEach(heroArt); }
+
+  /* ---- reveal on scroll: fade in with an upward move. Content stays visible if JS or IntersectionObserver is missing. ---- */
+  (function revealInit() {
+    const SEL = '.slide .lin > *, .endgrid > *, .lsec .lin > *, .needgrid > *, .gap4 > *, .modgrid > *, .three > *, .chatex > *, .facbars > *, .ctaband .lin > *, .abhero > *, .abgrid > *, .abflow, .abbuild, .abdisc, .abfsteps > *, .pagehead, .modrow > *, .mgrid > *, .subgrid > *';
+    const seen = new WeakSet();
+    function tag(root) {
+      Array.from((root || document).querySelectorAll(SEL)).forEach(el => {
+        if (seen.has(el)) return; seen.add(el);
+        const sib = el.parentElement ? Array.from(el.parentElement.children) : [];
+        el.style.setProperty('--d', Math.min(sib.indexOf(el), 5) * 90 + 'ms');
+        el.classList.add('rv'); io && io.observe(el);
+      });
+    }
+    const io = ('IntersectionObserver' in window) ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }) : null;
+    if (!io) { document.documentElement.classList.remove('js'); return; }
+    tag();
+    let q = 0; new MutationObserver(() => { if (q) return; q = requestAnimationFrame(() => { q = 0; tag(); initArts(); }); }).observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('hashchange', () => setTimeout(tag, 60));
+  })();
   route();
 })();
 
