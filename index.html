@@ -1,6 +1,8 @@
 <title>PharmaSim AI</title>
 <meta name="claude:search" content="Training app for pharmacy students. Practise reading simulated handwritten prescriptions and calculating doses with instant feedback, track progress with levels, streaks and a skill map, and see a faculty view of class weak spots. Blue, teal and orange with a hexagon mastery map, also known as a pharmacy simulator or dispensing practice platform.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://*.supabase.co; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <script>document.documentElement.className+=" js";try{var t=JSON.parse(localStorage.getItem("pharmasim.theme"));if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -185,6 +187,9 @@ a.mcard:hover { border-color: var(--forest); }
 .opt:disabled { cursor: default; }
 .ltr { width: 28px; height: 28px; border-radius: 8px; background: var(--surface2); display: grid; place-items: center; font: 700 .85rem var(--disp); }
 .opt.right { border-color: var(--good); background: var(--good-soft); }
+.anstag{display:inline-block;grid-column:2;justify-self:start;margin:4px 0 0 0;font:700 .74rem/1 var(--body);letter-spacing:.02em;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.anstag.ok{background:var(--good);color:#fff}.anstag.no{background:var(--bad);color:#fff}
+.errline .anstag,.batchrow .anstag{margin:0 0 0 8px}
 .opt.right .ltr { background: var(--good); color: var(--surface); }
 .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
 .opt.wrong .ltr { background: var(--bad); color: var(--surface); }
@@ -911,6 +916,92 @@ em,i,.ai,.serif,.think,.opt.explbtn .ltr{font-style:normal!important}
 @keyframes hIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hcenter > *{animation:none}}
 #splash .sp-logo{animation:spLogo .9s cubic-bezier(.3,1.4,.5,1) .1s both,hoPulse 4.5s ease-in-out 1s infinite}@keyframes spLogo{from{opacity:0;transform:scale(.5) rotate(-12deg)}to{opacity:1;transform:none}}
+
+
+
+/* landing tab pager: info slides in under the strip, swipe left/right */
+.ltabs{border-top:1px solid var(--line);background:var(--glass)}
+.ltabsin{position:relative;display:flex;gap:2px;max-width:1180px;margin:0 auto;padding:0 12px;overflow-x:auto;scrollbar-width:none;justify-content:center}
+.ltabsin::-webkit-scrollbar{display:none}
+.ltabsin button{flex:none;font:600 .95rem/1 var(--body);background:none;border:0;color:var(--muted);padding:14px 16px;cursor:pointer;min-height:46px;transition:color .2s}
+.ltabsin button:hover{color:var(--ink)}.ltabsin button[aria-selected="true"]{color:var(--prt,var(--pr))}
+.ltabsin button:focus-visible{outline:2px solid var(--pr);outline-offset:-3px;border-radius:8px}
+.lind{position:absolute;left:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--pr);width:0;transition:transform .35s cubic-bezier(.3,.8,.3,1),width .35s cubic-bezier(.3,.8,.3,1);pointer-events:none}
+.lpager{overflow:hidden;touch-action:pan-y}
+.ltrack{display:flex;align-items:flex-start;transition:transform .45s cubic-bezier(.3,.8,.3,1),height .4s ease;will-change:transform}
+.ltrack.drag{transition:none}
+.lpanel{flex:0 0 100%;min-width:0;box-sizing:border-box}
+.lpanel .slide{min-height:calc(100svh - 118px)}.lpanel.s-hero{min-height:calc(100svh - 118px)}
+.lhead .lright{margin-left:auto}
+.lpanel[inert]{visibility:hidden;transition:visibility 0s .45s}
+.abwrap{display:grid;gap:20px;padding-block:28px}
+@media (max-width:760px){.ltabsin{justify-content:flex-start}}
+@media (max-width:480px){.lauth{gap:8px}.lauth .llog{display:none}.lhead .lright .btn{padding:8px 10px}.lhead .lin{flex-wrap:nowrap;gap:6px}.lhead .lright{gap:6px}.lhead .lright .btn{padding:8px 11px;font-size:.84rem}.lhead .brand b{font-size:1.02rem}}
+@media (prefers-reduced-motion:reduce){.ltrack,.lind{transition:none}}
+
+.langsw select{font:600 .82rem var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 10px;min-height:36px;cursor:pointer}
+.langsw select:focus-visible{outline:2px solid var(--pr)}
+@media (max-width:480px){.lhead .langsw select{padding:6px 4px;font-size:.78rem;max-width:72px;min-height:34px}}
+/* modes, WIP, hubs, ranks, mentor, mini art */
+.modecards,.hubgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:8px}
+.modecard,.hubcard{position:relative;text-align:left;display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);cursor:pointer;font:400 .94rem/1.45 var(--body);transition:transform .2s,border-color .2s,box-shadow .2s}
+.modecard:hover,.hubcard:hover{transform:translateY(-3px);border-color:var(--pr);box-shadow:0 10px 28px var(--shadow-c,rgba(0,0,0,.12))}
+.modecard.on{border-color:var(--pr);box-shadow:0 0 0 3px var(--pr-soft,rgba(37,99,235,.15))}
+.modecard b,.hubcard b{font:700 1.2rem/1.2 var(--disp);letter-spacing:-.01em}.modecard>span:not(.mcic):not(.mctag):not(.mcgo),.hubcard>span:not(.mcic):not(.wiptag){color:var(--mut,#5A5878)}
+.mcic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--pr-soft,rgba(37,99,235,.12));color:var(--prt,var(--pr))}
+.mctag{position:absolute;top:18px;right:18px;font:600 .7rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--prt,var(--pr))}
+.mcgo{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--prt,var(--pr))}
+.wiptag{margin-top:auto;align-self:flex-start;font:600 .7rem/1 var(--body);letter-spacing:.05em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--warn-soft,#FEF3C7);color:var(--warn,#B35F08)}
+.wipov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;background:rgba(7,13,25,.55);backdrop-filter:blur(4px)}
+.wipbox{max-width:420px;width:100%;text-align:center;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:30px 26px;display:grid;gap:10px;justify-items:center;animation:wipIn .25s ease-out}
+.wipbox h2{margin:0;font:700 1.4rem/1.2 var(--disp)}.wipbox p{margin:0}
+.wipic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--warn-soft,#FEF3C7);color:var(--warn,#B35F08)}.wipic svg{animation:wipSpin 6s linear infinite}
+@keyframes wipIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}@keyframes wipSpin{to{transform:rotate(360deg)}}
+.chsel{max-width:210px}
+.anstag{box-shadow:none}
+.mentor{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--ai-soft,rgba(124,58,237,.10));border:1px solid var(--line)}
+.mentor>div{flex:1;min-width:200px;display:grid;gap:2px}.mentor b{font-weight:700}.mentor span{font-size:.9rem}.mentor small{color:var(--mut,#5A5878);font-size:.78rem}
+.mentor .mic{color:#7C3AED;display:grid;place-items:center;flex:none}.mentor.sum{margin:18px 0}.mentor.rankup{border-color:var(--warn,#B35F08);box-shadow:0 0 0 3px var(--warn-soft,#FEF3C7)}
+.rankbadge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 6px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .78rem/1 var(--body);text-decoration:none;white-space:nowrap}
+.rankbadge:hover{border-color:var(--pr)}
+@media (max-width:1100px){.rankbadge span{display:none}.rankbadge{padding:3px}}
+.rankcard{margin:0 0 22px;padding:20px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:grid;gap:18px}
+.rkhero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.rkhero>div{flex:1;min-width:220px}.rkhero h2{margin:2px 0 8px;font:700 1.7rem/1.1 var(--disp)}
+.xpbar{height:10px;border-radius:999px;background:var(--surface2,#EEF2F1);overflow:hidden}.xpbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--pr),var(--sec,#3A8AAA));transition:width .6s}
+.ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+.ladder li{display:grid;justify-items:center;gap:4px;padding:12px 6px;border-radius:12px;border:1px solid var(--line);text-align:center;opacity:.5;font-size:.82rem}.ladder li.done{opacity:.85}.ladder li.now{opacity:1;border-color:var(--pr);box-shadow:0 0 0 3px var(--pr-soft,rgba(37,99,235,.15))}.ladder small{color:var(--mut,#5A5878)}
+.mentorlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}.mentorlist li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line)}.mentorlist small{grid-column:1/-1;color:var(--mut,#5A5878);font-size:.8rem}
+.lv{font:700 .72rem/1 var(--body);padding:4px 8px;border-radius:999px;align-self:center}.lv.beginner{background:var(--good-soft);color:var(--good)}.lv.intermediate{background:var(--warn-soft,#FEF3C7);color:var(--warn,#B35F08)}.lv.advanced{background:var(--bad-soft);color:var(--bad)}
+.tline{list-style:none;margin:0;padding:0 0 0 4px;display:grid;gap:0;max-height:420px;overflow:auto}.tline li{display:flex;gap:12px;padding:0 0 14px;position:relative}.tline li::before{content:"";position:absolute;left:5px;top:14px;bottom:-2px;width:2px;background:var(--line)}.tline li:last-child::before{display:none}
+.tline i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--pr);margin-top:4px;position:relative;z-index:1}.tline li.up i{background:var(--warn,#B35F08);box-shadow:0 0 0 4px var(--warn-soft,#FEF3C7)}
+.tline small{display:block;color:var(--mut,#5A5878);font-size:.8rem}.rupt{display:inline-flex;align-items:center;gap:4px;margin-top:3px;font:600 .78rem/1 var(--body);color:var(--warn,#B35F08)}
+.miniart{--mh:112px;position:relative;overflow:hidden;border-radius:16px;background:var(--art-bg);border:1px solid var(--line);color:var(--art-text);margin:0 0 20px;min-height:var(--mh);display:flex;align-items:center;isolation:isolate}
+.miniart .hart{z-index:0}.miniart .ho{opacity:.8}
+.mina{position:relative;z-index:2;display:flex;align-items:center;gap:14px;padding:18px clamp(16px,3vw,28px);max-width:640px}.mina .lgchip{width:46px;height:46px;border-radius:14px;flex:none}.mina .lgchip svg{width:30px;height:30px}
+.mina b{display:block;font:700 1.08rem/1.25 var(--disp);color:var(--art-text)}.mina span:not(.lgchip){display:block;font-size:.86rem;color:var(--art-sub);margin-top:2px}
+.miniart .ecg2{height:44px;bottom:4%;opacity:.28}
+
+/* DvS Creation band */
+.dvsband{--art-n1:30,27,75;--art-n2:212,120,58;--art-ink:#1E1B4B;--art-g1:rgba(212,120,58,.20);--art-g2:rgba(30,27,75,.10);--art-c1:rgba(212,120,58,.28);--art-c2:rgba(30,27,75,.16);--dv-bg:linear-gradient(180deg,#FFFFFF 0%,#FBF0E6 100%);--dv-stroke:rgba(30,27,75,.20);--dv-text:#1E1B4B;--dv-sub:#5A5878;--dv-chip:linear-gradient(145deg,#1E1B4B,#2D2A6E);
+  position:relative;overflow:hidden;min-height:min(78vh,620px);display:grid;place-items:center;background:var(--dv-bg);border-block:1px solid var(--line);isolation:isolate}
+:root[data-theme="dark"] .dvsband{--art-n1:212,120,58;--art-n2:251,191,36;--art-ink:#F2A15F;--art-g1:rgba(212,120,58,.26);--art-g2:rgba(99,102,241,.22);--art-c1:rgba(212,120,58,.30);--art-c2:rgba(99,102,241,.35);--dv-bg:linear-gradient(180deg,#090C19 0%,#161026 100%);--dv-stroke:rgba(255,255,255,.14);--dv-text:#FFFFFF;--dv-sub:#B6BDD3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dvsband{--art-n1:212,120,58;--art-n2:251,191,36;--art-ink:#F2A15F;--art-g1:rgba(212,120,58,.26);--art-g2:rgba(99,102,241,.22);--art-c1:rgba(212,120,58,.30);--art-c2:rgba(99,102,241,.35);--dv-bg:linear-gradient(180deg,#090C19 0%,#161026 100%);--dv-stroke:rgba(255,255,255,.14);--dv-text:#FFFFFF;--dv-sub:#B6BDD3}}
+.dvsband .hart{z-index:0}
+.dvtype{position:absolute;inset:0;z-index:1;display:grid;place-content:center;gap:0;pointer-events:none;user-select:none;overflow:hidden}
+.dvtype span{display:block;font:700 clamp(5rem,21vw,17rem)/.82 var(--disp);letter-spacing:-.05em;text-align:center;color:transparent;-webkit-text-stroke:1.6px var(--dv-stroke);white-space:nowrap;transform:translateX(var(--tx,0px));transition:transform 300ms ease-out}
+.dvtype span:nth-child(2){font-size:clamp(3.6rem,15vw,12rem);-webkit-text-stroke-color:color-mix(in srgb,var(--dv-stroke) 70%,rgb(212,120,58));animation:dvDrift 14s ease-in-out infinite alternate}
+.dvtype span:nth-child(1){animation:dvDrift 18s ease-in-out infinite alternate-reverse}
+@keyframes dvDrift{from{margin-left:-3vw}to{margin-left:3vw}}
+.dvcenter{position:relative;z-index:3;display:grid;justify-items:center;gap:10px;text-align:center;padding:48px 16px}
+.dvchip{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:24px;background:var(--dv-chip);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 18px 44px -14px rgba(212,120,58,.7);animation:dvPulse 4.6s ease-in-out infinite}
+@keyframes dvPulse{0%,100%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 16px 40px -14px rgba(212,120,58,.55)}50%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 18px 58px -8px rgba(212,120,58,.9)}}
+.dvname{font:700 clamp(1.5rem,3vw,2.2rem)/1.1 var(--disp);letter-spacing:-.02em;color:var(--dv-text);margin:0}.dvname i{color:#D4783A}
+.dvby{color:var(--dv-sub);font-size:.95rem;margin:0}.dvby b{color:var(--dv-text);font-weight:600}
+.dvtag{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dv-sub)}
+.dvsband .ho{color:var(--art-ink)}
+@media (prefers-reduced-motion:reduce){.dvtype span,.dvchip{animation:none}}
+.abbuild + .dvsband,.abgrid + .dvsband{margin-top:0}
+
 /* theme toggle */
 .lright{display:flex;align-items:center;gap:12px;margin-left:auto}
 .thbtn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;padding:0;transition:background var(--t-fast),border-color var(--t-fast),transform var(--t-fast)}
@@ -928,7 +1019,9 @@ body,.card,header.top,.chsel,.paper{transition:background-color 200ms ease,color
 <g transform="rotate(-40 32 32)"><rect x="15" y="24.5" width="34" height="15" rx="7.5" fill="none" stroke="url(#lgg)" stroke-width="2.4"/>
 <path d="M32 24.5h-9.5a7.5 7.5 0 000 15H32z" fill="url(#lgf)"/><path d="M32 24.5v15" stroke="url(#lgg)" stroke-width="2.4"/></g>
 <circle cx="57" cy="18" r="3.2" fill="url(#lgg)"/><circle cx="7" cy="46" r="3.2" fill="url(#lgg)"/><circle cx="32" cy="3.5" r="2.2" fill="url(#lgg)"/>
-</symbol></defs></svg>
+</symbol>
+<symbol id="dvm" viewBox="0 0 64 64"><path d="M8 50h48" stroke="#D4783A" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="32" cy="13" r="3" fill="#D4783A"/>
+<text x="32" y="43" text-anchor="middle" font-family="'Space Grotesk',Arial,sans-serif" font-weight="700" font-size="27" letter-spacing="-1.5" fill="#FFFFFF">D<tspan fill="#F2A15F" font-size="22">v</tspan>S</text></symbol></defs></svg>
 <div id="splash" role="dialog" aria-label="Welcome to PharmaSim"><div class="sbox">
 <span class="lgchip big sp-logo"><svg width="64" height="64" aria-hidden="true"><use href="#lgm"/></svg></span>
 <span class="wl">Welcome to</span>
@@ -942,12 +1035,11 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
 <header class="top">
   <div class="wrap topin">
     <div class="navl">
-      <a class="brand" href="#home" aria-label="PharmaSim home"><span class="lgchip"><svg width="26" height="26" aria-hidden="true"><use href="#lgm"/></svg></span><b>Pharma<i class="sim">Sim</i></b></a>
+      <a class="brand" href="#modes" aria-label="PharmaSim: choose Semester, GPAT or Counter skills"><span class="lgchip"><svg width="26" height="26" aria-hidden="true"><use href="#lgm"/></svg></span><b>Pharma<i class="sim">Sim</i></b></a>
       <nav aria-label="Sections">
         <a href="#home" data-nav="home">Home</a>
         <a href="#about" data-nav="about">About</a>
         <a href="#train" data-nav="train">Practice</a>
-        <a href="#cases" data-nav="cases">Cases</a>
         <a href="#exams" data-nav="exams">Exams</a>
         <a href="#revise" data-nav="revise">Revise</a>
         <a href="#progress" data-nav="progress">Progress</a>
@@ -956,19 +1048,21 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
         <a href="#premium" data-nav="premium">Premium</a>
       </nav>
     </div>
-    <div class="stat"><select id="chsel" class="chsel" aria-label="Chapter"></select><button type="button" class="thbtn" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="duepill" href="#revise">Due Today <b id="dueN">0</b></a><span class="mono acc" id="stk"></span><span class="mono mut" id="lh"></span><a class="avatar" id="avatar" href="#profile" aria-label="Your profile">S</a></div>
+    <div class="stat"><select id="chsel" class="chsel" aria-label="Chapter" data-i18n-skip></select><span class="langsw"></span><button type="button" class="thbtn" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="duepill" href="#revise">Due Today <b id="dueN">0</b></a><span class="mono acc" id="stk"></span><span class="mono mut" id="lh"></span><a class="avatar" id="avatar" href="#profile" aria-label="Your profile">S</a></div>
   </div>
 </header>
 
 <section id="welcome" class="landing" aria-label="PharmaSim" hidden>
   <header class="lhead"><div class="lin">
     <a class="brand" href="#welcome" aria-label="PharmaSim"><span class="lgchip"><svg width="26" height="26" aria-hidden="true"><use href="#lgm"/></svg></span><b>Pharma<i class="sim">Sim</i></b></a>
-    <nav class="lnav" aria-label="Page sections"><a class="lnavlink" href="#about">About</a><button type="button" data-scroll="ltry">Try it</button><button type="button" data-scroll="lneed">The need</button><button type="button" data-scroll="lmodules">Modules</button><button type="button" data-scroll="lfac">Faculty</button></nav>
-    <div class="lright"><button type="button" class="thbtn" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><div class="lauth" id="lauth"><a class="llog" href="#login">Log in</a><a class="btn primary" href="#register">Register</a></div></div>
-  </div></header>
 
+    <div class="lright"><span class="langsw"></span><button type="button" class="thbtn" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><div class="lauth" id="lauth"><a class="llog" href="#login">Log in</a><a class="btn primary" href="#register">Register</a></div></div>
+  </div>
+  <div class="ltabs"><div class="ltabsin" role="tablist" aria-label="Page sections"><button type="button" role="tab" id="lt0" aria-controls="lhome" aria-selected="true">Home</button><button type="button" role="tab" id="lt1" aria-controls="labout" aria-selected="false" tabindex="-1">About</button><button type="button" role="tab" id="lt2" aria-controls="ltry" aria-selected="false" tabindex="-1">Try it</button><button type="button" role="tab" id="lt3" aria-controls="lneed" aria-selected="false" tabindex="-1">The need</button><button type="button" role="tab" id="lt4" aria-controls="lmodules" aria-selected="false" tabindex="-1">Modules</button><button type="button" role="tab" id="lt5" aria-controls="lfac" aria-selected="false" tabindex="-1">Faculty</button><i class="lind" aria-hidden="true"></i></div></div></header>
+
+  <div class="lpager" id="lpager"><div class="ltrack" id="ltrack">
   <!-- slide 1: hero image -->
-  <section class="slide s-hero" id="lhome" aria-label="PharmaSim">
+  <section class="slide s-hero lpanel" id="lhome" role="tabpanel" aria-labelledby="lt0" aria-label="PharmaSim">
     <div class="hart" id="hart" aria-hidden="true"></div>
     <div class="hcenter">
       <span class="lgchip big"><svg width="64" height="64" aria-hidden="true"><use href="#lgm"/></svg></span>
@@ -980,8 +1074,10 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
     <button type="button" class="hscroll" data-scroll="ltry" aria-label="Scroll to the next section"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   </section>
 
+  <section class="lpanel" id="labout" role="tabpanel" aria-labelledby="lt1"></section>
+
   <!-- slide 2: try one -->
-  <section class="slide" id="ltry"><div class="lin herogrid">
+  <section class="slide lpanel" id="ltry" role="tabpanel" aria-labelledby="lt2"><div class="lin herogrid">
     <div class="herotxt">
       <p class="lov">Try one now</p>
       <h2 class="lh2">Read. Calculate. <em class="serif">Catch the error.</em> Counsel.</h2>
@@ -996,7 +1092,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
   </div></section>
 
   <!-- slide 3: the need -->
-  <section class="slide alt" id="lneed"><div class="lin">
+  <section class="slide alt lpanel" id="lneed" role="tabpanel" aria-labelledby="lt3"><div class="lin">
     <p class="lov">The need</p>
     <h2 class="lh2">Errors are costly. Blood pressure is <em class="serif">everywhere.</em></h2>
     <div class="needgrid">
@@ -1009,7 +1105,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
   </div></section>
 
   <!-- slide 4: modules + how it works -->
-  <section class="slide" id="lmodules"><div class="lin">
+  <section class="slide lpanel" id="lmodules" role="tabpanel" aria-labelledby="lt4"><div class="lin">
     <p class="lov">Six ways to train</p>
     <h2 class="lh2">Pick a chapter. Train on it.</h2>
     <div class="modgrid" id="lmods"></div>
@@ -1021,7 +1117,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
   </div></section>
 
   <!-- slide 5: tutor, faculty, call to action -->
-  <section class="slide alt s-end" id="lfac"><div class="lin">
+  <section class="slide alt s-end lpanel" id="lfac" role="tabpanel" aria-labelledby="lt5"><div class="lin">
     <div class="endgrid">
       <div class="endcard" id="lteach">
         <p class="lov violet">Rx tutor</p>
@@ -1047,6 +1143,9 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
     </div>
     <div class="endcta"><h2>Ready to practise?</h2><div class="herocta"><a class="btn primary big" href="#register">Create your account</a><a class="btn big" href="#login">Log in</a></div></div>
   </div></section>
+
+  </div></div>
+  <div class="dvsband" data-dvs></div>
 
   <footer class="lfoot"><div class="lin lfgrid">
     <div><a class="brand" href="#welcome" style="color:#fff"><span class="lgchip"><svg width="26" height="26" aria-hidden="true"><use href="#lgm"/></svg></span><b>Pharma<i class="sim">Sim</i></b></a><p>For training only. Not for use with real patients. Sample data is always labelled.</p></div>
@@ -1154,6 +1253,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
   <section id="prep" aria-label="Exam preparation" hidden></section>
   <section id="soon" aria-label="Coming next" hidden></section>
 
+  <section id="modes" aria-label="Choose your path" hidden></section>
   <section id="community" aria-label="Community" hidden></section>
   <section id="premium" aria-label="Premium" hidden></section>
   <section id="faculty" aria-label="Faculty view" hidden><div id="facroot"></div></section>
@@ -1163,7 +1263,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
   <section id="profile" aria-label="Profile" hidden></section>
 
   <section id="about" aria-label="About" hidden>
-    <div class="abpub"><a class="brand" href="#welcome" aria-label="PharmaSim home"><span class="lgchip"><svg width="26" height="26" aria-hidden="true"><use href="#lgm"/></svg></span><b>Pharma<i class="sim">Sim</i></b></a><span class="abpubr"><button type="button" class="thbtn" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="btn" href="#welcome">Back to home</a><a class="btn primary" href="#register">Register</a></span></div>
+    <div class="abpub"><a class="brand" href="#welcome" aria-label="PharmaSim home"><span class="lgchip"><svg width="26" height="26" aria-hidden="true"><use href="#lgm"/></svg></span><b>Pharma<i class="sim">Sim</i></b></a><span class="abpubr"><span class="langsw"></span><button type="button" class="thbtn" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="btn" href="#welcome">Back to home</a><a class="btn primary" href="#register">Register</a></span></div>
         <div class="abhero">
       <p class="eyebrow">About PharmaSim AI</p>
       <h1>Make the first mistakes on a screen, not at the counter.</h1>
@@ -1223,6 +1323,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
         <p class="ablinks"><a class="btn" href="https://pharmasimuid17.github.io/" target="_blank" rel="noopener">Website</a><a class="btn" href="#premium">Plans</a></p>
       </div>
     </div>
+    <div class="dvsband" data-dvs></div>
     <p class="abdisc">Educational simulation. Not medical advice. Doses are simplified teaching examples and must not be used for real patients. Notes are drafts pending faculty review, and sample data is labelled in the app.</p>
   </section>
 </main>
@@ -1230,7 +1331,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
   <div class="fbrand"><a class="brand" href="#home"><span class="lgchip"><svg width="26" height="26" aria-hidden="true"><use href="#lgm"/></svg></span><b>Pharma<i class="sim">Sim</i></b></a><p>A pharmacy training simulator. For training only. Not for use with real patients.</p></div>
   <div><h4>Train</h4><a href="#rx">Prescription reading</a><a href="#calc">Dose calculation</a><a href="#errors">Find the error</a><a href="#cases">Clinical cases</a></div>
   <div><h4>Practise</h4><a href="#counter">Dispensing counter</a><a href="#billing">Billing</a><a href="#exams">Mock exam</a><a href="#revise">Revision</a></div>
-  <div><h4>Project</h4><a href="#faculty">Faculty view</a><a href="#community">Community</a><a href="#premium">Premium</a><a href="#about">About</a><a href="#profile">Profile</a><a href="#" id="retour">Take the tour</a><a href="#" id="logout">Log out</a></div>
+  <div><h4>Project</h4><a href="#faculty" data-role="faculty">Faculty view</a><a href="#community">Community</a><a href="#premium">Premium</a><a href="#about">About</a><a href="#profile">Profile</a><a href="#" id="retour">Take the tour</a><a href="#" id="logout">Log out</a></div>
   <p class="fnote">Team PharmaSim &middot; B.Pharm, University Institute of Pharmacy, Pt. Ravishankar Shukla University, Raipur &middot; Prototype. Sample data is always labelled.</p>
 </div></footer>
 <a class="rxpill" id="rxpill" href="#tutor" data-tutor><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><polygon points="22,12 17,20.7 7,20.7 2,12 7,3.3 17,3.3"/><circle cx="12" cy="12" r="2.6" fill="#7C3AED" stroke="none"/></svg><span><b style="font-family:var(--disp);font-weight:500">Rx</b> <i>Ask me before you look it up</i></span></a>
@@ -1380,9 +1481,14 @@ function genRx(level, cls) {
 
   const correct = { text: opt(d.str, fk, d.meal, days), tag: null };
   const attrs = R.shuffle(['freq', 'meal', 'days', 'str']).slice(0, 3);
+  const near = level !== 'beginner';
+  const ORD = ['OD', 'BD', 'TDS', 'QID'];
   const wrong = attrs.map(a => {
     if (a === 'freq') {
-      const k = R.pick(Object.keys(FREQ).filter(x => x !== fk));
+      let pool = Object.keys(FREQ).filter(x => x !== fk);
+      if (near) { const ix = ORD.indexOf(fk); const nb = pool.filter(x => Math.abs(ORD.indexOf(x) - ix) === 1 && ORD.indexOf(x) >= 0); if (nb.length) pool = nb; }
+      else { const far = pool.filter(x => Math.abs(ORD.indexOf(x) - ORD.indexOf(fk)) >= 2); if (far.length) pool = far; }
+      const k = R.pick(pool);
       return { text: opt(d.str, k, d.meal, days), tag: 'Frequency misread' };
     }
     if (a === 'meal') {
@@ -1390,7 +1496,9 @@ function genRx(level, cls) {
       return { text: opt(d.str, fk, m, days), tag: 'Meal timing' };
     }
     if (a === 'days') {
-      const dd = R.pick(DAYS_POOL.filter(x => x !== days && !((days === 30 && x === 28) || (days === 28 && x === 30))));
+      let dp = DAYS_POOL.filter(x => x !== days && !((days === 30 && x === 28) || (days === 28 && x === 30)));
+      if (near) { const c2 = dp.filter(x => Math.abs(x - days) <= (level === 'advanced' ? 4 : 7)); if (c2.length) dp = c2; }
+      const dd = R.pick(dp);
       return { text: opt(d.str, fk, d.meal, dd), tag: 'Duration' };
     }
     return { text: opt(R.pick(d.alt), fk, d.meal, days), tag: 'Strength' };
@@ -1442,7 +1550,7 @@ function genRx(level, cls) {
   return {
     kind: 'rx', level, cls: d.cls || null, drug: d.g, key: d.g + fk + days, lines, options,
     correct: options.indexOf(correct), steps,
-    limit: adv ? 45 : null, title: 'Read the prescription'
+    limit: adv ? 45 : level === 'intermediate' ? 90 : null, title: 'Read the prescription'
   };
 }
 
@@ -1893,7 +2001,10 @@ function genCase(level) {
   const c = R.pick(ACTIVE === 'antihtn' ? CASES : PACKS[ACTIVE].cases);
   const ds = R.int(-4, 4), dd = R.int(-3, 3);
   const bp = (c.bp[0] + ds) + '/' + (c.bp[1] + dd) + ' mmHg';
-  const opts = R.shuffle(c.cands.slice());
+  let cands = c.cands.slice();
+  if (level === 'beginner' && cands.length > 3) { const wr = R.shuffle(cands.filter(x => x !== c.ok)).slice(0, 2); cands = wr.concat([c.ok]); }
+  else if (level === 'intermediate' && cands.length > 4) { const wr = R.shuffle(cands.filter(x => x !== c.ok)).slice(0, 3); cands = wr.concat([c.ok]); }
+  const opts = R.shuffle(cands);
   return {
     kind: 'case', level: level, cls: c.ok, tag: 'Drug choice', key: 'case' + c.id, cid: c.id,
     title: c.title, hx: c.hx, vitals: [['Blood pressure', bp], ['Pulse', c.bp[2] + ' /min']], labs: c.labs, meds: c.meds,
@@ -2066,7 +2177,7 @@ function genCounter(level) {
   const c = R.pick(ACTIVE === 'antihtn' ? COUNTER : PACKS[ACTIVE].counter);
   const steps = c.steps.map(s => ({ q: s.q, o: R.shuffle(s.o.map(x => ({ t: x[0], s: x[1], r: x[2], w: x[3] }))) }));
   return { kind: 'counter', level: level, cls: c.cls, tag: 'Patient safety', key: 'ctr' + c.id, cid: c.id, title: c.title, pt: c.pt, open: c.open, hint: level === 'beginner' ? c.hint : '', steps3: steps,
-    steps: c.steps.map((s, i) => ['Ask', 'Decide', 'Counsel'][i] + ': ' + s.o.filter(x => x[1] === 2)[0][0]), limit: null };
+    steps: c.steps.map((s, i) => ['Ask', 'Decide', 'Counsel'][i] + ': ' + s.o.filter(x => x[1] === 2)[0][0]), limit: level === 'advanced' ? 150 : null };
 }
 
 /* ---------- Billing simulation (Marg-style screen). All prices are sample prices. ---------- */
@@ -2359,16 +2470,16 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
   ];
   const CLASSES_HTN = CLASSES.slice();
   const LEVELNOTE = {
-    beginner: 'Clean printed prescriptions and simple one-step sums. No time limit.',
-    intermediate: 'Handwriting, abbreviations and paediatric doses. No time limit.',
-    advanced: 'Messy handwriting, brand names, 1-0-1 notation, kidney and IV maths. Timed.'
+    beginner: 'Clean printed prescriptions, wrong options clearly different, one-step sums. No time limit.',
+    intermediate: 'Handwriting, abbreviations, close-miss options (BD vs TDS, nearby durations), paediatric doses. Rx reading: 90 s each.',
+    advanced: 'Messy handwriting, brand names, 1-0-1 notation, near-identical options, kidney and IV maths. Timed (Rx 45 s).'
   };
 
   const MODNOTE = {
     errors: { beginner: 'Two-line prescriptions with a dose or duplicate error. No time limit.', intermediate: 'Adds interactions, contraindications from the patient note, and decoy lines. No time limit.', advanced: 'Adds look-alike drugs, brand names and more decoys. Timed: 60 seconds each.' },
-    counter: { beginner: 'A safety reminder is shown for each patient. Three steps per patient: ask, decide, counsel.', intermediate: 'No reminders. Scored on patient safety, not on the sale.', advanced: 'No reminders. Scored on patient safety, not on the sale.' },
+    counter: { beginner: 'A safety reminder is shown for each patient. Three steps per patient: ask, decide, counsel.', intermediate: 'No reminders. Scored on patient safety, not on the sale.', advanced: 'No reminders. Scored on patient safety. Timed: 2.5 minutes per patient.' },
     billing: { beginner: 'One item. Tablets needed are shown. Avoid the expired and wrong-strength batches.', intermediate: 'Two items. You work out the strips and pick the earliest-expiry valid batch.', advanced: 'Three items, brand names, and the earliest batch may be short of stock. Timed: 2 minutes.' },
-    cases: { beginner: 'Drug alerts are shown next to each option. No time limit.', intermediate: 'Alerts appear only after you choose. No time limit.', advanced: 'Alerts appear only after you choose. Timed: 90 seconds each.' }
+    cases: { beginner: 'Three options, with a drug alert next to each. No time limit.', intermediate: 'Four options. Alerts appear only after you choose. No time limit.', advanced: 'Alerts appear only after you choose. Timed: 90 seconds each.' }
   };
 
   /* ---------- progress maths ---------- */
@@ -2463,10 +2574,10 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     S.cls = 'all'; LF.drug = null; if (typeof FAC !== 'undefined') FAC.rows = facCohort();
     if (!keep) store.set('pharmasim.chapter', id);
   }
-  const ROUTES = { welcome: 'welcome', learn: 'learn', register: 'login', profile: 'profile', login: 'login', onboarding: 'onboarding', home: 'home', topics: 'soon', cases: 'session', prep: 'prep', exams: 'exams', revise: 'revise', tutor: 'soon', train: 'train', rx: 'session', calc: 'session', counter: 'session', errors: 'session', billing: 'session', progress: 'progress', faculty: 'faculty', about: 'about', community: 'community', premium: 'premium' };
-  const NAVOF = { premium: 'premium', community: 'community', home: 'home', learn: 'topics', topics: 'topics', cases: 'cases', exams: 'exams', revise: 'revise', prep: 'home', profile: 'home', welcome: 'home', register: 'home', tutor: 'home', train: 'train', rx: 'train', calc: 'train', counter: 'train', errors: 'train', billing: 'train', progress: 'progress', about: 'about' };
+  const ROUTES = { welcome: 'welcome', learn: 'learn', register: 'login', profile: 'profile', login: 'login', onboarding: 'onboarding', home: 'home', topics: 'soon', cases: 'session', prep: 'prep', exams: 'exams', revise: 'revise', tutor: 'soon', train: 'train', rx: 'session', calc: 'session', counter: 'session', errors: 'session', billing: 'session', progress: 'progress', faculty: 'faculty', about: 'about', community: 'community', premium: 'premium', modes: 'modes' };
+  const NAVOF = { modes: 'home', premium: 'premium', community: 'community', home: 'home', learn: 'topics', topics: 'topics', cases: 'cases', exams: 'exams', revise: 'revise', prep: 'home', profile: 'home', welcome: 'home', register: 'home', tutor: 'home', train: 'train', rx: 'train', calc: 'train', counter: 'train', errors: 'train', billing: 'train', progress: 'progress', about: 'about' };
   const ALIAS = { practice: 'train', dashboard: 'faculty', topics: 'learn' };
-  const PANELS = ['learn', 'prep', 'welcome', 'revise', 'exams', 'profile', 'login', 'onboarding', 'home', 'train', 'session', 'soon', 'progress', 'faculty', 'about', 'community', 'premium'];
+  const PANELS = ['learn', 'prep', 'welcome', 'revise', 'exams', 'profile', 'login', 'onboarding', 'home', 'train', 'session', 'soon', 'progress', 'faculty', 'about', 'community', 'premium', 'modes'];
   const profile = () => store.get('pharmasim.profile', null);
   /* ---------- guest trial: 5 questions in total ---------- */
   const TRIAL_MAX = 5;
@@ -2502,9 +2613,9 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     const hrs = history.reduce((a, h) => a + h.avg * h.total, 0) / 3600;
     $('#lh').textContent = 'Lab Hours ' + hrs.toFixed(1);
     const cs = $('#chsel'), ids = Object.keys(PACKS);
-    if (cs) { cs.hidden = ids.length < 2; if (cs.dataset.n !== String(ids.length)) { cs.dataset.n = String(ids.length); cs.innerHTML = ids.map(id => '<option value="' + id + '">' + esc(PACKS[id].name) + '</option>').join(''); } cs.value = CH; }
+    if (cs) { cs.hidden = false; if (cs.dataset.n !== String(ids.length)) { cs.dataset.n = String(ids.length); cs.innerHTML = chapterOptions(); } cs.value = CH; }
   }
-  $('#chsel').addEventListener('change', e => { applyChapter(e.target.value); const h = location.hash; if (/^#(topic|learn)-/.test(h)) location.hash = '#home'; else route(); });
+  $('#chsel').addEventListener('change', e => { if (/^wip:/.test(e.target.value)) { const nm = e.target.value.slice(4); e.target.value = CH; wip(nm, 'This chapter is being built and checked with faculty. For now, practise Antihypertensive and Antianginal drugs.'); return; } applyChapter(e.target.value); const h = location.hash; if (/^#(topic|learn)-/.test(h)) location.hash = '#home'; else route(); });
 
   function history_replaceHome() { location.replace('#home'); setTimeout(() => tOpen(true), 0); }
   function route() {
@@ -2528,8 +2639,9 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     document.body.classList.toggle('insession', panel === 'session');
     const navKey = (cls || lm) ? 'topics' : NAVOF[h];
     $$('nav a').forEach(a => a.setAttribute('aria-current', a.dataset.nav === navKey ? 'page' : 'false'));
-    chrome();
+    chrome(); if (p) rankChrome();
     if (h === 'welcome') renderWelcome();
+    else if (h === 'modes') renderModes();
     else if (h === 'revise') renderRevise();
     else if (h === 'prep') renderPrep();
     else if (h === 'learn' || lm) renderLearn(lm ? lm[1] : null);
@@ -2539,15 +2651,16 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     else if (h === 'onboarding') renderOnboarding();
     else if (h === 'home') { renderHome(); assignBanner(); prepStrip(); trialStrip(); }
     else if (h === 'train') renderTrain();
-    else if (h === 'progress') renderProgress();
-    else if (h === 'faculty') renderFaculty('#facroot');
-    else if (h === 'community') renderCommunity();
+    else if (h === 'progress') { renderProgress(); rankSection(); }
+    else if (h === 'faculty') { if (p && p.role !== 'faculty' && !p.guest) { location.hash = '#home'; return; } renderHub('faculty', '#facroot'); }
+    else if (h === 'community') renderHub('community', '#community');
     else if (h === 'premium') renderPremium();
     else if (cls) renderTopicSoon(cls);
     else if (panel === 'session') {
       S.module = h;
       if (!S.active) { showScreen('setup'); setupText(); syncSetup(); }
     } else if (panel === 'soon') renderSoon(h);
+    { const mm = { train: 'train', revise: 'revise', progress: 'progress', premium: 'premium', learn: 'learn', exams: 'exams', prep: 'prep', modes: 'modes' }; if (mm[h] && p) addMini(h, mm[h]); }
     window.scrollTo(0, 0);
     if (h === 'home' || h === 'prep' || h === 'faculty' || h === 'community') maybeTour();
   }
@@ -2655,7 +2768,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
       '<div class="hexdiv"><i></i>' + HEX('var(--muted)', 'none', 1.8) + '<i></i></div>' +
       '<div style="display:grid;gap:8px"><div class="rxhd">' + RXMARK + 'Rx</div>' + nudge + '<a class="link" href="#tutor" data-tutor>Open Rx</a></div>' +
       '<div><p class="lab" style="margin-bottom:6px">Train next</p>' + next + '</div></aside></div>' +
-      '<div class="tools">' + (demo ? '' : '<button type="button" class="link" id="demoon">Load sample progress for a presentation</button>') + '</div>';
+      '<div class="tools">' + (demo || !(profile() || {}).guest ? '' : '<button type="button" class="link" id="demoon">Load sample progress for a presentation</button>') + '</div>';
 
     const on = $('#demoon'); if (on) on.addEventListener('click', () => { history = demoHistory(); demo = true; saveHistory(); store.set('pharmasim.demo', true); chrome(); renderHome(); });
     const off = $('#demooff'); if (off) off.addEventListener('click', clearAll);
@@ -2695,7 +2808,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     const pk = $('#clspick');
     if (pk.dataset.ch !== CH) { pk.dataset.ch = CH; pk.innerHTML = '<option value="all">All ' + esc(chName().toLowerCase()) + ' classes</option>' + CLASSES.filter(c => CLASS_RX[c.id]).map(c => '<option value="' + c.id + '">' + esc(c.name) + '</option>').join('') + '<option value="general">General drug set (not topic-based)</option>'; }
     pk.value = S.cls;
-    trialNote();
+    trialNote(); mentorSetup();
   }
   $('#clspick').addEventListener('change', e => { S.cls = e.target.value; });
   $$('#setup .seg button').forEach(b => b.addEventListener('click', () => { S.level = b.dataset.level; syncSetup(); }));
@@ -2895,6 +3008,8 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     log.insertAdjacentHTML('beforeend', '<div class="bubble you"><small>You</small>' + esc(o.t) + '</div><div class="bubble pt"><small>Patient</small>' + esc(o.r) + '</div>');
     const last = q.si === 2;
     $('#fb').innerHTML = '<div class="stepnote ' + (o.s === 2 ? 'best' : o.s === 0 ? 'bad' : '') + '"><b>' + (o.s === 2 ? 'Best' : o.s === 1 ? 'Acceptable' : 'Unsafe or missed') + '.</b> ' + esc(o.w) + '</div><div style="margin-top:12px"><button type="button" class="btn primary" id="cnext">' + (last ? 'Finish patient' : 'Next step') + '</button></div>';
+    if (o.s !== 2) { const bi = s.o.findIndex(x => x.s === 2); const bb = $$('#copts .opt')[bi]; if (bb) { bb.classList.add('right'); } }
+    tagAnswers();
     $('#cnext').focus({ preventScroll: true });
     $('#cnext').addEventListener('click', () => {
       if (!last) { q.si++; counterStep(q); return; }
@@ -2945,6 +3060,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
       const al = q.alerts[q.options[k]];
       if (!q.showAlerts && al && k !== q.correctOpt) { const s = document.createElement('span'); s.className = 'alerttag'; s.textContent = 'Alert: ' + al; b.appendChild(s); }
     });
+    tagAnswers();
     const f = q.fu;
     $('#fb').innerHTML = '<div class="fu"><h3>' + (ok ? 'Good choice. One follow-up:' : 'Not the best choice. Still, one follow-up:') + '</h3><p class="lead" style="margin:0">' + esc(f.q) + '</p><div class="opts" id="futypes" role="group" aria-label="Follow-up answer">' +
       f.o.map((o, k) => '<button type="button" class="opt" data-i="' + k + '"><span class="ltr">' + 'ABCD'[k] + '</span><span>' + esc(o) + '</span></button>').join('') + '</div></div>';
@@ -3039,7 +3155,15 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     });
     $$('#fbcard [data-learn]').forEach(a => a.addEventListener('click', () => { LF.drug = a.dataset.learn; }));
     $('#next').addEventListener('click', next);
+    tagAnswers();
+    if (!info.ok) { const c = $('#fbcard'); c.hidden = false; $('#explbtn').setAttribute('aria-expanded', 'true'); setTimeout(() => { const t = document.querySelector('.opt.right, .errline.right, .batchrow.right'); (t || c).scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60); }
+    if (window.PS_onAnswer) window.PS_onAnswer(q, rec, info);
     $('#explbtn').focus({ preventScroll: true });
+  }
+  function tagAnswers() {
+    const add = (el, cls, txt) => { if (!el || el.querySelector('.anstag')) return; const t = document.createElement('span'); t.className = 'anstag ' + cls; t.textContent = txt; el.appendChild(t); };
+    $$('#quiz .opt.right, #quiz .errline.right, #quiz .batchrow.right').forEach(b => add(b, 'ok', '\u2713 Correct answer'));
+    $$('#quiz .opt.wrong, #quiz .errline.wrong, #quiz .batchrow.wrong').forEach(b => add(b, 'no', '\u2717 Your answer'));
   }
 
   function next() {
@@ -3100,7 +3224,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
       ).join('') + '</ul>' +
       (isGuest() ? '<p class="trialnote">' + (trialLeft() > 0 ? 'Trial: ' + trialLeft() + ' of ' + TRIAL_MAX + ' questions left.' : 'Trial complete. Register to keep practising.') + '</p>' : '') +
       '<div class="actions"><button type="button" class="btn primary" id="again">Practise again</button><button type="button" class="btn" id="change">Change level</button><a class="btn" href="#home">Back to home</a></div>';
-    showScreen('summary');
+    showScreen('summary'); mentorSummary();
     $('#again').addEventListener('click', startSession);
     $('#change').addEventListener('click', () => { showScreen('setup'); setupText(); syncSetup(); });
   }
@@ -3320,7 +3444,6 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     });
     $('#lhex').innerHTML = '<svg viewBox="0 0 ' + (48 * 2 + 4 * (w + 6) + w / 2 + 3) + ' 170" role="img" aria-label="Sample mastery map of ten drug classes" style="width:100%;height:auto">' + g + '</svg>';
   }
-  $$('[data-scroll]').forEach(b => b.addEventListener('click', () => { const t = document.getElementById(b.dataset.scroll); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
   $('#wguest').addEventListener('click', () => {
     store.set('pharmasim.profile', { name: 'Guest', role: 'student', onboarded: true, guest: true, goal: 'Semester exam' });
     history = demoHistory(); demo = true; saveHistory(); store.set('pharmasim.demo', true);
@@ -4165,6 +4288,333 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
   });
 })();
 
+  /* ================= step10: modes page, work-in-progress, hubs, ranks, AI mentor, mini art cards ================= */
+  const SVGI = (p, w) => '<svg width="' + (w || 28) + '" height="' + (w || 28) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  const IC = {
+    sem: '<path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10.5V15c0 1.4 2.2 2.6 5 2.6s5-1.2 5-2.6v-4.5"/><path d="M21 8v6"/>',
+    gpat: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+    counter: '<path d="M4 6h16v10H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
+    class: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19c.5-3.4 2.7-5 5.5-5s5 1.6 5.5 5M15 14.3c2.6-.4 4.6.9 5.3 3.7"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    board: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+    bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+    assign: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12l2 2 4-4M8.5 17h7"/>',
+    topic: '<path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/>',
+    report: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>'
+  };
+
+  /* ---- work in progress overlay ---- */
+  function wip(title, note) {
+    const old = $('#wipov'); if (old) old.remove();
+    const d = document.createElement('div'); d.id = 'wipov'; d.className = 'wipov'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'wiptt');
+    d.innerHTML = '<div class="wipbox"><span class="wipic">' + SVGI(IC.gear, 34) + '</span><p class="lab">Work in progress</p><h2 id="wiptt">' + esc(title) + '</h2><p class="muted">' + esc(note || 'This part of PharmaSim is being built and checked with faculty. It will open here once it is ready.') + '</p><button type="button" class="btn primary" id="wipok">Got it</button></div>';
+    document.body.appendChild(d);
+    const close = () => { d.remove(); document.removeEventListener('keydown', esc1); };
+    const esc1 = e => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', esc1);
+    d.addEventListener('click', e => { if (e.target === d) close(); });
+    $('#wipok').addEventListener('click', close); $('#wipok').focus();
+  }
+  window.PS_wip = wip;
+
+  /* ---- chapters shown in the selector: two live, the rest work in progress ---- */
+  const WIP_CHAPTERS = ['Antiarrhythmic drugs', 'Drugs for heart failure', 'Hypolipidaemic drugs', 'Anticoagulants and antiplatelets', 'Antidiabetic drugs', 'Thyroid and sex hormones', 'Corticosteroids', 'Antibiotics (beta-lactams)', 'Antitubercular drugs', 'Antimalarial drugs', 'Antifungal and antiviral drugs', 'Drugs for asthma and cough', 'Peptic ulcer and GI drugs', 'Antiepileptic drugs', 'Antidepressants and antipsychotics', 'NSAIDs and analgesics'];
+  function chapterOptions() {
+    return Object.keys(PACKS).map(id => '<option value="' + id + '">' + esc(PACKS[id].name) + '</option>').join('') +
+      '<optgroup label="Work in progress">' + WIP_CHAPTERS.map(n => '<option value="wip:' + esc(n) + '">' + esc(n) + ' (soon)</option>').join('') + '</optgroup>';
+  }
+
+  /* ---- modes page (click the PharmaSim name) ---- */
+  function renderModes() {
+    const el = $('#modes'), p = profile(); const first = p && p.name ? p.name.split(' ')[0] : '';
+    const cur = store.get('pharmasim.prepmode', null);
+    const C = [
+      { id: 'sem', ic: IC.sem, t: 'Semester exams', d: 'Chapter notes, class-wise practice and mock papers for your university exam.', go: '#prep', tag: 'B.Pharm syllabus' },
+      { id: 'gpat', ic: IC.gpat, t: 'GPAT preparation', d: 'Quick-fire MCQs, weak-area revision and timed sets for GPAT.', go: '#prep', tag: 'Competitive' },
+      { id: 'counter', ic: IC.counter, t: 'Counter skills', d: 'Read prescriptions, bill, counsel patients and catch errors like a working pharmacist.', go: '#train', tag: 'Job-ready' }
+    ];
+    el.innerHTML = '<div class="pagehead"><p class="lab">Choose your path</p><h1>' + (first ? esc(first) + ', what are you <em class="serif">training for?</em>' : 'What are you <em class="serif">training for?</em>') + '</h1><p class="lead">Pick one. You can switch any time from the PharmaSim name at the top.</p></div>' +
+      '<div class="modecards">' + C.map(c => '<button type="button" class="modecard' + (cur === c.id ? ' on' : '') + '" data-m="' + c.id + '" data-go="' + c.go + '"><span class="mcic">' + SVGI(c.ic, 34) + '</span><span class="mctag">' + c.tag + '</span><b>' + c.t + '</b><span>' + c.d + '</span><span class="mcgo">Open ' + SVGI('<path d="M5 12h14M13 6l6 6-6 6"/>', 16) + '</span></button>').join('') + '</div>';
+    $$('.modecard', el).forEach(b => b.addEventListener('click', () => { store.set('pharmasim.prepmode', b.dataset.m === 'counter' ? (store.get('pharmasim.prepmode', null) || 'sem') : b.dataset.m); if (b.dataset.m === 'counter') { location.hash = '#train'; } else { PM.mode = b.dataset.m; location.hash = '#prep'; } }));
+  }
+
+  /* ---- community / faculty: one page, option cards, each opens work in progress ---- */
+  const HUBS = {
+    community: { lab: 'Community', h: 'Learn together, <em class="serif">not alone</em>', lead: 'Classes, discussions and friendly competition for your college. Choose what you want to open.',
+      o: [['Create or join a class', IC.class, 'Start a class room with a code, or join your teacher\u2019s.'], ['Discussion board', IC.chat, 'Ask a doubt, answer one, and keep notes in one place.'], ['Leaderboards', IC.board, 'Weekly ranks across your class and college.'], ['Peer challenges', IC.bolt, 'Send a timed question set to a friend and compare scores.']] },
+    faculty: { lab: 'Faculty', h: 'See where the class is stuck, <em class="serif">before the exam</em>', lead: 'Tools for teachers and mentors. Choose what you want to open.',
+      o: [['Class dashboard', IC.board, 'Live view of every student\u2019s accuracy and activity.'], ['Assign cases', IC.assign, 'Set a case round with a due date for your class.'], ['Topic mastery', IC.topic, 'Which drug classes the class is weakest in.'], ['Reports', IC.report, 'Export a weekly summary for each student.']] }
+  };
+  function renderHub(kind, sel) {
+    const H = HUBS[kind], el = $(sel);
+    el.innerHTML = '<div class="pagehead"><p class="lab">' + H.lab + '</p><h1>' + H.h + '</h1><p class="lead">' + H.lead + '</p></div>' +
+      '<div class="hubgrid">' + H.o.map((o, i) => '<button type="button" class="hubcard" data-i="' + i + '"><span class="mcic">' + SVGI(o[1], 32) + '</span><b>' + o[0] + '</b><span>' + o[2] + '</span><span class="wiptag">Work in progress</span></button>').join('') + '</div>';
+    $$('.hubcard', el).forEach(b => b.addEventListener('click', () => wip(H.o[+b.dataset.i][0])));
+  }
+
+  /* ---- mini animated art cards on other pages (same engine as the home hero) ---- */
+  const MINI = {
+    train: ['Pick a skill. Beat your last round.', 'Fresh numbers and fresh prescriptions every time.'],
+    revise: ['Little and often beats cramming.', 'Cards you missed come back at the right moment.'],
+    progress: ['Every round moves your rank.', 'Rank, accuracy and your full timeline in one place.'],
+    premium: ['Unlock mock exams and class tools.', 'Plans are proposals for now. No payment is taken.'],
+    learn: ['Read the note, then test yourself.', 'Short notes in our own words, checked against the textbook.'],
+    exams: ['Timed like the real paper.', 'No hints. Review every answer after.'],
+    prep: ['One plan, every day a little.', 'Your weak classes come first.'],
+    modes: ['Three paths, one simulator.', 'Switch whenever your goal changes.']
+  };
+  const HART_MINI = '<div class="glow g1"></div><div class="glow g2"></div><canvas></canvas>' +
+    '<div class="ho" data-d="18" style="right:6%;top:12%;width:11%;--fd:-1s;--r0:-6deg;--r1:5deg"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="60,26 84,40 84,68 60,82 36,68 36,40"/><polygon points="60,36 76,45 76,63 60,72 44,63 44,45" opacity=".45"/><path d="M84 40l22-13M36 68L14 81M60 82v20M60 26V6" stroke-linecap="round"/></svg></div>' +
+    '<div class="ho" data-d="26" style="right:22%;top:52%;width:8%;--fd:-3s;--r0:-18deg;--r1:-10deg"><svg viewBox="0 0 70 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="66" height="24" rx="12"/><path d="M35 3v24"/><path d="M35 3h21a12 12 0 010 24H35z" style="fill:var(--art-c2)" stroke="none"/></svg></div>' +
+    '<div class="ho hide-s" data-d="14" style="right:36%;top:16%;width:3.4%;--fd:-2s"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 4v22M4 15h22"/></svg></div>' +
+    '<svg class="ecg2" viewBox="0 0 1200 64" preserveAspectRatio="none"><path d="M0 34h180l10-6 10 6h50l12 22 12-54 14 62 10-30h120l10-8 12 8h140l12 22 12-54 14 62 10-30h160l10-6 10 6h120l12 22 12-54 14 62 10-30h160"/></svg>';
+  function addMini(h, panelId) {
+    const m = MINI[h]; const sec = $('#' + panelId); if (!m || !sec || sec.querySelector(':scope > .miniart, :scope .miniart')) return;
+    const d = document.createElement('div'); d.className = 'miniart'; d.innerHTML = '<div class="hart" data-art="mini" aria-hidden="true"></div><div class="mina"><span class="lgchip"><svg width="26" height="26" aria-hidden="true"><use href="#lgm"/></svg></span><div><b>' + esc(m[0]) + '</b><span>' + esc(m[1]) + '</span></div></div>';
+    const ph = sec.querySelector('.pagehead');
+    if (ph) ph.insertAdjacentElement('afterend', d); else sec.insertBefore(d, sec.firstChild);
+    initArts();
+  }
+
+  /* ---- ranks, XP and the AI mentor (a rule-based adaptive engine, not a language model) ---- */
+  const RANKS = [
+    { n: 'Trainee', min: 0, c: '#94A3B8' }, { n: 'Dispenser', min: 150, c: '#34D399' }, { n: 'Clinical Associate', min: 500, c: '#22D3EE' },
+    { n: 'Pharmacist', min: 1200, c: '#60A5FA' }, { n: 'Senior Pharmacist', min: 2400, c: '#A78BFA' }, { n: 'Clinical Lead', min: 4200, c: '#F59E0B' }, { n: 'Master Pharmacist', min: 7000, c: '#F43F5E' }
+  ];
+  const ROMAN = ['III', 'II', 'I'];
+  function rankOf(xp) {
+    let i = 0; RANKS.forEach((r, k) => { if (xp >= r.min) i = k; });
+    const r = RANKS[i], nx = RANKS[i + 1];
+    let tier = '', pct = 100, toNext = 0, step = 0;
+    if (nx) { const span = nx.min - r.min, part = (xp - r.min) / span; step = Math.min(2, Math.floor(part * 3)); tier = ROMAN[step]; pct = Math.round(part * 100); toNext = nx.min - xp; }
+    return { i: i, r: r, nx: nx, tier: tier, label: r.n + (tier ? ' ' + tier : ''), pct: pct, toNext: toNext };
+  }
+  function rankIcon(i, size) {
+    const r = RANKS[i], n = Math.min(i + 1, 4), c = r.c;
+    let chev = ''; for (let k = 0; k < n; k++) chev += '<path d="M20 ' + (27 - k * 5.2) + 'l8 5 8-5" />';
+    const star = i >= 5 ? '<path d="M28 9l1.6 3.4 3.7.5-2.7 2.6.7 3.7L28 17.4l-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z" fill="' + c + '" stroke="none"/>' : '';
+    return '<svg class="rkic" width="' + (size || 28) + '" height="' + (size || 28) + '" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 3l20 7v15c0 13-8.6 21.6-20 28C16.6 46.6 8 38 8 25V10z" fill="' + c + '" fill-opacity=".16" stroke="' + c + '" stroke-width="2.4" stroke-linejoin="round"/><g fill="none" stroke="' + c + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 6)">' + chev + '</g>' + star + '</svg>';
+  }
+  function xpTotal() { return stats().xp; }
+  function roleGate() { const p = profile(), ok = p && (p.role === 'faculty' || p.guest); $$('[data-role="faculty"]').forEach(a => { a.hidden = !ok; }); }
+  function rankChrome() {
+    roleGate();
+    const host = $('#avatar'); if (!host) return;
+    let b = $('#rkb'); if (!b) { b = document.createElement('a'); b.id = 'rkb'; b.className = 'rankbadge'; b.href = '#progress'; host.parentNode.insertBefore(b, host); }
+    const k = rankOf(xpTotal());
+    b.innerHTML = rankIcon(k.i, 24) + '<span>' + esc(k.label) + '</span>'; b.title = k.label + ' \u00b7 ' + xpTotal() + ' XP'; b.setAttribute('aria-label', 'Rank ' + k.label + ', ' + xpTotal() + ' XP. Open progress.');
+  }
+  const LVL = ['beginner', 'intermediate', 'advanced'], LVLN = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
+  function mentorFor(mod) {
+    const hs = history.filter(h => h.module === mod).slice(-3);
+    if (!hs.length) return { level: 'beginner', why: 'No rounds yet in this module, so start gently.', kind: 'start' };
+    const last = hs[hs.length - 1], same = hs.filter(h => h.level === last.level);
+    const pct = same.reduce((a, h) => a + h.correct, 0) / Math.max(1, same.reduce((a, h) => a + h.total, 0));
+    const li = Math.max(0, LVL.indexOf(last.level)), P = Math.round(pct * 100);
+    if (pct >= 0.8 && li < 2) return { level: LVL[li + 1], why: 'You scored ' + P + '% at ' + LVLN[last.level] + '. Time to move up.', kind: 'up' };
+    if (pct >= 0.8) return { level: 'advanced', why: P + '% at Advanced. Stay here and chase speed.', kind: 'hold' };
+    if (pct < 0.5 && li > 0) return { level: LVL[li - 1], why: 'You scored ' + P + '% at ' + LVLN[last.level] + '. A step down will rebuild the base.', kind: 'down' };
+    return { level: last.level, why: 'You scored ' + P + '% at ' + LVLN[last.level] + '. Repeat it until you pass 80%.', kind: 'hold' };
+  }
+  function mentorSetup() {
+    const note = $('#levelnote'); if (!note) return; let m = $('#mentor');
+    if (!m) { m = document.createElement('div'); m.id = 'mentor'; m.className = 'mentor'; note.insertAdjacentElement('afterend', m); }
+    const r = mentorFor(S.module);
+    m.innerHTML = '<span class="mic">' + SVGI('<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>', 20) + '</span><div><b>AI mentor suggests ' + LVLN[r.level] + '</b><span>' + esc(r.why) + '</span><small>Adaptive engine: rule-based, built from your own rounds. Not a chatbot.</small></div>' + (r.level === S.level ? '' : '<button type="button" class="btn" id="mentoruse">Use ' + LVLN[r.level] + '</button>');
+    const u = $('#mentoruse'); if (u) u.addEventListener('click', () => { S.level = r.level; syncSetup(); });
+  }
+  function mentorSummary() {
+    const box = $('#summary'); if (!box || !history.length) return;
+    const lh = history[history.length - 1], before = xpTotal() - (lh.correct * 10 + 5);
+    const r = mentorFor(S.module), x1 = xpTotal(), k0 = rankOf(before), k1 = rankOf(x1), gain = x1 - before, up = k1.label !== k0.label;
+    const d = document.createElement('div'); d.className = 'mentor sum' + (up ? ' rankup' : '');
+    d.innerHTML = '<span class="mic">' + rankIcon(k1.i, 34) + '</span><div><b>+' + gain + ' XP' + (up ? ' \u00b7 Rank up: ' + esc(k1.label) : ' \u00b7 ' + esc(k1.label)) + '</b><span>' + (k1.nx ? k1.toNext + ' XP to ' + esc(k1.nx.n) + '.' : 'Top rank reached.') + ' Mentor: ' + esc(r.why) + ' Next: <b>' + LVLN[r.level] + '</b>.</span></div>';
+    const act = box.querySelector('.actions'); if (act) act.insertAdjacentElement('beforebegin', d); else box.appendChild(d);
+  }
+  function rankSection() {
+    const mine = $('#mine'); if (!mine || $('#rankcard')) return;
+    const xp = xpTotal(), k = rankOf(xp);
+    // timeline
+    let cum = 0, last = rankOf(0).label; const ev = [];
+    history.forEach(h => { cum += h.correct * 10 + 5; const rk = rankOf(cum); ev.push({ h: h, gain: h.correct * 10 + 5, cum: cum, rk: rk, up: rk.label !== last }); last = rk.label; });
+    const ladder = RANKS.map((r, i) => '<li class="' + (i < k.i ? 'done' : i === k.i ? 'now' : '') + '">' + rankIcon(i, 34) + '<b>' + r.n + '</b><small>' + r.min + '+ XP</small></li>').join('');
+    const mods = ['rx', 'calc', 'errors', 'cases', 'counter', 'billing'].map(m => { const r = mentorFor(m); return '<li><span>' + esc(MOD[m].name) + '</span><b class="lv ' + r.level + '">' + LVLN[r.level] + '</b><small>' + esc(r.why) + '</small></li>'; }).join('');
+    const tl = ev.slice().reverse().slice(0, 40).map(e => '<li class="' + (e.up ? 'up' : '') + '"><i></i><div><b>' + esc(MOD[e.h.module].name) + ' <span class="cap">' + esc(e.h.level) + '</span></b><small>' + new Date(e.h.ts).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) + ' \u00b7 ' + e.h.correct + '/' + e.h.total + ' \u00b7 +' + e.gain + ' XP \u00b7 ' + esc(e.rk.label) + '</small>' + (e.up ? '<span class="rupt">' + rankIcon(e.rk.i, 18) + ' Rank up: ' + esc(e.rk.label) + '</span>' : '') + '</div></li>').join('');
+    const c = document.createElement('div'); c.id = 'rankcard'; c.className = 'rankcard';
+    c.innerHTML = '<div class="rkhero">' + rankIcon(k.i, 84) + '<div><p class="lab">Your rank' + (demo ? ' (sample data)' : '') + '</p><h2>' + esc(k.label) + '</h2><div class="xpbar" role="progressbar" aria-valuenow="' + k.pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + k.pct + '%"></i></div><p class="muted"><span class="mono">' + xp + ' XP</span>' + (k.nx ? ' \u00b7 ' + k.toNext + ' XP to ' + esc(k.nx.n) : ' \u00b7 top rank') + '. Earn 10 XP per correct answer and 5 per finished round.</p></div></div>' +
+      '<ol class="ladder">' + ladder + '</ol>' +
+      '<div class="two"><div><h3>AI mentor: where to practise next</h3><ul class="mentorlist">' + mods + '</ul><p class="muted" style="font-size:.82rem;margin-top:8px">Rule-based adaptive engine. It reads your accuracy by level and moves you up at 80% and down below 50%.</p></div>' +
+      '<div><h3>Your timeline</h3>' + (ev.length ? '<ol class="tline">' + tl + '</ol>' : '<p class="muted">Finish a round and it appears here.</p>') + '</div></div>';
+    mine.insertBefore(c, mine.firstChild);
+  }
+
+  /* ================= step11: landing tab pager (slide under the strip, swipe left/right) ================= */
+  (function landingPager() {
+    const pager = $('#lpager'), track = $('#ltrack'); if (!pager || !track) return;
+    const panels = $$('#ltrack > .lpanel'), tabs = $$('.ltabsin [role="tab"]'), ind = $('.lind'), strip = $('.ltabsin');
+    let cur = 0;
+    /* About panel: a copy of the About page with its own ids */
+    (function cloneAbout() {
+      const src = document.getElementById('about'), host = document.getElementById('labout'); if (!src || !host) return;
+      const c = src.cloneNode(true); c.removeAttribute('id'); c.removeAttribute('hidden'); c.className = 'lin abwrap';
+      $$('.abpub, [data-dvs]', c).forEach(e => e.remove());
+      $$('[id]', c).forEach(e => { e.id = 'l' + e.id; });
+      $$('[aria-controls]', c).forEach(e => e.setAttribute('aria-controls', 'l' + e.getAttribute('aria-controls')));
+      $$('[aria-labelledby]', c).forEach(e => e.setAttribute('aria-labelledby', 'l' + e.getAttribute('aria-labelledby')));
+      host.appendChild(c);
+      const ids = Object.keys(PACKS), cls = ids.reduce((a, k) => a + (k === 'antihtn' ? CLASSES_HTN.length : PACKS[k].classes.length), 0);
+      const set = (i, v) => { const e = c.querySelector('[id="l' + i + '"]'); if (e) e.textContent = v; };
+      set('abk1', ids.length); set('abk2', cls); set('abk3', 6);
+      const ts = $$('.abtabs [role="tab"]', c);
+      const pick = (t, f) => { ts.forEach(b => { const on = b === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; const p = c.querySelector('[id="' + b.getAttribute('aria-controls') + '"]'); if (p) p.hidden = !on; }); if (f) t.focus(); relayout(); };
+      ts.forEach((b, i) => { b.addEventListener('click', () => pick(b, false)); b.addEventListener('keydown', e => { let j = -1; if (e.key === 'ArrowRight') j = (i + 1) % ts.length; else if (e.key === 'ArrowLeft') j = (i - 1 + ts.length) % ts.length; if (j >= 0) { e.preventDefault(); e.stopPropagation(); pick(ts[j], true); } }); });
+    })();
+    function relayout() {
+      const t = tabs[cur]; if (!t) return;
+      ind.style.width = t.offsetWidth + 'px'; ind.style.transform = 'translateX(' + t.offsetLeft + 'px)';
+      const h = panels[cur].offsetHeight; if (h) track.style.height = h + 'px';
+    }
+    function go(i, opts) {
+      i = Math.max(0, Math.min(panels.length - 1, i)); const same = i === cur; cur = i;
+      track.classList.remove('drag'); track.style.transform = 'translateX(' + (-i * 100) + '%)';
+      panels.forEach((p, k) => { if (k === i) { p.removeAttribute('inert'); p.removeAttribute('aria-hidden'); } else { p.setAttribute('inert', ''); p.setAttribute('aria-hidden', 'true'); } });
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+      relayout();
+      const t = tabs[i]; if (t && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+      if (opts && opts.focus) t.focus();
+      if (!same) { const top = pager.getBoundingClientRect().top + window.scrollY - ($('.lhead') ? $('.lhead').offsetHeight : 0); if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
+      if (typeof initArts === 'function') setTimeout(initArts, 50);
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => go(i));
+      t.addEventListener('keydown', e => {
+        let j = -1; if (e.key === 'ArrowRight') j = (i + 1) % tabs.length; else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = tabs.length - 1;
+        if (j >= 0) { e.preventDefault(); go(j, { focus: true }); }
+      });
+    });
+    $$('[data-scroll]').forEach(b => b.addEventListener('click', () => { const k = panels.findIndex(p => p.id === b.dataset.scroll); if (k >= 0) go(k); }));
+    /* swipe: finger drags the page, release past a third of a width or a quick flick changes tab */
+    let sx = 0, sy = 0, st = 0, dx = 0, on = false, lock = '';
+    pager.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' || e.target.closest('input,textarea,select,[role="tablist"] button')) return; sx = e.clientX; sy = e.clientY; st = Date.now(); dx = 0; on = true; lock = ''; });
+    pager.addEventListener('pointermove', e => {
+      if (!on) return; const mx = e.clientX - sx, my = e.clientY - sy;
+      if (!lock) { if (Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my) * 1.4) lock = 'x'; else if (Math.abs(my) > 10) { lock = 'y'; on = false; return; } else return; }
+      dx = mx; track.classList.add('drag');
+      const edge = (cur === 0 && dx > 0) || (cur === panels.length - 1 && dx < 0); const eff = edge ? dx * 0.25 : dx;
+      track.style.transform = 'translateX(calc(' + (-cur * 100) + '% + ' + eff + 'px))';
+    });
+    const end = () => {
+      if (!on) { track.classList.remove('drag'); return; } on = false;
+      if (lock !== 'x') return; const w = pager.clientWidth, fast = Date.now() - st < 350 && Math.abs(dx) > 40;
+      if (dx < -w / 3 || (fast && dx < 0)) go(cur + 1); else if (dx > w / 3 || (fast && dx > 0)) go(cur - 1); else go(cur);
+    };
+    pager.addEventListener('pointerup', end); pager.addEventListener('pointercancel', end);
+    new ResizeObserver(relayout).observe(pager);
+    panels.forEach(p => new ResizeObserver(() => { if (panels[cur] === p) relayout(); }).observe(p));
+    window.addEventListener('hashchange', () => { if (location.hash === '#welcome' || location.hash === '') setTimeout(relayout, 60); });
+    window.PS_landingGo = go;
+    go(0);
+  })();
+
+  /* ================= step12: languages (English, Hindi, Hinglish) =================
+     Translates the interface: menus, buttons, headings and common messages.
+     Clinical content (drug names, prescriptions, notes, answers) stays in English on purpose, so it matches the textbook and the label. */
+  const I18N = (function () {
+    const T = [
+      ['Home', 'होम', 'Home'], ['About', 'परिचय', 'About'], ['Practice', 'अभ्यास', 'Practice'], ['Exams', 'परीक्षा', 'Exams'], ['Revise', 'दोहराएँ', 'Revise'], ['Progress', 'प्रगति', 'Progress'], ['Learn', 'सीखें', 'Learn'], ['Community', 'समुदाय', 'Community'], ['Premium', 'प्रीमियम', 'Premium'],
+      ['Due Today', 'आज देय', 'Aaj due'], ['Log in', 'लॉग इन', 'Log in'], ['Register', 'रजिस्टर करें', 'Register'], ['Try it', 'आज़माएँ', 'Try it'], ['The need', 'ज़रूरत', 'Zaroorat'], ['Modules', 'मॉड्यूल', 'Modules'], ['Faculty', 'फैकल्टी', 'Faculty'],
+      ['Practise the counter before you stand at it.', 'काउंटर पर खड़े होने से पहले उसका अभ्यास करें।', 'Counter par khade hone se pehle uski practice karo.'],
+      ['Try the live demo', 'लाइव डेमो आज़माएँ', 'Live demo try karo'], ['Create your account', 'अपना खाता बनाएँ', 'Apna account banao'], ['No sign-up needed. Prototype for training only.', 'साइन-अप की ज़रूरत नहीं। केवल प्रशिक्षण के लिए प्रोटोटाइप।', 'Sign-up ki zaroorat nahi. Sirf training ke liye prototype.'],
+      ['About PharmaSim AI', 'PharmaSim AI के बारे में', 'PharmaSim AI ke baare me'], ['Make the first mistakes on a screen, not at the counter.', 'पहली गलतियाँ स्क्रीन पर करें, काउंटर पर नहीं।', 'Pehli galtiyan screen par karo, counter par nahi.'],
+      ['chapters live', 'अध्याय चालू', 'chapters live'], ['drug classes', 'ड्रग क्लास', 'drug classes'], ['training modules', 'ट्रेनिंग मॉड्यूल', 'training modules'],
+      ['Why a simulator?', 'सिम्युलेटर क्यों?', 'Simulator kyun?'], ['Practice is scarce', 'अभ्यास के मौके कम हैं', 'Practice ke mauke kam hain'], ['Errors are costly', 'गलतियाँ महँगी पड़ती हैं', 'Galtiyan mehngi padti hain'], ['Feedback is late', 'फीडबैक देर से मिलता है', 'Feedback der se milta hai'], ['Progress is invisible', 'प्रगति दिखती नहीं', 'Progress dikhti nahi'],
+      ['Two ways to practise', 'अभ्यास के दो तरीके', 'Practice ke do tareeke'], ['Traditional', 'पारंपरिक', 'Traditional'], ['Cases', 'केस', 'Cases'], ['Fixed, few', 'तय, गिने-चुने', 'Fixed, kam'], ['Generated, endless', 'अपने आप बनते, अनगिनत', 'Auto-generate, unlimited'], ['A mistake', 'गलती', 'Galti'], ['Real consequence', 'असली नुकसान', 'Asli nuksaan'], ['Free, then revised', 'मुफ़्त, फिर दोहराई जाती है', 'Free, phir revise hoti hai'], ['Feedback', 'फीडबैक', 'Feedback'], ['Late or none', 'देर से या नहीं', 'Der se ya nahi'], ['Instant, with reason', 'तुरंत, कारण सहित', 'Turant, reason ke saath'], ['Repeat', 'दोहराव', 'Repeat'], ['When available', 'जब मौका मिले', 'Jab mauka mile'], ['Spaced cards', 'अंतराल वाले कार्ड', 'Spaced cards'], ['Faculty view', 'फैकल्टी व्यू', 'Faculty view'], ['Marks only', 'सिर्फ़ अंक', 'Sirf marks'], ['Topic-level mastery', 'टॉपिक स्तर की पकड़', 'Topic-level mastery'],
+      ['One scenario, three steps', 'एक स्थिति, तीन चरण', 'Ek scenario, teen steps'], ['Read', 'पढ़ें', 'Padho'], ['Decide', 'निर्णय लें', 'Decide karo'], ['Built by', 'निर्माता', 'Built by'], ['Website', 'वेबसाइट', 'Website'], ['Plans', 'प्लान', 'Plans'],
+      ['Try one now', 'अभी एक आज़माएँ', 'Ab ek try karo'], ['Read. Calculate.', 'पढ़ें। गणना करें।', 'Padho. Calculate karo.'], ['Catch the error.', 'गलती पकड़ें।', 'Galti pakdo.'], ['Counsel.', 'परामर्श दें।', 'Counsel karo.'], ['Simulated vitals. Sample only.', 'सिम्युलेटेड वाइटल्स। केवल नमूना।', 'Simulated vitals. Sirf sample.'],
+      ['What does this prescription say?', 'इस पर्ची में क्या लिखा है?', 'Is prescription me kya likha hai?'],
+      ['Six ways to train', 'ट्रेनिंग के छह तरीके', 'Train karne ke chhe tareeke'], ['Pick a chapter. Train on it.', 'एक अध्याय चुनें। उस पर अभ्यास करें।', 'Ek chapter chuno. Us par train karo.'],
+      ['Prescription reading', 'प्रिस्क्रिप्शन पढ़ना', 'Prescription reading'], ['Decode the handwriting', 'लिखावट समझें', 'Handwriting decode karo'], ['Dosage calculation', 'डोज़ की गणना', 'Dosage calculation'], ['Doses, drips, tablet counts', 'डोज़, ड्रिप, टैबलेट गिनती', 'Doses, drips, tablet count'], ['Error and interaction detection', 'गलती और इंटरैक्शन पहचान', 'Error aur interaction detection'], ['Spot the planted error', 'छिपी गलती पकड़ें', 'Chhipi galti pakdo'], ['Clinical cases', 'क्लिनिकल केस', 'Clinical cases'], ['Chart, vitals, one decision', 'चार्ट, वाइटल्स, एक निर्णय', 'Chart, vitals, ek decision'], ['Virtual dispensing counter', 'वर्चुअल डिस्पेंसिंग काउंटर', 'Virtual dispensing counter'], ['Talk to a simulated patient', 'सिम्युलेटेड मरीज़ से बात करें', 'Simulated patient se baat karo'], ['Billing simulation', 'बिलिंग सिमुलेशन', 'Billing simulation'], ['Batches, expiry, GST', 'बैच, एक्सपायरी, GST', 'Batch, expiry, GST'],
+      ['Pick', 'चुनें', 'Chuno'], ['Chapter, then class', 'पहले अध्याय, फिर क्लास', 'Pehle chapter, phir class'], ['Train', 'अभ्यास', 'Train'], ['Cases and counter', 'केस और काउंटर', 'Cases aur counter'], ['Stick', 'याद रखें', 'Yaad rakho'], ['Map and spaced cards', 'मैप और स्पेस्ड कार्ड', 'Map aur spaced cards'], ['Stuck? Ask Rx.', 'अटक गए? Rx से पूछें।', 'Atak gaye? Rx se pucho.'],
+      ['For faculty', 'फैकल्टी के लिए', 'Faculty ke liye'], ['See where the class is stuck.', 'देखें कि क्लास कहाँ अटकी है।', 'Dekho class kahan atki hai.'], ['Register as faculty', 'फैकल्टी के रूप में रजिस्टर करें', 'Faculty ke roop me register karo'], ['Ready to practise?', 'अभ्यास के लिए तैयार?', 'Practice ke liye ready?'], ['Created by', 'निर्माता', 'Created by'], ['Design · Build · Pharmacy', 'डिज़ाइन · निर्माण · फ़ार्मेसी', 'Design · Build · Pharmacy'],
+      ['For training only. Not for use with real patients.', 'केवल प्रशिक्षण के लिए। असली मरीज़ों पर उपयोग के लिए नहीं।', 'Sirf training ke liye. Asli mareezon par use ke liye nahi.'], ['← Back to home', '← होम पर वापस', '← Home par wapas'], ['Welcome back', 'वापसी पर स्वागत है', 'Welcome back'],
+      ['Details', 'विवरण', 'Details'], ['Verify', 'सत्यापित करें', 'Verify'], ['Password', 'पासवर्ड', 'Password'], ['student', 'छात्र', 'student'], ['faculty', 'फैकल्टी', 'faculty'], ['Full name', 'पूरा नाम', 'Poora naam'], ['Email', 'ईमेल', 'Email'], ['Mobile number', 'मोबाइल नंबर', 'Mobile number'], ['Show', 'दिखाएँ', 'Show'], ['Forgot password?', 'पासवर्ड भूल गए?', 'Password bhool gaye?'], ['Verification code', 'वेरिफ़िकेशन कोड', 'Verification code'], ['Resend code', 'कोड फिर भेजें', 'Code dobara bhejo'], ['Change email', 'ईमेल बदलें', 'Email badlo'], ['Confirm password', 'पासवर्ड की पुष्टि करें', 'Password confirm karo'], ['Continue as a guest for the demo', 'डेमो के लिए अतिथि के रूप में जारी रखें', 'Demo ke liye guest ban kar continue karo'],
+      ['About you', 'आपके बारे में', 'Aapke baare me'], ['What are you practising for?', 'आप किसकी तैयारी कर रहे हैं?', 'Aap kiski tayyari kar rahe ho?'], ['Year', 'वर्ष', 'Year'], ['College', 'कॉलेज', 'College'], ['Back', 'वापस', 'Back'], ['Continue', 'आगे बढ़ें', 'Continue'],
+      ['Your progress', 'आपकी प्रगति', 'Aapki progress'], ['What your rounds say about you', 'आपके राउंड क्या बताते हैं', 'Aapke rounds kya batate hain'], ['Clear my practice history', 'मेरा अभ्यास इतिहास मिटाएँ', 'Meri practice history clear karo'],
+      ['Choose what to practise', 'चुनें क्या अभ्यास करना है', 'Chuno kya practice karna hai'], ['Topic', 'विषय', 'Topic'], ['Pick one class or train on the whole chapter.', 'एक क्लास चुनें या पूरे अध्याय पर अभ्यास करें।', 'Ek class chuno ya poore chapter par practice karo.'], ['Difficulty', 'कठिनाई', 'Difficulty'], ['beginner', 'शुरुआती', 'beginner'], ['intermediate', 'मध्यम', 'intermediate'], ['advanced', 'उन्नत', 'advanced'], ['Beginner', 'शुरुआती', 'Beginner'], ['Intermediate', 'मध्यम', 'Intermediate'], ['Advanced', 'उन्नत', 'Advanced'],
+      ['Start a round', 'राउंड शुरू करें', 'Round start karo'], ['Back to home', 'होम पर वापस', 'Home par wapas'], ['Find the error', 'गलती खोजें', 'Galti dhundho'], ['Dispensing counter', 'डिस्पेंसिंग काउंटर', 'Dispensing counter'], ['Billing', 'बिलिंग', 'Billing'], ['Mock exam', 'मॉक परीक्षा', 'Mock exam'], ['Revision', 'दोहराव', 'Revision'], ['Project', 'प्रोजेक्ट', 'Project'], ['Profile', 'प्रोफ़ाइल', 'Profile'], ['Take the tour', 'टूर लें', 'Tour lo'], ['Log out', 'लॉग आउट', 'Log out'], ['Close', 'बंद करें', 'Close'], ['Class', 'क्लास', 'Class'], ['Mechanism', 'क्रियाविधि', 'Mechanism'], ['Side effects', 'दुष्प्रभाव', 'Side effects'], ['Cautions', 'सावधानियाँ', 'Cautions'], ['Counselling', 'परामर्श', 'Counselling'], ['Send', 'भेजें', 'Send'],
+      ['Ask me before you look it up', 'देखने से पहले मुझसे पूछें', 'Dekhne se pehle mujhse pucho'],
+      ['Open a case', 'केस खोलें', 'Case kholo'], ["Today's training", 'आज की ट्रेनिंग', 'Aaj ki training'], ['Open prep', 'तैयारी खोलें', 'Prep kholo'], ['Start here', 'यहाँ से शुरू करें', 'Yahan se shuru karo'], ['Training modules', 'ट्रेनिंग मॉड्यूल', 'Training modules'], ['Live', 'चालू', 'Live'], ['Open →', 'खोलें →', 'Kholo →'], ['Recent rounds', 'हाल के राउंड', 'Recent rounds'], ['Nothing yet. Your last five rounds will show here.', 'अभी कुछ नहीं। आपके आख़िरी पाँच राउंड यहाँ दिखेंगे।', 'Abhi kuch nahi. Aapke last paanch rounds yahan dikhenge.'], ['Coverage by drug class', 'ड्रग क्लास के अनुसार कवरेज', 'Drug class ke hisaab se coverage'], ['not started', 'शुरू नहीं हुआ', 'shuru nahi hua'], ['in progress', 'जारी', 'in progress'], ['Due today', 'आज देय', 'Aaj due'], ['Review class notes', 'क्लास नोट्स देखें', 'Class notes dekho'], ['Open Rx', 'Rx खोलें', 'Rx kholo'], ['Train next', 'आगे अभ्यास करें', 'Agla train karo'],
+      ['Choose your path', 'अपना रास्ता चुनें', 'Apna path chuno'], ['Three paths, one simulator.', 'तीन रास्ते, एक सिम्युलेटर।', 'Teen paths, ek simulator.'], ['Switch whenever your goal changes.', 'लक्ष्य बदले तो कभी भी बदलें।', 'Goal badle to kabhi bhi switch karo.'], ['Semester exams', 'सेमेस्टर परीक्षा', 'Semester exams'], ['GPAT preparation', 'GPAT की तैयारी', 'GPAT preparation'], ['Counter skills', 'काउंटर स्किल्स', 'Counter skills'], ['B.Pharm syllabus', 'B.Pharm सिलेबस', 'B.Pharm syllabus'], ['Competitive', 'प्रतियोगी', 'Competitive'], ['Job-ready', 'नौकरी के लिए तैयार', 'Job-ready'], ['Open', 'खोलें', 'Kholo'],
+      ['Pick one. You can switch any time from the PharmaSim name at the top.', 'एक चुनें। ऊपर PharmaSim नाम से कभी भी बदल सकते हैं।', 'Ek chuno. Upar PharmaSim naam se kabhi bhi badal sakte ho.'],
+      ['Chapter notes, class-wise practice and mock papers for your university exam.', 'आपकी यूनिवर्सिटी परीक्षा के लिए अध्याय नोट्स, क्लास-वार अभ्यास और मॉक पेपर।', 'University exam ke liye chapter notes, class-wise practice aur mock papers.'], ['Quick-fire MCQs, weak-area revision and timed sets for GPAT.', 'GPAT के लिए तेज़ MCQ, कमज़ोर क्षेत्रों का दोहराव और टाइम्ड सेट।', 'GPAT ke liye quick MCQs, weak-area revision aur timed sets.'], ['Read prescriptions, bill, counsel patients and catch errors like a working pharmacist.', 'काम करने वाले फ़ार्मासिस्ट की तरह पर्ची पढ़ें, बिल बनाएँ, मरीज़ों को सलाह दें और गलतियाँ पकड़ें।', 'Working pharmacist ki tarah prescription padho, bill banao, patients ko counsel karo aur galti pakdo.'],
+      ['Pick a skill. Beat your last round.', 'एक स्किल चुनें। अपना पिछला राउंड हराएँ।', 'Ek skill chuno. Apna pichhla round beat karo.'], ['Little and often beats cramming.', 'थोड़ा-थोड़ा रोज़, रटने से बेहतर।', 'Thoda-thoda roz, ratne se behtar.'], ['Every round moves your rank.', 'हर राउंड आपकी रैंक बढ़ाता है।', 'Har round aapki rank badhata hai.'], ['Unlock mock exams and class tools.', 'मॉक परीक्षा और क्लास टूल अनलॉक करें।', 'Mock exams aur class tools unlock karo.'], ['Read the note, then test yourself.', 'नोट पढ़ें, फिर खुद को परखें।', 'Note padho, phir khud ko test karo.'], ['Timed like the real paper.', 'असली पेपर की तरह समय सीमा।', 'Asli paper ki tarah timed.'], ['One plan, every day a little.', 'एक योजना, रोज़ थोड़ा।', 'Ek plan, roz thoda.'],
+      ['AI mentor: where to practise next', 'AI मेंटर: आगे कहाँ अभ्यास करें', 'AI mentor: aage kahan practice karni hai'], ['Your timeline', 'आपकी टाइमलाइन', 'Aapki timeline'], ['Your rank', 'आपकी रैंक', 'Aapki rank'], ['Finish a round and it appears here.', 'एक राउंड पूरा करें, यहाँ दिखेगा।', 'Ek round poora karo, yahan dikhega.'], ['No sessions yet.', 'अभी कोई सेशन नहीं।', 'Abhi koi session nahi.'], ['Start practising', 'अभ्यास शुरू करें', 'Practice shuru karo'],
+      ['Revise what you missed,', 'जो छूटा उसे दोहराएँ,', 'Jo miss hua use revise karo,'], ['Today', 'आज', 'Aaj'], ['Start review', 'रिव्यू शुरू करें', 'Review shuru karo'], ['How the schedule works', 'शेड्यूल कैसे काम करता है', 'Schedule kaise kaam karta hai'], ['Start exam', 'परीक्षा शुरू करें', 'Exam shuru karo'], ['Rules', 'नियम', 'Rules'], ['Set up', 'सेटअप', 'Set up'], ['Subjects', 'विषय', 'Subjects'], ['Planned', 'योजना में', 'Planned'], ['Where you stand', 'आप कहाँ हैं', 'Aap kahan ho'], ['Your exam date', 'आपकी परीक्षा तिथि', 'Aapki exam date'], ['Date', 'तिथि', 'Date'], ['Practise a drug class', 'एक ड्रग क्लास का अभ्यास करें', 'Ek drug class ki practice karo'], ['Ask the Rx tutor', 'Rx ट्यूटर से पूछें', 'Rx tutor se pucho'], ['Mock exam on this chapter', 'इस अध्याय पर मॉक परीक्षा', 'Is chapter par mock exam'], ['Revise missed questions', 'छूटे प्रश्न दोहराएँ', 'Missed questions revise karo'],
+      ['Student', 'छात्र', 'Student'], ['Level', 'लेवल', 'Level'], ['Rounds', 'राउंड', 'Rounds'], ['Accuracy', 'सटीकता', 'Accuracy'], ['Streak', 'स्ट्रीक', 'Streak'], ['Badges', 'बैज', 'Badges'], ['First round', 'पहला राउंड', 'Pehla round'], ['Your details', 'आपका विवरण', 'Aapki details'], ['Name', 'नाम', 'Naam'], ['Goal', 'लक्ष्य', 'Goal'], ['Save', 'सहेजें', 'Save'], ['Your plan', 'आपका प्लान', 'Aapka plan'], ['See plans', 'प्लान देखें', 'Plans dekho'], ['Your data', 'आपका डेटा', 'Aapka data'], ['Reset my progress', 'मेरी प्रगति रीसेट करें', 'Meri progress reset karo'], ['Delete my account', 'मेरा खाता हटाएँ', 'Mera account delete karo'], ['Keep my account', 'मेरा खाता रखें', 'Mera account rakho'], ['Yes, delete everything', 'हाँ, सब कुछ हटाएँ', 'Haan, sab delete karo'],
+      ['Work in progress', 'काम जारी है', 'Kaam jaari hai'], ['Got it', 'ठीक है', 'Theek hai'], ['This part of PharmaSim is being built and checked with faculty. It will open here once it is ready.', 'PharmaSim का यह हिस्सा बन रहा है और फैकल्टी के साथ जाँचा जा रहा है। तैयार होते ही यहाँ खुलेगा।', 'PharmaSim ka yeh hissa ban raha hai aur faculty ke saath check ho raha hai. Ready hote hi yahan khulega.'],
+      ['Learn together,', 'साथ मिलकर सीखें,', 'Saath milkar seekho,'], ['not alone', 'अकेले नहीं', 'akele nahi'], ['Create or join a class', 'क्लास बनाएँ या जुड़ें', 'Class banao ya join karo'], ['Discussion board', 'चर्चा बोर्ड', 'Discussion board'], ['Leaderboards', 'लीडरबोर्ड', 'Leaderboards'], ['Peer challenges', 'साथियों की चुनौतियाँ', 'Peer challenges'], ['Class dashboard', 'क्लास डैशबोर्ड', 'Class dashboard'], ['Assign cases', 'केस असाइन करें', 'Cases assign karo'], ['Topic mastery', 'टॉपिक मास्टरी', 'Topic mastery'], ['Reports', 'रिपोर्ट', 'Reports'],
+      ['Classes, discussions and friendly competition for your college. Choose what you want to open.', 'आपके कॉलेज के लिए क्लास, चर्चा और दोस्ताना प्रतियोगिता। चुनें क्या खोलना है।', 'Aapke college ke liye classes, discussion aur friendly competition. Chuno kya kholna hai.'], ['Tools for teachers and mentors. Choose what you want to open.', 'शिक्षकों और मेंटर्स के लिए टूल। चुनें क्या खोलना है।', 'Teachers aur mentors ke liye tools. Chuno kya kholna hai.'],
+      ['Start a class room with a code, or join your teacher’s.', 'कोड से क्लास रूम शुरू करें, या अपने शिक्षक की क्लास में जुड़ें।', 'Code se class room shuru karo, ya teacher ki class join karo.'], ['Ask a doubt, answer one, and keep notes in one place.', 'संदेह पूछें, जवाब दें, और नोट्स एक जगह रखें।', 'Doubt pucho, jawab do, aur notes ek jagah rakho.'], ['Weekly ranks across your class and college.', 'आपकी क्लास और कॉलेज में साप्ताहिक रैंक।', 'Class aur college me weekly ranks.'], ['Send a timed question set to a friend and compare scores.', 'दोस्त को टाइम्ड प्रश्न सेट भेजें और स्कोर की तुलना करें।', 'Friend ko timed question set bhejo aur score compare karo.'], ['Live view of every student’s accuracy and activity.', 'हर छात्र की सटीकता और गतिविधि का लाइव व्यू।', 'Har student ki accuracy aur activity ka live view.'], ['Set a case round with a due date for your class.', 'अपनी क्लास के लिए अंतिम तिथि के साथ केस राउंड तय करें।', 'Class ke liye due date ke saath case round set karo.'], ['Which drug classes the class is weakest in.', 'क्लास किन ड्रग क्लास में सबसे कमज़ोर है।', 'Class kin drug classes me sabse weak hai.'], ['Export a weekly summary for each student.', 'हर छात्र का साप्ताहिक सारांश निर्यात करें।', 'Har student ka weekly summary export karo.'],
+      ['Choose how you want to practise', 'चुनें कैसे अभ्यास करना है', 'Chuno kaise practice karni hai'], ['Free', 'मुफ़्त', 'Free'], ['Student Pro', 'स्टूडेंट प्रो', 'Student Pro'], ['Institution', 'संस्थान', 'Institution'], ['Activate', 'सक्रिय करें', 'Activate'], ['Try Pro (demo)', 'प्रो आज़माएँ (डेमो)', 'Pro try karo (demo)'],
+      ['Correct', 'सही', 'Sahi'], ['Not quite', 'लगभग', 'Thoda galat'], ['Time up', 'समय समाप्त', 'Time up'], ['Next question', 'अगला प्रश्न', 'Agla question'], ['See results', 'नतीजे देखें', 'Results dekho'], ['Explanation', 'व्याख्या', 'Explanation'], ['Practise again', 'फिर अभ्यास करें', 'Phir practice karo'], ['Change level', 'लेवल बदलें', 'Level badlo'], ['Next step', 'अगला चरण', 'Agla step'], ['Finish patient', 'मरीज़ पूरा करें', 'Patient poora karo'], ['Check', 'जाँचें', 'Check'], ['Show formula hint', 'फ़ॉर्मूला संकेत दिखाएँ', 'Formula hint dikhao'], ['Make bill', 'बिल बनाएँ', 'Bill banao'], ['Strips to bill', 'बिल के लिए स्ट्रिप', 'Bill ke liye strips'],
+      ['✓ Correct answer', '✓ सही उत्तर', '✓ Sahi answer'], ['✗ Your answer', '✗ आपका उत्तर', '✗ Aapka answer'], ['Read the prescription', 'पर्ची पढ़ें', 'Prescription padho'], ['What should the patient be told?', 'मरीज़ को क्या बताना चाहिए?', 'Patient ko kya batana chahiye?'], ['Find the planted error', 'छिपी गलती खोजें', 'Chhipi galti dhundho'], ['Which drug class do you start?', 'आप कौन सी ड्रग क्लास शुरू करेंगे?', 'Aap kaun si drug class start karoge?'], ['What do you ask?', 'आप क्या पूछेंगे?', 'Aap kya puchhoge?'], ['Patient chart', 'मरीज़ का चार्ट', 'Patient chart'], ['History', 'इतिहास', 'History'], ['Vitals', 'वाइटल्स', 'Vitals'], ['Labs', 'लैब', 'Labs'], ['Current drugs', 'वर्तमान दवाएँ', 'Current drugs'],
+      ['AI mentor suggests Beginner', 'AI मेंटर सुझाता है: शुरुआती', 'AI mentor suggest karta hai: Beginner'], ['AI mentor suggests Intermediate', 'AI मेंटर सुझाता है: मध्यम', 'AI mentor suggest karta hai: Intermediate'], ['AI mentor suggests Advanced', 'AI मेंटर सुझाता है: उन्नत', 'AI mentor suggest karta hai: Advanced'],
+      ['Adaptive engine: rule-based, built from your own rounds. Not a chatbot.', 'अनुकूली इंजन: नियम-आधारित, आपके अपने राउंड से बना। चैटबॉट नहीं।', 'Adaptive engine: rule-based, aapke apne rounds se bana. Chatbot nahi.']
+    ];
+    const A = { hi: {}, hl: {} };
+    T.forEach(r => { A.hi[r[0]] = r[1]; A.hl[r[0]] = r[2]; });
+    const RX = [
+      [/^Question (\d+) of (\d+)$/, ['प्रश्न $1 / $2', 'Question $1 of $2']], [/^Step (\d+) of (\d+)$/, ['चरण $1 / $2', 'Step $1 of $2']], [/^Good (morning|afternoon|evening), (.+)$/, ['नमस्ते, $2', 'Namaste, $2']],
+      [/^(\d+) cases per round$/, ['प्रति राउंड $1 केस', 'Har round $1 cases']], [/^(\d+) XP to (.+)$/, ['$2 तक $1 XP', '$2 tak $1 XP']], [/^(\d+)-day streak$/, ['$1 दिन की स्ट्रीक', '$1-din ki streak']], [/^Lab Hours (.+)$/, ['लैब घंटे $1', 'Lab Hours $1']], [/^(\d+) classes?$/, ['$1 क्लास', '$1 classes']], [/^(\d+) drugs?$/, ['$1 दवाएँ', '$1 drugs']],
+      [/^Digvijay, what are you$/, ['क्या आप किसकी', '$&']], [/^(.+) \(soon\)$/, ['$1 (जल्द)', '$1 (soon)']]
+    ];
+    const KEY = 'pharmasim.lang';
+    let lang = 'en'; try { const v = JSON.parse(localStorage.getItem(KEY)); if (v === 'hi' || v === 'hl') lang = v; } catch (e) { }
+    const orig = new WeakMap(), ATTR = ['placeholder', 'aria-label', 'title', 'alt'];
+    const tr = s => {
+      const t = s.replace(/\s+/g, ' ').trim(); if (!t) return null;
+      const d = A[lang][t]; if (d) return d;
+      for (const r of RX) { const m = r[0].exec(t); if (m) { const o = r[1][lang === 'hi' ? 0 : 1]; if (o === '$&') return null; return t.replace(r[0], o); } }
+      return null;
+    };
+    let busy = false;
+    function doNode(n) {
+      if (n.nodeType === 3) {
+        const p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|CODE)$/.test(p.tagName) || p.closest('[data-i18n-skip]')) return;
+        let o = orig.get(n);
+        if (o && n.data !== o.t) o = null;                    /* the app changed it: treat as new English */
+        const eng = o ? o.e : n.data;
+        if (lang === 'en') { if (o) { n.data = o.e; orig.delete(n); } return; }
+        const r = tr(eng); if (r == null) { if (o) orig.delete(n); return; }
+        const lead = /^\s/.test(eng) ? ' ' : '', trail = /\s$/.test(eng) ? ' ' : '', out = lead + r + trail;
+        if (n.data !== out) n.data = out; orig.set(n, { e: eng, t: out });
+      } else if (n.nodeType === 1) {
+        if (/^(SCRIPT|STYLE)$/.test(n.tagName)) return;
+        ATTR.forEach(a => {
+          if (!n.hasAttribute(a)) return; const ke = 'data-i18n-e-' + a, kt = 'data-i18n-t-' + a, cur = n.getAttribute(a); let e = n.getAttribute(ke);
+          if (e !== null && cur !== n.getAttribute(kt)) e = null;
+          const eng = e !== null ? e : cur;
+          if (lang === 'en') { if (e !== null) { n.setAttribute(a, e); n.removeAttribute(ke); n.removeAttribute(kt); } return; }
+          const r = tr(eng); if (r == null) return; n.setAttribute(ke, eng); n.setAttribute(kt, r); n.setAttribute(a, r);
+        });
+        for (let c = n.firstChild; c; c = c.nextSibling) doNode(c);
+      }
+    }
+    function apply(root) { busy = true; try { doNode(root || document.body); } finally { busy = false; } document.documentElement.lang = lang === 'hi' ? 'hi' : lang === 'hl' ? 'en-IN' : 'en'; }
+    let q = false; const mo = new MutationObserver(ms => { if (busy || lang === 'en' || q) return; q = true; requestAnimationFrame(() => { q = false; apply(document.body); }); });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+    function set(l) { lang = l; try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) { } if (l === 'en') apply(document.body); else apply(document.body); $$('select[data-lang]').forEach(s => { s.value = l; }); }
+    function mountSwitch() {
+      $$('.langsw:not([data-on])').forEach(h => {
+        h.dataset.on = '1'; h.innerHTML = '<select data-lang aria-label="Language" data-i18n-skip><option value="en">English</option><option value="hi">हिन्दी</option><option value="hl">Hinglish</option></select>';
+        const s = h.querySelector('select'); s.value = lang; s.addEventListener('change', () => set(s.value));
+      });
+    }
+    mountSwitch(); if (lang !== 'en') apply(document.body);
+    return { set: set, get: () => lang, mount: mountSwitch };
+  })();
+
 
   applyChapter(store.get('pharmasim.chapter', 'antihtn'), true);
 
@@ -4192,8 +4642,21 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     '<div class="ho hide-s" data-d="34" style="right:19%;top:68%;width:10%;--fd:-4s;--r0:24deg;--r1:18deg"><svg viewBox="0 0 70 30" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="66" height="24" rx="12"/><path d="M35 3v24"/><path d="M35 3h21a12 12 0 010 24H35z" style="fill:var(--art-c2)" stroke="none"/></svg></div>' +
     '<div class="ho hide-s" data-d="22" style="left:36%;top:12%;width:5%;--fd:-5s"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="20" cy="20" r="16"/><path d="M8 20h24" opacity=".6"/></svg></div>' +
     '<div class="ho hide-s" data-d="30" style="right:34%;top:78%;width:4%;--fd:-2.5s"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 4v22M4 15h22"/></svg></div>';
+
+  /* ---- DvS Creation band: same engine as the hero, different scene (geometry, brackets, sparks) ---- */
+  const HART_DVS = '<div class="glow g1"></div><div class="glow g2"></div><canvas></canvas>' +
+    '<div class="ho" data-d="30" style="left:8%;top:18%;width:11%;--fd:-1s;--r0:-8deg;--r1:6deg"><svg viewBox="0 0 80 70" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="40,6 74,64 6,64"/><polygon points="40,24 58,56 22,56" style="fill:var(--art-c1)" stroke="none"/></svg></div>' +
+    '<div class="ho" data-d="44" style="right:9%;top:14%;width:13%;--fd:-3s;--r0:4deg;--r1:-5deg"><svg viewBox="0 0 90 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="45,6 80,26 80,64 45,84 10,64 10,26"/><path d="M45 45L10 26M45 45l35-19M45 45v39"/><polygon points="45,6 80,26 45,45 10,26" style="fill:var(--art-c2)" stroke="none"/></svg></div>' +
+    '<div class="ho" data-d="22" style="left:14%;top:64%;width:12%;--fd:-2s;--r0:-3deg;--r1:3deg"><svg viewBox="0 0 100 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8L8 22l22 14M70 8l22 14-22 14M58 4L42 40"/></svg></div>' +
+    '<div class="ho" data-d="36" style="right:12%;top:62%;width:9%;--fd:-4s;--r0:10deg;--r1:-6deg"><svg viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="2"><circle cx="35" cy="35" r="28"/><circle cx="35" cy="35" r="16" style="fill:var(--art-c1)" stroke="none"/><circle cx="35" cy="35" r="3" fill="currentColor" stroke="none"/></svg></div>' +
+    '<div class="ho hide-s" data-d="28" style="left:40%;top:10%;width:5%;--fd:-2.5s"><svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 2l4.5 13.5L38 20l-13.5 4.5L20 38l-4.5-13.5L2 20l13.5-4.5z"/></svg></div>' +
+    '<div class="ho hide-s" data-d="18" style="left:30%;top:78%;width:3.2%;--fd:-3.5s"><svg viewBox="0 0 40 40" fill="currentColor" opacity=".7"><path d="M20 2l4.5 13.5L38 20l-13.5 4.5L20 38l-4.5-13.5L2 20l13.5-4.5z"/></svg></div>' +
+    '<div class="ho hide-s" data-d="26" style="right:30%;top:80%;width:7%;--fd:-1.5s;--r0:-30deg;--r1:-24deg"><svg viewBox="0 0 80 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 10h68M66 4l8 6-8 6"/></svg></div>';
+  const DVS_HTML = '<div class="hart" data-art="dvs" aria-hidden="true"></div><div class="dvtype" aria-hidden="true"><span>DvS</span><span>Creation</span></div>' +
+    '<div class="dvcenter"><span class="dvchip"><svg width="62" height="62" aria-hidden="true"><use href="#dvm"/></svg></span><p class="dvname">DvS <i>Creation</i></p><p class="dvby">Created by <b>Digvijay Singh</b></p><p class="dvtag">Design &middot; Build &middot; Pharmacy</p></div>';
+  function dvsInit() { $$('[data-dvs]:not([data-on])').forEach(el => { el.dataset.on = '1'; el.innerHTML = DVS_HTML; }); }
   function heroArt(el) {
-    if (el.dataset.on) return; el.dataset.on = '1'; el.innerHTML = HART_OBJ;
+    if (el.dataset.on) return; el.dataset.on = '1'; el.innerHTML = el.dataset.art === 'dvs' ? HART_DVS : el.dataset.art === 'mini' ? HART_MINI : HART_OBJ;
     const cv = el.querySelector('canvas'), cx = cv.getContext('2d'), objs = Array.from(el.querySelectorAll('.ho'));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let W = 0, H = 0, N = [], mx = -999, my = -999, run = false, vis = true, C1 = '34,211,238', C2 = '94,234,212';
@@ -4217,17 +4680,17 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     new ResizeObserver(() => { size(); if (reduce) { run = true; frame(); run = false; } }).observe(el);
     el.parentElement.addEventListener('pointermove', e => {
       const r = el.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
-      if (!reduce) objs.forEach(o => { const d = +o.dataset.d || 20; o.style.setProperty('--tx', ((0.5 - mx / r.width) * d).toFixed(1) + 'px'); o.style.setProperty('--ty', ((0.5 - my / r.height) * d).toFixed(1) + 'px'); });
+      if (!reduce) objs.forEach(o => { const d = +o.dataset.d || 20; o.style.setProperty('--tx', ((0.5 - mx / r.width) * d).toFixed(1) + 'px'); o.style.setProperty('--ty', ((0.5 - my / r.height) * d).toFixed(1) + 'px'); }); const ty = el.parentElement.querySelectorAll('.dvtype span'); ty.forEach((t, k) => t.style.setProperty('--tx', ((0.5 - mx / r.width) * (k ? -40 : 40)).toFixed(1) + 'px'));
     });
     el.parentElement.addEventListener('pointerleave', () => { mx = my = -999; objs.forEach(o => { o.style.setProperty('--tx', '0px'); o.style.setProperty('--ty', '0px'); }); });
     if (!reduce && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; if (vis && !document.hidden) start(); else stop(); })).observe(el); else if (!reduce) start();
     document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (vis && !reduce) start(); });
   }
-  function initArts() { $$('.hart:not([data-on])').forEach(heroArt); }
+  function initArts() { dvsInit(); $$('.hart:not([data-on])').forEach(heroArt); }
 
   /* ---- reveal on scroll: fade in with an upward move. Content stays visible if JS or IntersectionObserver is missing. ---- */
   (function revealInit() {
-    const SEL = '.slide .lin > *, .endgrid > *, .lsec .lin > *, .needgrid > *, .gap4 > *, .modgrid > *, .three > *, .chatex > *, .facbars > *, .ctaband .lin > *, .abhero > *, .abgrid > *, .abflow, .abbuild, .abdisc, .abfsteps > *, .pagehead, .modrow > *, .mgrid > *, .subgrid > *';
+    const SEL = '.dvcenter > *, .slide .lin > *, .endgrid > *, .lsec .lin > *, .needgrid > *, .gap4 > *, .modgrid > *, .three > *, .chatex > *, .facbars > *, .ctaband .lin > *, .abhero > *, .abgrid > *, .abflow, .abbuild, .abdisc, .abfsteps > *, .pagehead, .modrow > *, .mgrid > *, .subgrid > *';
     const seen = new WeakSet();
     function tag(root) {
       Array.from((root || document).querySelectorAll(SEL)).forEach(el => {
