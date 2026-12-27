@@ -10,15 +10,15 @@
 <style>
 /* Layout: Mastery Atlas. White top bar, Home is a 70/30 split with a hexagon mastery map; module screens reuse one session flow. */
 :root {
-  --bg: #F8FAF9; --surface: #FFFFFF; --surface2: #E9EDF0; --ink: #1E1B4B; --muted: #5A5878; --line: #DDE3E8;
+  --bg: #FCF4F6; --surface: #FFFFFF; --surface2: #F4E8EB; --ink: #1E1B4B; --muted: #5A5878; --line: #E8DCE0; --bgimg: radial-gradient(900px 520px at 6% -6%,rgba(244,190,204,.50),transparent 62%),radial-gradient(800px 560px at 102% 24%,rgba(255,208,220,.42),transparent 62%),radial-gradient(700px 500px at 40% 108%,rgba(232,214,250,.30),transparent 62%);
   --pr: #2563EB; --sec: #3A8AAA; --hdr: #2563EB; --hdr-ink: #FFFFFF; --forest: #3A8AAA;
   --accent: #D4783A; --accent-ink: #1E1B4B; --accent-soft: #FBE9DB;
   --good: #1B7F46; --good-soft: #DCF2E4; --bad: #DC2626; --bad-soft: #FDE4E4; --ai: #7C3AED;
   --paper: #FBF8EF; --paper-ink: #1B2A6B; --paper-line: #DCD6C3;
   --primary: var(--pr); --prt: #2563EB; --acc-text: #B35F08; --deep: #1E1B4B; --on-deep: #C9C7E6;
-  --pr-soft: #E8F0FE; --ai-soft: #F3EDFE; --line2: #D9E2E8; --glass: rgba(248,250,249,.94); --shadow-c: 30,27,75;
+  --pr-soft: #E8F0FE; --ai-soft: #F3EDFE; --line2: #D9E2E8; --glass: rgba(252,244,246,.94); --shadow-c: 30,27,75;
   --lg1:#1E3A8A; --lg2:#2563EB; --lg3:#38BDF8; --lgf1:#2563EB; --lgf2:#1E3A8A; --chip-bg:#FFFFFF; --chip-bd:#C9D6F2; --chip-sh:rgba(30,58,138,.28);
-  --art-bg:linear-gradient(180deg,#FFFFFF 0%,#EEF3FD 100%);--art-s:#F5F8FE; --art-ink:#1E3A8A; --art-g1:rgba(37,99,235,.16); --art-g2:rgba(30,58,138,.12); --art-c1:rgba(30,58,138,.20); --art-c2:rgba(37,99,235,.30);
+  --art-bg:linear-gradient(180deg,#FFFFFF 0%,#FCEFF3 52%,#EEF2FD 100%);--art-s:#FBF3F7; --art-ink:#1E3A8A; --art-g1:rgba(37,99,235,.16); --art-g2:rgba(30,58,138,.12); --art-c1:rgba(30,58,138,.20); --art-c2:rgba(37,99,235,.30);
   --art-text:#14183F; --art-sub:#4B5675; --art-note:#6B7694; --art-bdr:rgba(30,58,138,.28); --art-btn-bg:#FFFFFF; --art-btn-ink:#1E1B4B; --art-btn-bd:rgba(30,58,138,.30); --art-sim:#2563EB; --art-ecg:#2563EB; --art-n1:30,58,138; --art-n2:37,99,235;
   --on-pr: #fff; --warn: #B35F08; --warn-soft: #FBE9DB; --t-fast: 160ms; --edge: #B4BFC8; --sec-soft: #CFE3EC;
   --serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif; --disp: 'Space Grotesk', Arial, sans-serif; --body: 'IBM Plex Sans', Arial, sans-serif; --mono: 'IBM Plex Sans', ui-monospace, monospace;
@@ -27,31 +27,33 @@
 
 /* dark theme: same tokens, new values. Brand blue stays for fills; --prt is the readable blue for text on dark. */
 :root[data-theme="dark"] {
-  --bg: #070D19; --surface: #0F172A; --surface2: #162036; --ink: #E6EDF7; --muted: #8A97AD; --line: rgba(255,255,255,.09); --line2: rgba(255,255,255,.09);
-  --pr: #22D3EE; --prt: #22D3EE; --on-pr: #04222B; --sec: #22D3EE; --forest: #22D3EE; --acc-text: #22D3EE;
-  --accent: #22D3EE; --accent-ink: #04222B; --accent-soft: rgba(34,211,238,.10);
+  --bgimg: none;
+  --bg: #0B111C; --surface: #131B2B; --surface2: #1A2438; --ink: #CAD4E4; --muted: #8593A9; --line: rgba(255,255,255,.09); --line2: rgba(255,255,255,.09);
+  --pr: #5BC6D8; --prt: #5BC6D8; --on-pr: #04222B; --sec: #5BC6D8; --forest: #5BC6D8; --acc-text: #5BC6D8;
+  --accent: #5BC6D8; --accent-ink: #04222B; --accent-soft: rgba(91,198,216,.10);
   --good: #10B981; --good-soft: rgba(16,185,129,.14); --bad: #EF4444; --bad-soft: rgba(239,68,68,.14); --ai: #A78BFA; --ai-soft: rgba(167,139,250,.12);
-  --deep: #04070F; --on-deep: #9FB0C8; --pr-soft: rgba(34,211,238,.10); --glass: rgba(7,13,25,.88); --shadow-c: 0,0,0;
-  --lg1:#5EEAD4; --lg2:#22D3EE; --lg3:#3B82F6; --lgf1:#22D3EE; --lgf2:#2563EB; --chip-bg:linear-gradient(145deg,#0B1636,#10224F); --chip-bd:rgba(255,255,255,.12); --chip-sh:rgba(34,211,238,.45);
-  --art-bg:linear-gradient(180deg,#060B18,#0A1636);--art-s:#08112A; --art-ink:#9FEFFF; --art-g1:rgba(34,211,238,.28); --art-g2:rgba(37,99,235,.38); --art-c1:rgba(34,211,238,.28); --art-c2:rgba(59,130,246,.45);
-  --art-text:#FFFFFF; --art-sub:#B6C3DA; --art-note:#7E8CA6; --art-bdr:rgba(255,255,255,.25); --art-btn-bg:rgba(255,255,255,.06); --art-btn-ink:#FFFFFF; --art-btn-bd:rgba(255,255,255,.28); --art-sim:#22D3EE; --art-ecg:#22D3EE; --art-n1:34,211,238; --art-n2:94,234,212;
-  --warn: #F5B14C; --warn-soft: rgba(245,177,76,.12); --edge: #2A3550; --sec-soft: rgba(34,211,238,.16); --hdr: #22D3EE; --hdr-ink: #04222B; color-scheme: dark;
+  --deep: #04070F; --on-deep: #9FB0C8; --pr-soft: rgba(91,198,216,.10); --glass: rgba(7,13,25,.88); --shadow-c: 0,0,0;
+  --lg1:#5EEAD4; --lg2:#5BC6D8; --lg3:#3B82F6; --lgf1:#5BC6D8; --lgf2:#2563EB; --chip-bg:linear-gradient(145deg,#0B1636,#10224F); --chip-bd:rgba(255,255,255,.12); --chip-sh:rgba(91,198,216,.45);
+  --art-bg:linear-gradient(180deg,#060B18,#0A1636);--art-s:#08112A; --art-ink:#93D9E6; --art-g1:rgba(91,198,216,.28); --art-g2:rgba(37,99,235,.38); --art-c1:rgba(91,198,216,.28); --art-c2:rgba(59,130,246,.45);
+  --art-text:#DDE6F3; --art-sub:#B6C3DA; --art-note:#7E8CA6; --art-bdr:rgba(255,255,255,.25); --art-btn-bg:rgba(255,255,255,.06); --art-btn-ink:#DDE6F3; --art-btn-bd:rgba(255,255,255,.28); --art-sim:#5BC6D8; --art-ecg:#5BC6D8; --art-n1:91,198,216; --art-n2:94,234,212;
+  --warn: #F5B14C; --warn-soft: rgba(245,177,76,.12); --edge: #2A3550; --sec-soft: rgba(91,198,216,.16); --hdr: #5BC6D8; --hdr-ink: #04222B; color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #070D19; --surface: #0F172A; --surface2: #162036; --ink: #E6EDF7; --muted: #8A97AD; --line: rgba(255,255,255,.09); --line2: rgba(255,255,255,.09);
-    --pr: #22D3EE; --prt: #22D3EE; --on-pr: #04222B; --sec: #22D3EE; --forest: #22D3EE; --acc-text: #22D3EE;
-    --accent: #22D3EE; --accent-ink: #04222B; --accent-soft: rgba(34,211,238,.10);
+    --bgimg: none;
+    --bg: #0B111C; --surface: #131B2B; --surface2: #1A2438; --ink: #CAD4E4; --muted: #8593A9; --line: rgba(255,255,255,.09); --line2: rgba(255,255,255,.09);
+    --pr: #5BC6D8; --prt: #5BC6D8; --on-pr: #04222B; --sec: #5BC6D8; --forest: #5BC6D8; --acc-text: #5BC6D8;
+    --accent: #5BC6D8; --accent-ink: #04222B; --accent-soft: rgba(91,198,216,.10);
     --good: #10B981; --good-soft: rgba(16,185,129,.14); --bad: #EF4444; --bad-soft: rgba(239,68,68,.14); --ai: #A78BFA; --ai-soft: rgba(167,139,250,.12);
-    --deep: #04070F; --on-deep: #9FB0C8; --pr-soft: rgba(34,211,238,.10); --glass: rgba(7,13,25,.88); --shadow-c: 0,0,0;
-    --lg1:#5EEAD4; --lg2:#22D3EE; --lg3:#3B82F6; --lgf1:#22D3EE; --lgf2:#2563EB; --chip-bg:linear-gradient(145deg,#0B1636,#10224F); --chip-bd:rgba(255,255,255,.12); --chip-sh:rgba(34,211,238,.45);
-  --art-bg:linear-gradient(180deg,#060B18,#0A1636);--art-s:#08112A; --art-ink:#9FEFFF; --art-g1:rgba(34,211,238,.28); --art-g2:rgba(37,99,235,.38); --art-c1:rgba(34,211,238,.28); --art-c2:rgba(59,130,246,.45);
-  --art-text:#FFFFFF; --art-sub:#B6C3DA; --art-note:#7E8CA6; --art-bdr:rgba(255,255,255,.25); --art-btn-bg:rgba(255,255,255,.06); --art-btn-ink:#FFFFFF; --art-btn-bd:rgba(255,255,255,.28); --art-sim:#22D3EE; --art-ecg:#22D3EE; --art-n1:34,211,238; --art-n2:94,234,212;
-  --warn: #F5B14C; --warn-soft: rgba(245,177,76,.12); --edge: #2A3550; --sec-soft: rgba(34,211,238,.16); --hdr: #22D3EE; --hdr-ink: #04222B; color-scheme: dark;
+    --deep: #04070F; --on-deep: #9FB0C8; --pr-soft: rgba(91,198,216,.10); --glass: rgba(7,13,25,.88); --shadow-c: 0,0,0;
+    --lg1:#5EEAD4; --lg2:#5BC6D8; --lg3:#3B82F6; --lgf1:#5BC6D8; --lgf2:#2563EB; --chip-bg:linear-gradient(145deg,#0B1636,#10224F); --chip-bd:rgba(255,255,255,.12); --chip-sh:rgba(91,198,216,.45);
+  --art-bg:linear-gradient(180deg,#060B18,#0A1636);--art-s:#08112A; --art-ink:#93D9E6; --art-g1:rgba(91,198,216,.28); --art-g2:rgba(37,99,235,.38); --art-c1:rgba(91,198,216,.28); --art-c2:rgba(59,130,246,.45);
+  --art-text:#DDE6F3; --art-sub:#B6C3DA; --art-note:#7E8CA6; --art-bdr:rgba(255,255,255,.25); --art-btn-bg:rgba(255,255,255,.06); --art-btn-ink:#DDE6F3; --art-btn-bd:rgba(255,255,255,.28); --art-sim:#5BC6D8; --art-ecg:#5BC6D8; --art-n1:91,198,216; --art-n2:94,234,212;
+  --warn: #F5B14C; --warn-soft: rgba(245,177,76,.12); --edge: #2A3550; --sec-soft: rgba(91,198,216,.16); --hdr: #5BC6D8; --hdr-ink: #04222B; color-scheme: dark;
   }
 }
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); }
+body { background: var(--bg); background-image: var(--bgimg, none); background-attachment: fixed; color: var(--ink); font: 16px/1.55 var(--body); }
 h1, h2, h3 { font-family: var(--disp); line-height: 1.2; margin: 0; text-wrap: balance; }
 h2 { font-size: 1.5rem; } h3 { font-size: 1.05rem; }
 p { margin: 0; }
@@ -990,8 +992,8 @@ em,i,.ai,.serif,.think,.opt.explbtn .ltr{font-style:normal!important}
 /* DvS Creation band */
 .dvsband{--art-n1:30,58,138;--art-n2:37,99,235;--art-ink:#2B4BA8;--art-g1:rgba(37,99,235,.18);--art-g2:rgba(58,138,170,.14);--art-c1:rgba(37,99,235,.26);--art-c2:rgba(30,58,138,.16);--dv-bg:var(--art-bg);--dv-stroke:rgba(30,58,138,.20);--dv-text:#14183F;--dv-sub:#4B5675;--dv-chip:linear-gradient(145deg,#1E3A8A,#2563EB);--dv-card:#FFFFFF;--dv-cardbd:rgba(30,58,138,.18);--dv-acc:#D4783A;
   position:relative;overflow:hidden;min-height:min(78vh,620px);display:grid;place-items:center;background:var(--dv-bg);border-block:1px solid var(--line);isolation:isolate}
-:root[data-theme="dark"] .dvsband{--art-n1:34,211,238;--art-n2:94,234,212;--art-ink:#22D3EE;--art-g1:rgba(34,211,238,.20);--art-g2:rgba(37,99,235,.28);--art-c1:rgba(34,211,238,.30);--art-c2:rgba(37,99,235,.35);--dv-bg:var(--art-bg);--dv-stroke:rgba(255,255,255,.14);--dv-text:#FFFFFF;--dv-sub:#B6C3DA;--dv-card:rgba(255,255,255,.05);--dv-cardbd:rgba(255,255,255,.16);--dv-acc:#22D3EE}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dvsband{--art-n1:34,211,238;--art-n2:94,234,212;--art-ink:#22D3EE;--art-g1:rgba(34,211,238,.20);--art-g2:rgba(37,99,235,.28);--art-c1:rgba(34,211,238,.30);--art-c2:rgba(37,99,235,.35);--dv-bg:var(--art-bg);--dv-stroke:rgba(255,255,255,.14);--dv-text:#FFFFFF;--dv-sub:#B6C3DA;--dv-card:rgba(255,255,255,.05);--dv-cardbd:rgba(255,255,255,.16);--dv-acc:#22D3EE}}
+:root[data-theme="dark"] .dvsband{--art-n1:91,198,216;--art-n2:94,234,212;--art-ink:#5BC6D8;--art-g1:rgba(91,198,216,.20);--art-g2:rgba(37,99,235,.28);--art-c1:rgba(91,198,216,.30);--art-c2:rgba(37,99,235,.35);--dv-bg:var(--art-bg);--dv-stroke:rgba(255,255,255,.14);--dv-text:#DDE6F3;--dv-sub:#B6C3DA;--dv-card:rgba(255,255,255,.05);--dv-cardbd:rgba(255,255,255,.16);--dv-acc:#5BC6D8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dvsband{--art-n1:91,198,216;--art-n2:94,234,212;--art-ink:#5BC6D8;--art-g1:rgba(91,198,216,.20);--art-g2:rgba(37,99,235,.28);--art-c1:rgba(91,198,216,.30);--art-c2:rgba(37,99,235,.35);--dv-bg:var(--art-bg);--dv-stroke:rgba(255,255,255,.14);--dv-text:#DDE6F3;--dv-sub:#B6C3DA;--dv-card:rgba(255,255,255,.05);--dv-cardbd:rgba(255,255,255,.16);--dv-acc:#5BC6D8}}
 .dvsband .hart{z-index:0}
 .dvtype{position:absolute;inset:0;z-index:1;display:grid;place-content:center;gap:0;pointer-events:none;user-select:none;overflow:hidden}
 .dvtype span{display:block;font:700 clamp(5rem,21vw,17rem)/.82 var(--disp);letter-spacing:-.05em;text-align:center;color:transparent;-webkit-text-stroke:1.6px var(--dv-stroke);white-space:nowrap;transform:translateX(var(--tx,0px));transition:transform 300ms ease-out}
@@ -1016,6 +1018,16 @@ em,i,.ai,.serif,.think,.opt.explbtn .ltr{font-style:normal!important}
 .dvgrid a:hover,.dvgrid a:focus-visible{transform:translateY(-3px);border-color:var(--dv-acc);outline:none}
 .dvgrid b{font:600 .98rem var(--disp)}.dvgrid span{font-size:.82rem;color:var(--dv-sub)}.dvgrid em{font:600 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dv-acc);font-style:normal}
 .dvfeat .dvnote{margin:14px 0 0;text-align:center;font-size:.8rem;color:var(--dv-sub)}
+.rstabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--surface2);margin-bottom:14px}
+.rstabs button{font:600 .88rem var(--body);padding:7px 16px;border-radius:999px;border:0;background:none;color:var(--muted);cursor:pointer;transition:background-color .2s,color .2s}
+.rstabs button[aria-selected="true"]{background:var(--pr);color:var(--on-pr,#fff)}
+.rstabs button:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+.rspanel[hidden]{display:none}.rspanel{animation:rsIn .22s ease-out}@keyframes rsIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.rsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 24px;margin-top:12px}
+.rsgrid h3{margin:0 0 6px;font:600 .74rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.rsgrid p{margin:0}
+.rscontact{margin:6px 0 0;font-size:.92rem;overflow-wrap:anywhere}.rscontact a{color:var(--prt)}.rsobj{margin:10px 0 0;max-width:70ch}.rsmut{color:var(--muted);font-size:.88rem;margin-top:6px!important}
+.rsexp{margin-top:14px;max-width:78ch}.rsexp h3{margin:0 0 6px;font:600 .74rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.rslist{margin:0;padding-left:18px;display:grid;gap:8px}
 .abbuild + .dvsband,.abgrid + .dvsband{margin-top:0}
 
 /* theme toggle */
@@ -1331,12 +1343,20 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
     <div class="abbuild card">
       <div class="abav" aria-hidden="true">DS</div>
       <div class="abbody">
+        <div class="rstabs" role="tablist" aria-label="Builder"><button type="button" role="tab" class="rstab" data-rs="0" aria-selected="true">Builder</button><button type="button" role="tab" class="rstab" data-rs="1" aria-selected="false" tabindex="-1">Resume</button></div>
+        <div class="rspanel" data-rsp="0" role="tabpanel">
         <p class="eyebrow">Built by</p>
-        <h2>Digvijay Singh</h2>
-        <p class="abrole">B.Pharm student, Semester V, University Institute of Pharmacy, Pt. Ravishankar Shukla University, Raipur</p>
-        <ul class="abtags"><li>B.Pharm</li><li>Pharmacy training</li><li>Community pharmacy internship</li><li>Software prototype</li></ul>
-        <p class="abmission">Mission: give every pharmacy student a safe place to practise, and give teachers a clear view of where help is needed.</p>
-        <p class="ablinks"><a class="btn" href="https://pharmasimuid17.github.io/" target="_blank" rel="noopener">Website</a><a class="btn" href="#premium">Plans</a></p>
+          <h2>Digvijay Singh</h2>
+          <p class="abrole">B.Pharm student, Semester V, University Institute of Pharmacy, Pt. Ravishankar Shukla University, Raipur</p>
+          <ul class="abtags"><li>B.Pharm</li><li>Pharmacy training</li><li>Community pharmacy internship</li><li>Software prototype</li></ul>
+          <p class="abmission">Mission: give every pharmacy student a safe place to practise, and give teachers a clear view of where help is needed.</p>
+          <p class="ablinks"><a class="btn" href="https://pharmasimuid17.github.io/" target="_blank" rel="noopener">Website</a><a class="btn" href="#premium">Plans</a></p>
+        </div>
+        <div class="rspanel" data-rsp="1" role="tabpanel" hidden>
+          <h2>Digvijay Singh</h2>
+          <p class="rscontact"><a href="mailto:digvijay.uid17@gmail.com">digvijay.uid17@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/digvijay-singhuid65" target="_blank" rel="noopener">linkedin.com/in/digvijay-singhuid65</a></p>
+          <section class="rsexp"><h3>Experience</h3><ul class="rslist"><li><b>Pharmacy intern and dispenser</b>, Dhanvantri Generic Medical Store, Raipur (2025 to 2026). Dispensed prescription and OTC medicines after checking doses and patient details, counselled on use, schedule, storage and side effects, handled billing, inventory and stock records on Marg ERP.</li><li><b>Pharmacy associate (exposure)</b>, Shaily Pharmacy, Raipur. Observed dispensing, inventory and patient interaction in a retail setting.</li></ul></section>
+        </div>
       </div>
     </div>
     <div class="dvsband" data-dvs></div>
@@ -4464,6 +4484,13 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
       '<div><h3>Your timeline</h3>' + (ev.length ? '<ol class="tline">' + tl + '</ol>' : '<p class="muted">Finish a round and it appears here.</p>') + '</div></div>';
     mine.insertBefore(c, mine.firstChild);
   }
+
+  /* Builder / Resume tabs in About (works in the About page and in the landing copy) */
+  (function rsTabs() {
+    const pick = (b, focus) => { const box = b.closest('.abbody'); $$('.rstab', box).forEach(t => { const on = t === b; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; }); $$('.rspanel', box).forEach(p => { p.hidden = p.dataset.rsp !== b.dataset.rs; }); if (focus) b.focus(); };
+    document.addEventListener('click', e => { const b = e.target.closest('.rstab'); if (b) pick(b, false); });
+    document.addEventListener('keydown', e => { const b = e.target.closest && e.target.closest('.rstab'); if (!b || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return; e.preventDefault(); const t = $$('.rstab', b.closest('.abbody')); pick(t[(t.indexOf(b) + 1) % t.length], true); });
+  })();
 
   /* ================= step11: landing tab pager (slide under the strip, swipe left/right) ================= */
   (function landingPager() {
