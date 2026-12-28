@@ -1,8 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PharmaSim AI</title>
-<meta name="claude:search" content="Training app for pharmacy students. Practise reading simulated handwritten prescriptions and calculating doses with instant feedback, track progress with levels, streaks and a skill map, and see a faculty view of class weak spots. Blue, teal and orange with a hexagon mastery map, also known as a pharmacy simulator or dispensing practice platform.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://*.supabase.co; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
+<meta name="description" content="PharmaSim AI: a pharmacy training simulator. Practise prescriptions, dose calculations, error spotting and counselling. Prototype for training only.">
+<meta name="theme-color" content="#2563EB">
+<meta property="og:title" content="PharmaSim AI"><meta property="og:description" content="Practise like a pharmacist before the real counter. Prototype for training only."><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Cpath d='M22 40l18-18a7 7 0 0 1 10 10L32 50a7 7 0 0 1-10-10z' fill='%23fff'/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Cpath d='M22 40l18-18a7 7 0 0 1 10 10L32 50a7 7 0 0 1-10-10z' fill='%23fff'/%3E%3C/svg%3E">
+<style>html,body{margin:0}</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://*.supabase.co; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+</head>
+<body>
+
+
 <script>document.documentElement.className+=" js";try{var t=JSON.parse(localStorage.getItem("pharmasim.theme"));if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,46 +22,46 @@
 <style>
 /* Layout: Mastery Atlas. White top bar, Home is a 70/30 split with a hexagon mastery map; module screens reuse one session flow. */
 :root {
-  --bg: #FCF4F6; --surface: #FFFFFF; --surface2: #F4E8EB; --ink: #1E1B4B; --muted: #5A5878; --line: #E8DCE0; --bgimg: radial-gradient(900px 520px at 6% -6%,rgba(244,190,204,.50),transparent 62%),radial-gradient(800px 560px at 102% 24%,rgba(255,208,220,.42),transparent 62%),radial-gradient(700px 500px at 40% 108%,rgba(232,214,250,.30),transparent 62%);
-  --pr: #2563EB; --sec: #3A8AAA; --hdr: #2563EB; --hdr-ink: #FFFFFF; --forest: #3A8AAA;
-  --accent: #D4783A; --accent-ink: #1E1B4B; --accent-soft: #FBE9DB;
+  --bg: #F6F7FC; --surface: #FFFFFF; --surface2: #EEF0F9; --ink: #1E1B4B; --muted: #5A5878; --line: #E3E6F2; --bgimg: radial-gradient(900px 500px at 8% -5%, rgba(60,79,209,.07), transparent 60%), radial-gradient(800px 500px at 100% 0%, rgba(184,137,43,.05), transparent 60%);
+  --pr: #3C4FD1; --sec: #3A8AAA; --hdr: #3C4FD1; --hdr-ink: #FFFFFF; --forest: #3A8AAA;
+  --accent: #B8892B; --accent-ink: #1B1F4B; --accent-soft: #F6EDD6;
   --good: #1B7F46; --good-soft: #DCF2E4; --bad: #DC2626; --bad-soft: #FDE4E4; --ai: #7C3AED;
   --paper: #FBF8EF; --paper-ink: #1B2A6B; --paper-line: #DCD6C3;
-  --primary: var(--pr); --prt: #2563EB; --acc-text: #B35F08; --deep: #1E1B4B; --on-deep: #C9C7E6;
-  --pr-soft: #E8F0FE; --ai-soft: #F3EDFE; --line2: #D9E2E8; --glass: rgba(252,244,246,.94); --shadow-c: 30,27,75;
+  --primary: var(--pr); --prt: #3C4FD1; --acc-text: #8A6414; --deep: #1B1F4B; --on-deep: #C9C7E6;
+  --pr-soft: #ECEEFC; --ai-soft: #F3EDFE; --line2: #D9E2E8; --glass: rgba(246,247,252,.94); --shadow-c: 30,27,75;
   --lg1:#1E3A8A; --lg2:#2563EB; --lg3:#38BDF8; --lgf1:#2563EB; --lgf2:#1E3A8A; --chip-bg:#FFFFFF; --chip-bd:#C9D6F2; --chip-sh:rgba(30,58,138,.28);
-  --art-bg:linear-gradient(180deg,#FFFFFF 0%,#FCEFF3 52%,#EEF2FD 100%);--art-s:#FBF3F7; --art-ink:#1E3A8A; --art-g1:rgba(37,99,235,.16); --art-g2:rgba(30,58,138,.12); --art-c1:rgba(30,58,138,.20); --art-c2:rgba(37,99,235,.30);
+  --art-bg:linear-gradient(180deg,#FFFFFF 0%,#F3F4FC 52%,#EEF2FD 100%);--art-s:#F6F7FC; --art-ink:#1E3A8A; --art-g1:rgba(37,99,235,.16); --art-g2:rgba(30,58,138,.12); --art-c1:rgba(30,58,138,.20); --art-c2:rgba(37,99,235,.30);
   --art-text:#14183F; --art-sub:#4B5675; --art-note:#6B7694; --art-bdr:rgba(30,58,138,.28); --art-btn-bg:#FFFFFF; --art-btn-ink:#1E1B4B; --art-btn-bd:rgba(30,58,138,.30); --art-sim:#2563EB; --art-ecg:#2563EB; --art-n1:30,58,138; --art-n2:37,99,235;
   --on-pr: #fff; --warn: #B35F08; --warn-soft: #FBE9DB; --t-fast: 160ms; --edge: #B4BFC8; --sec-soft: #CFE3EC;
-  --serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif; --disp: 'Space Grotesk', Arial, sans-serif; --body: 'IBM Plex Sans', Arial, sans-serif; --mono: 'IBM Plex Sans', ui-monospace, monospace;
+  --serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif; --disp: 'Space Grotesk', Arial, sans-serif; --body: 'IBM Plex Sans', Arial, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
   color-scheme: light;
 }
 
 /* dark theme: same tokens, new values. Brand blue stays for fills; --prt is the readable blue for text on dark. */
 :root[data-theme="dark"] {
   --bgimg: none;
-  --bg: #0B111C; --surface: #131B2B; --surface2: #1A2438; --ink: #CAD4E4; --muted: #8593A9; --line: rgba(255,255,255,.09); --line2: rgba(255,255,255,.09);
-  --pr: #5BC6D8; --prt: #5BC6D8; --on-pr: #04222B; --sec: #5BC6D8; --forest: #5BC6D8; --acc-text: #5BC6D8;
-  --accent: #5BC6D8; --accent-ink: #04222B; --accent-soft: rgba(91,198,216,.10);
-  --good: #10B981; --good-soft: rgba(16,185,129,.14); --bad: #EF4444; --bad-soft: rgba(239,68,68,.14); --ai: #A78BFA; --ai-soft: rgba(167,139,250,.12);
-  --deep: #04070F; --on-deep: #9FB0C8; --pr-soft: rgba(91,198,216,.10); --glass: rgba(7,13,25,.88); --shadow-c: 0,0,0;
-  --lg1:#5EEAD4; --lg2:#5BC6D8; --lg3:#3B82F6; --lgf1:#5BC6D8; --lgf2:#2563EB; --chip-bg:linear-gradient(145deg,#0B1636,#10224F); --chip-bd:rgba(255,255,255,.12); --chip-sh:rgba(91,198,216,.45);
-  --art-bg:linear-gradient(180deg,#060B18,#0A1636);--art-s:#08112A; --art-ink:#93D9E6; --art-g1:rgba(91,198,216,.28); --art-g2:rgba(37,99,235,.38); --art-c1:rgba(91,198,216,.28); --art-c2:rgba(59,130,246,.45);
-  --art-text:#DDE6F3; --art-sub:#B6C3DA; --art-note:#7E8CA6; --art-bdr:rgba(255,255,255,.25); --art-btn-bg:rgba(255,255,255,.06); --art-btn-ink:#DDE6F3; --art-btn-bd:rgba(255,255,255,.28); --art-sim:#5BC6D8; --art-ecg:#5BC6D8; --art-n1:91,198,216; --art-n2:94,234,212;
-  --warn: #F5B14C; --warn-soft: rgba(245,177,76,.12); --edge: #2A3550; --sec-soft: rgba(91,198,216,.16); --hdr: #5BC6D8; --hdr-ink: #04222B; color-scheme: dark;
+  --bg: #0D1024; --surface: #151937; --surface2: #1E2347; --ink: #D7DBF0; --muted: #8E94BA; --line: rgba(255,255,255,.09); --line2: rgba(255,255,255,.09);
+  --pr: #9DB4FF; --prt: #9DB4FF; --on-pr: #0B1030; --sec: #9DB4FF; --forest: #9DB4FF; --acc-text: #9DB4FF;
+  --accent: #9DB4FF; --accent-ink: #0B1030; --accent-soft: rgba(157,180,255,.10);
+  --good: #34C58F; --good-soft: rgba(16,185,129,.14); --bad: #EF4444; --bad-soft: rgba(239,68,68,.14); --ai: #A78BFA; --ai-soft: rgba(167,139,250,.12);
+  --deep: #080A1B; --on-deep: #A4ACD6; --pr-soft: rgba(157,180,255,.10); --glass: rgba(13,16,36,.9); --shadow-c: 0,0,0;
+  --lg1:#A5B4FC; --lg2:#9DB4FF; --lg3:#3B82F6; --lgf1:#9DB4FF; --lgf2:#2563EB; --chip-bg:linear-gradient(145deg,#111A45,#1B2766); --chip-bd:rgba(255,255,255,.12); --chip-sh:rgba(157,180,255,.45);
+  --art-bg:linear-gradient(180deg,#0A0D22,#121A44);--art-s:#0D1230; --art-ink:#B9C8FF; --art-g1:rgba(157,180,255,.28); --art-g2:rgba(37,99,235,.38); --art-c1:rgba(157,180,255,.28); --art-c2:rgba(59,130,246,.45);
+  --art-text:#E2E5F7; --art-sub:#B3B9DC; --art-note:#8088B0; --art-bdr:rgba(255,255,255,.25); --art-btn-bg:rgba(255,255,255,.06); --art-btn-ink:#E2E5F7; --art-btn-bd:rgba(255,255,255,.28); --art-sim:#9DB4FF; --art-ecg:#9DB4FF; --art-n1:91,198,216; --art-n2:94,234,212;
+  --warn: #F5B14C; --warn-soft: rgba(245,177,76,.12); --edge: #2C3260; --sec-soft: rgba(157,180,255,.16); --hdr: #9DB4FF; --hdr-ink: #0B1030; color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bgimg: none;
-    --bg: #0B111C; --surface: #131B2B; --surface2: #1A2438; --ink: #CAD4E4; --muted: #8593A9; --line: rgba(255,255,255,.09); --line2: rgba(255,255,255,.09);
-    --pr: #5BC6D8; --prt: #5BC6D8; --on-pr: #04222B; --sec: #5BC6D8; --forest: #5BC6D8; --acc-text: #5BC6D8;
-    --accent: #5BC6D8; --accent-ink: #04222B; --accent-soft: rgba(91,198,216,.10);
-    --good: #10B981; --good-soft: rgba(16,185,129,.14); --bad: #EF4444; --bad-soft: rgba(239,68,68,.14); --ai: #A78BFA; --ai-soft: rgba(167,139,250,.12);
-    --deep: #04070F; --on-deep: #9FB0C8; --pr-soft: rgba(91,198,216,.10); --glass: rgba(7,13,25,.88); --shadow-c: 0,0,0;
-    --lg1:#5EEAD4; --lg2:#5BC6D8; --lg3:#3B82F6; --lgf1:#5BC6D8; --lgf2:#2563EB; --chip-bg:linear-gradient(145deg,#0B1636,#10224F); --chip-bd:rgba(255,255,255,.12); --chip-sh:rgba(91,198,216,.45);
-  --art-bg:linear-gradient(180deg,#060B18,#0A1636);--art-s:#08112A; --art-ink:#93D9E6; --art-g1:rgba(91,198,216,.28); --art-g2:rgba(37,99,235,.38); --art-c1:rgba(91,198,216,.28); --art-c2:rgba(59,130,246,.45);
-  --art-text:#DDE6F3; --art-sub:#B6C3DA; --art-note:#7E8CA6; --art-bdr:rgba(255,255,255,.25); --art-btn-bg:rgba(255,255,255,.06); --art-btn-ink:#DDE6F3; --art-btn-bd:rgba(255,255,255,.28); --art-sim:#5BC6D8; --art-ecg:#5BC6D8; --art-n1:91,198,216; --art-n2:94,234,212;
-  --warn: #F5B14C; --warn-soft: rgba(245,177,76,.12); --edge: #2A3550; --sec-soft: rgba(91,198,216,.16); --hdr: #5BC6D8; --hdr-ink: #04222B; color-scheme: dark;
+    --bg: #0D1024; --surface: #151937; --surface2: #1E2347; --ink: #D7DBF0; --muted: #8E94BA; --line: rgba(255,255,255,.09); --line2: rgba(255,255,255,.09);
+    --pr: #9DB4FF; --prt: #9DB4FF; --on-pr: #0B1030; --sec: #9DB4FF; --forest: #9DB4FF; --acc-text: #9DB4FF;
+    --accent: #9DB4FF; --accent-ink: #0B1030; --accent-soft: rgba(157,180,255,.10);
+    --good: #34C58F; --good-soft: rgba(16,185,129,.14); --bad: #EF4444; --bad-soft: rgba(239,68,68,.14); --ai: #A78BFA; --ai-soft: rgba(167,139,250,.12);
+    --deep: #080A1B; --on-deep: #A4ACD6; --pr-soft: rgba(157,180,255,.10); --glass: rgba(13,16,36,.9); --shadow-c: 0,0,0;
+    --lg1:#A5B4FC; --lg2:#9DB4FF; --lg3:#3B82F6; --lgf1:#9DB4FF; --lgf2:#2563EB; --chip-bg:linear-gradient(145deg,#111A45,#1B2766); --chip-bd:rgba(255,255,255,.12); --chip-sh:rgba(157,180,255,.45);
+  --art-bg:linear-gradient(180deg,#0A0D22,#121A44);--art-s:#0D1230; --art-ink:#B9C8FF; --art-g1:rgba(157,180,255,.28); --art-g2:rgba(37,99,235,.38); --art-c1:rgba(157,180,255,.28); --art-c2:rgba(59,130,246,.45);
+  --art-text:#E2E5F7; --art-sub:#B3B9DC; --art-note:#8088B0; --art-bdr:rgba(255,255,255,.25); --art-btn-bg:rgba(255,255,255,.06); --art-btn-ink:#E2E5F7; --art-btn-bd:rgba(255,255,255,.28); --art-sim:#9DB4FF; --art-ecg:#9DB4FF; --art-n1:91,198,216; --art-n2:94,234,212;
+  --warn: #F5B14C; --warn-soft: rgba(245,177,76,.12); --edge: #2C3260; --sec-soft: rgba(157,180,255,.16); --hdr: #9DB4FF; --hdr-ink: #0B1030; color-scheme: dark;
   }
 }
 * { box-sizing: border-box; }
@@ -876,7 +888,7 @@ em,i,.ai,.serif,.think,.opt.explbtn .ltr{font-style:normal!important}
 .endcard{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:20px;display:grid;gap:12px;align-content:start}
 .endcard h3{font-size:1.15rem}
 .endcard .chatex{max-width:none;padding:0;border:0;background:none;gap:8px}
-.endcta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;padding:22px 24px;border-radius:14px;background:linear-gradient(135deg,#0A1636,#10307A);color:#fff}
+.endcta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;padding:22px 24px;border-radius:14px;background:linear-gradient(135deg,#121A44,#10307A);color:#fff}
 .endcta h2{font-size:clamp(1.2rem,2.2vw,1.6rem)}
 .endcta .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}.endcta .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 @media (max-width:860px){.endgrid{grid-template-columns:1fr}.modgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -950,6 +962,9 @@ em,i,.ai,.serif,.think,.opt.explbtn .ltr{font-style:normal!important}
 .lpager{overflow:visible;touch-action:auto}.ltrack{display:block;transform:none!important;height:auto!important;transition:none}
 .lpanel{display:block;scroll-margin-top:118px}.lpanel.s-hero{min-height:calc(100svh - 118px)}
 .lpanel#labout{border-bottom:1px solid var(--line);background:var(--bg)}
+.rxdx{display:grid;gap:2px;margin:6px 0 2px;padding:6px 8px;border-left:2px solid var(--line);font-size:.86em;color:var(--ink)}
+.abbrkey{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface2);font-size:.86rem}.abbrkey ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:3px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.abbrkey i{color:var(--muted)}
+.glossary{margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.glossary h3{margin:0 0 4px}.glossary dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 18px;margin:12px 0 0}.glossary dl>div{display:flex;gap:10px;align-items:baseline}.glossary dt{flex:none;min-width:44px;font-weight:600;color:var(--prt)}.glossary dd{margin:0;font-size:.88rem}
 /* modes, WIP, hubs, ranks, mentor, mini art */
 .modecards,.hubgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:8px}
 .modecard,.hubcard{position:relative;text-align:left;display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);cursor:pointer;font:400 .94rem/1.45 var(--body);transition:transform .2s,border-color .2s,box-shadow .2s}
@@ -992,8 +1007,8 @@ em,i,.ai,.serif,.think,.opt.explbtn .ltr{font-style:normal!important}
 /* DvS Creation band */
 .dvsband{--art-n1:30,58,138;--art-n2:37,99,235;--art-ink:#2B4BA8;--art-g1:rgba(37,99,235,.18);--art-g2:rgba(58,138,170,.14);--art-c1:rgba(37,99,235,.26);--art-c2:rgba(30,58,138,.16);--dv-bg:var(--art-bg);--dv-stroke:rgba(30,58,138,.20);--dv-text:#14183F;--dv-sub:#4B5675;--dv-chip:linear-gradient(145deg,#1E3A8A,#2563EB);--dv-card:#FFFFFF;--dv-cardbd:rgba(30,58,138,.18);--dv-acc:#D4783A;
   position:relative;overflow:hidden;min-height:min(78vh,620px);display:grid;place-items:center;background:var(--dv-bg);border-block:1px solid var(--line);isolation:isolate}
-:root[data-theme="dark"] .dvsband{--art-n1:91,198,216;--art-n2:94,234,212;--art-ink:#5BC6D8;--art-g1:rgba(91,198,216,.20);--art-g2:rgba(37,99,235,.28);--art-c1:rgba(91,198,216,.30);--art-c2:rgba(37,99,235,.35);--dv-bg:var(--art-bg);--dv-stroke:rgba(255,255,255,.14);--dv-text:#DDE6F3;--dv-sub:#B6C3DA;--dv-card:rgba(255,255,255,.05);--dv-cardbd:rgba(255,255,255,.16);--dv-acc:#5BC6D8}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dvsband{--art-n1:91,198,216;--art-n2:94,234,212;--art-ink:#5BC6D8;--art-g1:rgba(91,198,216,.20);--art-g2:rgba(37,99,235,.28);--art-c1:rgba(91,198,216,.30);--art-c2:rgba(37,99,235,.35);--dv-bg:var(--art-bg);--dv-stroke:rgba(255,255,255,.14);--dv-text:#DDE6F3;--dv-sub:#B6C3DA;--dv-card:rgba(255,255,255,.05);--dv-cardbd:rgba(255,255,255,.16);--dv-acc:#5BC6D8}}
+:root[data-theme="dark"] .dvsband{--art-n1:91,198,216;--art-n2:94,234,212;--art-ink:#9DB4FF;--art-g1:rgba(157,180,255,.20);--art-g2:rgba(37,99,235,.28);--art-c1:rgba(157,180,255,.30);--art-c2:rgba(37,99,235,.35);--dv-bg:var(--art-bg);--dv-stroke:rgba(255,255,255,.14);--dv-text:#E2E5F7;--dv-sub:#B3B9DC;--dv-card:rgba(255,255,255,.05);--dv-cardbd:rgba(255,255,255,.16);--dv-acc:#9DB4FF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dvsband{--art-n1:91,198,216;--art-n2:94,234,212;--art-ink:#9DB4FF;--art-g1:rgba(157,180,255,.20);--art-g2:rgba(37,99,235,.28);--art-c1:rgba(157,180,255,.30);--art-c2:rgba(37,99,235,.35);--dv-bg:var(--art-bg);--dv-stroke:rgba(255,255,255,.14);--dv-text:#E2E5F7;--dv-sub:#B3B9DC;--dv-card:rgba(255,255,255,.05);--dv-cardbd:rgba(255,255,255,.16);--dv-acc:#9DB4FF}}
 .dvsband .hart{z-index:0}
 .dvtype{position:absolute;inset:0;z-index:1;display:grid;place-content:center;gap:0;pointer-events:none;user-select:none;overflow:hidden}
 .dvtype span{display:block;font:700 clamp(5rem,21vw,17rem)/.82 var(--disp);letter-spacing:-.05em;text-align:center;color:transparent;-webkit-text-stroke:1.6px var(--dv-stroke);white-space:nowrap;transform:translateX(var(--tx,0px));transition:transform 300ms ease-out}
@@ -1038,6 +1053,176 @@ em,i,.ai,.serif,.think,.opt.explbtn .ltr{font-style:normal!important}
 :root[data-theme="dark"] .thbtn .i-sun{display:block}:root[data-theme="dark"] .thbtn .i-moon{display:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .thbtn .i-sun{display:block}:root:not([data-theme="light"]) .thbtn .i-moon{display:none}}
 body,.card,header.top,.chsel,.paper{transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease}
+
+/* v53 polish */
+html,body{margin:0}
+.qgrid .paper{position:sticky;top:90px;align-self:start}
+.btn:disabled,.btn[disabled]{opacity:.5;cursor:not-allowed;filter:saturate(.5)}
+kbd.kb{font:500 .68rem var(--mono);padding:1px 6px;margin-left:8px;border:1px solid currentColor;border-radius:5px;opacity:.7}
+#fbcard,.feedback{color:var(--ink)}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);color:var(--ink);padding:8px 14px;z-index:999;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+.nav a:focus:not(:focus-visible),.navl a:focus:not(:focus-visible){outline:none;box-shadow:none}
+body{padding-bottom:70px}
+@media (max-width:640px){.langsw select{width:auto;max-width:92px}}
+
+.topin{position:relative}
+.uchip{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:8px;display:inline-block;width:40px;height:40px;text-decoration:none}
+.uchip .avatar{width:38px;height:38px}
+.uchip .rkmini{position:absolute;right:-7px;bottom:-7px;width:20px;height:20px;display:grid;place-items:center;background:var(--surface);border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.uchip .rkmini svg{width:16px;height:16px}
+header.top .topin{padding-right:68px}
+.uchip[hidden],.uchip .avatar[hidden]{display:none}
+
+.comext{display:grid;gap:26px;margin-top:26px}
+.comprev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:10px}
+.comcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.comcard h3{font:600 .95rem var(--disp);margin:0 0 10px}
+.lbl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lbl li{display:grid;grid-template-columns:18px 22px 1fr auto;gap:8px;align-items:center;font-size:.85rem}
+.lbl small{display:none}
+.lbn{font:600 .75rem var(--mono);color:var(--muted)}
+.ccode{font-size:1.7rem;letter-spacing:.14em;background:var(--surface2);border:1px dashed var(--line);border-radius:10px;padding:10px;text-align:center;margin-bottom:10px}
+.thr{padding:8px 0;border-top:1px solid var(--line);font-size:.85rem}.thr:first-of-type{border-top:0;padding-top:0}.thr p{margin:4px 0 0}
+.cfl{margin:4px 0 6px;padding-left:18px;font-size:.82rem;color:var(--muted)}
+
+/* v53 calm UI: smaller, decent type, hairline glass cards */
+body{font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h2{font-size:1.3rem;font-weight:600}h3{font-size:.98rem;font-weight:600}
+.pagehead h1{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:600;letter-spacing:-.02em}
+.pagehead .lead{font-size:.98rem}
+.lhero h1{font-size:clamp(2.2rem,5.6vw,4rem);font-weight:600}
+.herolead{font-size:clamp(.98rem,1.6vw,1.12rem)}
+.lh2{font-size:clamp(1.5rem,3.2vw,2.3rem);font-weight:600}
+.splitl h1{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:600}
+.ctaband h2{font-size:clamp(1.6rem,4vw,2.6rem)}
+.chip{font-size:.74rem;padding:3px 9px;font-weight:600}
+.chips button{font-size:.88rem;height:38px}
+.btn{font-size:.9rem;font-weight:550}
+.modecard,.hubcard,.comcard,.card{border-radius:14px;border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(8px)}
+.modecard b,.hubcard b{font-size:1.05rem;font-weight:600}
+.hubcard>span:not(.mcic):not(.wiptag){font-size:.86rem}
+.wiptag{font-size:.64rem;padding:2px 8px}
+header.top nav a{font-size:.88rem}
+.mono{font-feature-settings:"tnum"}
+@media (max-width:640px){
+  header.top .navl{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  header.top nav{display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;scrollbar-width:none}
+  header.top nav a{white-space:nowrap;padding:10px 10px}
+  header.top .stat{flex-wrap:nowrap;overflow-x:auto;max-width:100%}
+}
+@media (max-width:640px){table.cmp,.cmp table{display:block}.cmp tr{display:block;margin-bottom:10px;border:1px solid var(--line);border-radius:10px;padding:6px 10px}.cmp td,.cmp th{display:block;border:0;padding:3px 0}}
+
+/* v54 royal calm: smaller type, more air */
+body{font-size:14px;line-height:1.7}
+h2{font-size:1.15rem}h3{font-size:.92rem}
+.pagehead h1{font-size:clamp(1.45rem,2.8vw,1.9rem)}
+.pagehead .lead{font-size:.92rem;max-width:62ch}
+.pagehead{margin-bottom:28px}
+.lhero h1{font-size:clamp(2rem,4.6vw,3.2rem)}
+.herolead{font-size:clamp(.92rem,1.4vw,1.02rem)}
+.lh2{font-size:clamp(1.35rem,2.6vw,1.9rem)}
+.splitl h1{font-size:clamp(1.7rem,3vw,2.2rem)}
+.btn{font-size:.84rem;padding:10px 18px}
+.chip{font-size:.7rem}
+.lab{font-size:.68rem}
+header.top nav a{font-size:.82rem;padding-inline:12px}
+.modecard,.hubcard,.comcard,.card{padding:26px;gap:12px}
+.modecard b,.hubcard b{font-size:.98rem}
+.modecard>span,.hubcard>span{font-size:.82rem}
+.hubgrid,.modecards,.comprev{gap:20px}
+.comext{gap:36px}
+main section,section[aria-label]{--sp:1}
+.wrap{padding-inline:max(24px,env(safe-area-inset-left,0px))}
+.card+.card,.card+.grid{margin-top:20px}
+.opt{padding:14px 18px;font-size:.9rem}
+.mono{font-size:.8rem}
+input,select,textarea{font-size:.88rem}
+.btn.primary{box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 6px 16px -8px rgba(60,79,209,.6)}
+.card,.modecard,.hubcard,.comcard{border-color:var(--line);box-shadow:0 1px 2px rgba(27,31,75,.04)}
+
+html{font-size:14.5px}body{font-size:1rem}
+.mcard p{font-size:.9rem}
+.mcic{width:46px;height:46px;border-radius:13px}
+
+/* v55 policy, profile tabs, thanks, footer */
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.84rem;line-height:1.5;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+.chk input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--pr)}
+.chk a,#polnote a{color:var(--prt);text-decoration:underline}
+.polmodal{position:fixed;inset:0;z-index:1000;background:rgba(10,12,30,.6);display:grid;place-items:center;padding:16px}
+.polbox{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;max-width:820px;width:100%;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.polhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.poltabs{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--surface2)}
+.poltabs button{font:600 .84rem var(--body);padding:7px 14px;border-radius:999px;border:0;background:none;color:var(--muted);cursor:pointer}
+.poltabs button[aria-selected="true"]{background:var(--pr);color:var(--on-pr,#fff)}
+.polx{font-size:1.6rem;line-height:1;background:none;border:0;color:var(--muted);cursor:pointer;padding:4px 10px}
+.polbody{overflow:auto;padding:20px 24px;line-height:1.75;font-size:.95rem}
+.polbody h2{font-size:1.2rem;margin-bottom:6px}.polbody h3{font-size:1rem;margin:22px 0 6px}
+.polbody p{margin:0 0 10px}
+.poltoc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+.poltoc a{font-size:.74rem;padding:3px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted);text-decoration:none}
+.poltoc a:hover{color:var(--prt);border-color:var(--pr)}
+.polfoot{display:flex;justify-content:flex-end;gap:10px;padding:12px 16px;border-top:1px solid var(--line)}
+.ptabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--surface2);margin:6px 0 20px;flex-wrap:wrap}
+.ptabs button{font:600 .86rem var(--body);padding:8px 16px;border-radius:999px;border:0;background:none;color:var(--muted);cursor:pointer}
+.ptabs button[aria-selected="true"]{background:var(--pr);color:var(--on-pr,#fff)}
+.ppanel{display:grid;gap:20px}
+form.wide{display:grid;gap:14px}
+.detgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.deepdel{margin-top:30px;border:1px dashed var(--line);border-radius:12px;padding:10px 16px}
+.deepdel>summary{cursor:pointer;color:var(--muted);font-size:.85rem}
+.deepdel .dangercard{margin-top:14px}
+.dvthanks{position:relative;z-index:3;width:100%;box-sizing:border-box;margin:26px auto 0;padding:22px 24px 6px;border-top:1px solid var(--dv-stroke,rgba(255,255,255,.2));text-align:left}
+.dvthanks h3{font:600 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dv-acc,var(--prt));margin:0 0 14px;text-align:center}
+.dvthanks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px 22px}
+.dvthanks li{display:grid;gap:3px;font-size:.82rem;line-height:1.55;color:var(--dv-sub,var(--muted))}
+.dvthanks b{font:600 .95rem var(--disp);color:var(--dv-text,var(--ink))}
+.dvthanks em{font-style:normal;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dv-acc,var(--prt))}
+.fgrid a.brand,.fbrand a.brand{display:inline-flex;align-items:center;gap:12px;margin-bottom:12px;padding:0}
+.fgrid a.brand b{font-size:1.15rem}
+.ppanel[hidden]{display:none}
+.dvthanks{background:var(--art-s,rgba(8,12,40,.9));background:color-mix(in srgb,var(--art-s,#0D1230) 88%,transparent);backdrop-filter:blur(6px);border:1px solid var(--dv-cardbd,rgba(255,255,255,.16));border-radius:16px;margin:30px auto 20px;max-width:1040px;width:calc(100% - 32px);padding:22px 24px 20px}
+.dvthanks li{align-content:start;grid-auto-rows:min-content}
+
+/* v57 navy, pink, orange: page palettes, gradient borders, 3D cards */
+:root{--b1:#2F3FB8;--b2:#E27A9F;--b3:#EE9442;--tint:#F3EEFA;--wash1:rgba(47,63,184,.10);--wash2:rgba(226,122,159,.12);--wash3:rgba(238,148,66,.08);--surface:#FFFCFE}
+body[data-r="home"],body[data-r="modes"]{--tint:#FBEAF1;--wash1:rgba(226,122,159,.16);--wash2:rgba(47,63,184,.10);--wash3:rgba(238,148,66,.10)}
+body[data-r="train"],body[data-r="rx"],body[data-r="calc"],body[data-r="errors"],body[data-r="cases"],body[data-r="counter"],body[data-r="billing"]{--tint:#FDEFE1;--wash1:rgba(238,148,66,.17);--wash2:rgba(226,122,159,.10);--wash3:rgba(47,63,184,.08)}
+body[data-r="exams"],body[data-r="prep"]{--tint:#E9ECFB;--wash1:rgba(47,63,184,.16);--wash2:rgba(226,122,159,.08);--wash3:rgba(238,148,66,.07)}
+body[data-r="revise"]{--tint:#FBE6EE;--wash1:rgba(226,122,159,.18);--wash2:rgba(47,63,184,.08);--wash3:rgba(238,148,66,.07)}
+body[data-r="progress"]{--tint:#FDEBDD;--wash1:rgba(238,148,66,.15);--wash2:rgba(47,63,184,.10);--wash3:rgba(226,122,159,.12)}
+body[data-r="learn"]{--tint:#E6EAFA;--wash1:rgba(47,63,184,.17);--wash2:rgba(226,122,159,.09);--wash3:rgba(238,148,66,.06)}
+body[data-r="community"]{--tint:#FAE8F1;--wash1:rgba(226,122,159,.17);--wash2:rgba(47,63,184,.11);--wash3:rgba(238,148,66,.08)}
+body[data-r="premium"]{--tint:#FDEEDC;--wash1:rgba(238,148,66,.18);--wash2:rgba(47,63,184,.10);--wash3:rgba(226,122,159,.08)}
+body[data-r="profile"],body[data-r="faculty"],body[data-r="about"]{--tint:#EFEAF9;--wash1:rgba(47,63,184,.13);--wash2:rgba(226,122,159,.12);--wash3:rgba(238,148,66,.10)}
+body{--bgimg:radial-gradient(1000px 560px at 6% -6%,var(--wash1),transparent 62%),radial-gradient(900px 560px at 100% 4%,var(--wash2),transparent 60%),radial-gradient(900px 600px at 50% 112%,var(--wash3),transparent 60%)}
+header.top{background:linear-gradient(100deg,#FFF 0%,#FDF2F6 55%,#FFF3E8 100%);border-bottom:1px solid transparent;border-image:linear-gradient(90deg,var(--b1),var(--b2),var(--b3)) 1}
+.card,.modecard,.hubcard,.comcard,.mcard,.kpis div,.modc,.subc,.plan{border:1.5px solid transparent;background:linear-gradient(155deg,var(--surface),var(--tint)) padding-box,linear-gradient(135deg,var(--b1),var(--b2) 55%,var(--b3)) border-box;box-shadow:0 1px 2px rgba(27,31,75,.05),0 10px 24px -14px rgba(27,31,75,.28)}
+.card,.modecard,.hubcard,.comcard,.mcard,.kpis div,.modc,.subc,.plan{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+.tilt{will-change:transform}
+.tilt:hover{box-shadow:0 2px 4px rgba(27,31,75,.06),0 26px 40px -18px rgba(27,31,75,.38)}
+@keyframes rise3d{from{opacity:0;transform:perspective(900px) translateY(18px) rotateX(10deg)}to{opacity:1;transform:perspective(900px) translateY(0) rotateX(0)}}
+body.rise main section:not([hidden]) .card,body.rise main section:not([hidden]) .modecard,body.rise main section:not([hidden]) .hubcard,body.rise main section:not([hidden]) .comcard,body.rise main section:not([hidden]) .kpis div,body.rise main section:not([hidden]) .modc{animation:rise3d .6s cubic-bezier(.2,.7,.2,1) both}
+body.rise main section:not([hidden]) .card:nth-child(2),body.rise main section:not([hidden]) .hubcard:nth-child(2),body.rise main section:not([hidden]) .modecard:nth-child(2){animation-delay:.07s}
+body.rise main section:not([hidden]) .card:nth-child(3),body.rise main section:not([hidden]) .hubcard:nth-child(3),body.rise main section:not([hidden]) .modecard:nth-child(3){animation-delay:.14s}
+body.rise main section:not([hidden]) .hubcard:nth-child(n+4){animation-delay:.2s}
+:root[data-theme="dark"]{--b1:#6F83FF;--b2:#E58AAE;--b3:#F0A258;--tint:#1E2347}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:#6F83FF;--b2:#E58AAE;--b3:#F0A258;--tint:#1E2347}}
+:root[data-theme="dark"] body{--bgimg:radial-gradient(900px 520px at 6% -6%,rgba(111,131,255,.14),transparent 62%),radial-gradient(800px 520px at 100% 4%,rgba(229,138,174,.08),transparent 60%)}
+:root[data-theme="dark"] header.top{background:linear-gradient(100deg,#11163A,#1A1F45)}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .modecard,:root[data-theme="dark"] .hubcard,:root[data-theme="dark"] .comcard,:root[data-theme="dark"] .mcard,:root[data-theme="dark"] .kpis div{background:linear-gradient(155deg,var(--surface),var(--tint)) padding-box,linear-gradient(135deg,var(--b1),var(--b2) 55%,var(--b3)) border-box;box-shadow:0 12px 28px -16px rgba(0,0,0,.7)}
+.two:has(.tline){align-items:stretch}
+.two:has(.tline)>div:last-child{display:flex;flex-direction:column}
+.two:has(.tline) .tline{flex:1 1 0;min-height:300px;max-height:none;overflow:auto}
+@media (prefers-reduced-motion:reduce){body.rise main section .card,body.rise main section .modecard,body.rise main section .hubcard{animation:none!important}.tilt{transform:none!important}}
+
+/* v57b dark fix: body-level page tokens must not leak light tints into dark */
+:root[data-theme="dark"] body,:root[data-theme="dark"] body[data-r]{--tint:#1B2150;--wash1:rgba(111,131,255,.16);--wash2:rgba(229,138,174,.08);--wash3:rgba(240,162,88,.05);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body,:root:not([data-theme="light"]) body[data-r]{--tint:#1B2150;--wash1:rgba(111,131,255,.16);--wash2:rgba(229,138,174,.08);--wash3:rgba(240,162,88,.05);}
+:root:not([data-theme="light"]) header.top{background:linear-gradient(100deg,#11163A,#1A1F45)}
+:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .modecard,:root:not([data-theme="light"]) .hubcard,:root:not([data-theme="light"]) .comcard,:root:not([data-theme="light"]) .mcard,:root:not([data-theme="light"]) .kpis div{box-shadow:0 12px 28px -16px rgba(0,0,0,.7)}}
+:root[data-theme="dark"] .modecard>span,:root[data-theme="dark"] .hubcard>span,:root[data-theme="dark"] .mcard p{color:var(--muted)}
+.thr{border:0;border-top:1px solid var(--line);background:none;box-shadow:none;padding:10px 0}.thr:first-of-type{border-top:0}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lg1)"/><stop offset=".5" style="stop-color:var(--lg2)"/><stop offset="1" style="stop-color:var(--lg3)"/></linearGradient>
@@ -1097,7 +1282,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
       <h1 class="hname">Pharma<i class="sim">Sim</i></h1>
       <p class="htag">Practise the counter before you stand at it.</p>
       <div class="herocta"><button type="button" class="btn primary big" id="wguest">Try the live demo</button><a class="btn big" href="#register">Create your account</a></div>
-      <p class="heronote">No sign-up needed. Prototype for training only.</p>
+      <p class="heronote">Try the demo with no sign-up. Prototype for training only.</p>
     </div>
     <button type="button" class="hscroll" data-scroll="ltry" aria-label="Scroll to the next section"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   </section>
@@ -1166,7 +1351,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
           <div class="fb2"><span>Counter safety</span><i style="--w:55%"></i><b class="num">55</b></div>
           <small>Sample class data. Not real results.</small>
         </div>
-        <a class="btn" href="#register">Register as faculty</a>
+        <a class="btn" href="#register" data-reg-role="faculty">Register as faculty</a>
       </div>
     </div>
     <div class="endcta"><h2>Ready to practise?</h2><div class="herocta"><a class="btn primary big" href="#register">Create your account</a><a class="btn big" href="#login">Log in</a></div></div>
@@ -1198,17 +1383,19 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
         </div>
         <small>For training only. Not for use with real patients.</small>
       </div>
-      <form class="splitr" id="loginform" autocomplete="off" novalidate>
+      <form class="splitr" id="loginform" autocomplete="on" novalidate>
         <a class="link" href="#welcome" style="justify-self:start">&larr; Back to home</a>
         <div class="tabs" role="tablist" aria-label="Account"><button type="button" role="tab" data-mode="login" id="tabLogin">Log in</button><button type="button" role="tab" data-mode="register" id="tabReg">Register</button></div>
         <div><h2 id="ltitle" style="font-size:2rem">Welcome back</h2><p class="muted" id="lsub" style="margin-top:4px"></p></div>
         <ol class="lsteps" id="lsteps" hidden aria-label="Progress"><li>Details</li><li>Verify</li><li>Password</li></ol>
         <div class="seg" role="group" aria-label="Account type" id="roleseg"><button type="button" data-role="student" aria-pressed="true">student</button><button type="button" data-role="faculty" aria-pressed="false">faculty</button></div>
-        <div class="field" id="namewrap"><label for="lname">Full name</label><input id="lname" type="text" maxlength="24" placeholder="UIOP PtRSU" autocomplete="off"></div>
+        <div class="field" id="namewrap"><label for="lname">Full name</label><input id="lname" type="text" maxlength="24" placeholder="Asha Verma" autocomplete="name"></div>
         <div class="seg" id="methodseg" role="group" aria-label="Use"><button type="button" data-method="email" aria-pressed="true">Email</button><button type="button" data-method="mobile" aria-pressed="false">Mobile number</button></div>
         <div class="field" id="phonewrap" hidden><label for="lphone">Mobile number</label><input id="lphone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="off"><small>Indian numbers only for now (+91).</small></div>
-        <div class="field" id="emailwrap"><label for="lemail">Email</label><input id="lemail" type="email" placeholder="name@example.com" autocomplete="off"></div>
-        <div class="field" id="lpwwrap"><label for="lpw">Password</label><div class="pwbox"><input id="lpw" type="password" placeholder="Your password" autocomplete="off"><button type="button" class="pwshow" data-for="lpw">Show</button></div><button type="button" class="link" id="forgot" style="justify-self:start">Forgot password?</button></div>
+        <div class="field" id="emailwrap"><label for="lemail">Email</label><input id="lemail" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+        <div class="field" id="lpwwrap"><label for="lpw">Password</label><div class="pwbox"><input id="lpw" type="password" placeholder="Your password" autocomplete="current-password"><button type="button" class="pwshow" data-for="lpw">Show</button></div><button type="button" class="link" id="forgot" style="justify-self:start">Forgot password?</button></div>
+        <label class="chk" id="polwrap" hidden><input type="checkbox" id="lpol"> <span>I have read and agree to the <a href="#" data-policy="accept">User Policy</a> (English, हिन्दी, Hinglish) and I consent to my details being stored and accessed by the Developer as described in it.</span></label>
+        <p class="mut" id="polnote" hidden style="font-size:.82rem">By logging in you accept the <a href="#" data-policy="read">User Policy</a>.</p>
         <div class="field" id="otpwrap" hidden><label for="lotp">Verification code</label><input id="lotp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="6-digit code"><small id="otpinfo"></small><div class="otprow"><button type="button" class="link" id="otpresend">Resend code</button><button type="button" class="link" id="otpchange">Change email</button></div></div>
         <div id="pwwrap" hidden style="display:grid;gap:16px"><div class="field"><label for="lnew">Password</label><div class="pwbox"><input id="lnew" type="password" placeholder="Create a password" autocomplete="new-password"><button type="button" class="pwshow" data-for="lnew">Show</button></div><div class="pwmeter" id="pwmeter" data-s="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div><small id="pwhint">At least 8 characters with a letter and a number.</small></div><div class="field"><label for="lnew2">Confirm password</label><div class="pwbox"><input id="lnew2" type="password" placeholder="Type it again" autocomplete="new-password"><button type="button" class="pwshow" data-for="lnew2">Show</button></div></div></div>
         <p class="warn" id="lmsg" role="alert" hidden></p>
@@ -1343,19 +1530,15 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
     <div class="abbuild card">
       <div class="abav" aria-hidden="true">DS</div>
       <div class="abbody">
-        <div class="rstabs" role="tablist" aria-label="Builder"><button type="button" role="tab" class="rstab" data-rs="0" aria-selected="true">Builder</button><button type="button" role="tab" class="rstab" data-rs="1" aria-selected="false" tabindex="-1">Resume</button></div>
-        <div class="rspanel" data-rsp="0" role="tabpanel">
+        <div class="rspanel" data-rsp="0">
         <p class="eyebrow">Built by</p>
           <h2>Digvijay Singh</h2>
           <p class="abrole">B.Pharm student, Semester V, University Institute of Pharmacy, Pt. Ravishankar Shukla University, Raipur</p>
           <ul class="abtags"><li>B.Pharm</li><li>Pharmacy training</li><li>Community pharmacy internship</li><li>Software prototype</li></ul>
           <p class="abmission">Mission: give every pharmacy student a safe place to practise, and give teachers a clear view of where help is needed.</p>
-          <p class="ablinks"><a class="btn" href="https://pharmasimuid17.github.io/" target="_blank" rel="noopener">Website</a><a class="btn" href="#premium">Plans</a></p>
-        </div>
-        <div class="rspanel" data-rsp="1" role="tabpanel" hidden>
-          <h2>Digvijay Singh</h2>
           <p class="rscontact"><a href="mailto:digvijay.uid17@gmail.com">digvijay.uid17@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/digvijay-singhuid65" target="_blank" rel="noopener">linkedin.com/in/digvijay-singhuid65</a></p>
-          <section class="rsexp"><h3>Experience</h3><ul class="rslist"><li><b>Pharmacy intern and dispenser</b>, Dhanvantri Generic Medical Store, Raipur (2025 to 2026). Dispensed prescription and OTC medicines after checking doses and patient details, counselled on use, schedule, storage and side effects, handled billing, inventory and stock records on Marg ERP.</li><li><b>Pharmacy associate (exposure)</b>, Shaily Pharmacy, Raipur. Observed dispensing, inventory and patient interaction in a retail setting.</li></ul></section>
+          <section class="rsexp"><h3>Experience</h3><ul class="rslist"><li><b>28-day observership programme</b>, AIIMS Raipur. Clinical exposure to hospital pharmacy and patient care workflows, a strong plus point for this project's focus on real prescriptions and counselling.</li><li><b>Pharmacy intern and dispenser</b>, Dhanvantri Generic Medical Store, Raipur (2025 to 2026). Dispensed prescription and OTC medicines after checking doses and patient details, counselled on use, schedule, storage and side effects, handled billing, inventory and stock records on Marg ERP.</li><li><b>Pharmacy associate (exposure)</b>, Shaily Pharmacy, Raipur. Observed dispensing, inventory and patient interaction in a retail setting.</li></ul></section>
+          <p class="ablinks"><a class="btn" href="#premium">Plans</a></p>
         </div>
       </div>
     </div>
@@ -1512,11 +1695,12 @@ function genRx(level, cls) {
   const strNum = d.str.replace(/ (mg|mcg)$/, '');
   const word = d.form === 'Tab' ? 'tablet' : 'capsule';
   const txt = k => adv ? FREQ[k].dotsText : FREQ[k].text;
+  const wordP = d.form === 'Tab' ? 'tablet' : 'capsule';
   const opt = (str, k, meal, dd) =>
-    d.g + ' ' + str + ' — ' + txt(k) + (meal ? ', ' + MEAL[meal] : '') + ', for ' + dd + ' days';
+    d.g + ' ' + str + ' — ' + txt(k) + (meal ? ', ' + MEAL[meal] : '') + ', for ' + dd + ' days' + (adv ? ' (total ' + (FREQ[k].perDay * dd) + ' ' + wordP + 's)' : '');
 
   const correct = { text: opt(d.str, fk, d.meal, days), tag: null };
-  const attrs = R.shuffle(['freq', 'meal', 'days', 'str']).slice(0, 3);
+  const attrs = R.shuffle(['freq', 'meal', 'days', 'str']).slice(0, adv ? 4 : 3);
   const near = level !== 'beginner';
   const ORD = ['OD', 'BD', 'TDS', 'QID'];
   const wrong = attrs.map(a => {
@@ -1586,7 +1770,7 @@ function genRx(level, cls) {
   return {
     kind: 'rx', level, cls: d.cls || null, drug: d.g, key: d.g + fk + days, lines, options,
     correct: options.indexOf(correct), steps,
-    limit: adv ? 45 : level === 'intermediate' ? 90 : null, title: 'Read the prescription'
+    limit: adv ? 40 : level === 'intermediate' ? 90 : null, title: 'Read the prescription'
   };
 }
 
@@ -1730,8 +1914,10 @@ const CALC = {
   crcl(level, cls) {
     const age = R.int(55, 85);
     const wt = R.int(50, 90);
+    const adv = level === 'advanced';
     const scr = R.int(8, 24) / 10;
     const female = Math.random() < 0.5;
+    const lb = adv && Math.random() < 0.5, umol = adv && !lb;
     const raw = ((140 - age) * wt) / (72 * scr) * (female ? 0.85 : 1);
     const ans = r1(raw);
     const band = ans >= 60 ? '60 or above: usual dose' : ans >= 30 ? '30 to 59: consider dose reduction' : ans >= 15 ? '15 to 29: reduce dose or extend interval' : 'below 15: specialist review';
@@ -1739,15 +1925,33 @@ const CALC = {
     return {
       kind: 'calc', level, cls: rd ? rd.cls : null, tag: 'Renal CrCl', key: 'crcl' + age + wt + scr + female + (rd ? rd.g : ''),
       title: rd ? 'Kidney function before ' + rd.g : 'Kidney function before dosing',
-      facts: [['Patient', age + ' years, ' + (female ? 'female' : 'male')], ['Weight', wt + ' kg'], ['Serum creatinine', scr.toFixed(1) + ' mg/dL']],
+      facts: [['Patient', age + ' years, ' + (female ? 'female' : 'male')], ['Weight', lb ? Math.round(wt * 2.2046) + ' lb (use the kg value for the formula)' : wt + ' kg'], ['Serum creatinine', umol ? Math.round(scr * 88.4) + ' \u00b5mol/L (convert to mg/dL: divide by 88.4)' : scr.toFixed(1) + ' mg/dL']],
       prompt: 'Estimate creatinine clearance (Cockcroft-Gault).', unit: 'mL/min', answer: ans, tol: 1,
       hint: 'Cockcroft-Gault: ((140 − age) × weight) ÷ (72 × serum creatinine). Multiply by 0.85 for females.',
       steps: [
+        lb ? 'Convert lb to kg: ' + Math.round(wt * 2.2046) + ' \u00f7 2.2046 = about ' + wt + ' kg' : umol ? 'Convert \u00b5mol/L to mg/dL: ' + Math.round(scr * 88.4) + ' \u00f7 88.4 = about ' + scr.toFixed(1) + ' mg/dL' : 'Units are already kg and mg/dL',
         '(140 − ' + age + ') × ' + wt + ' = ' + ((140 - age) * wt),
         '72 × ' + scr.toFixed(1) + ' = ' + n2(72 * scr),
         ((140 - age) * wt) + ' ÷ ' + n2(72 * scr) + ' = ' + n2(((140 - age) * wt) / (72 * scr)),
         female ? 'Female, so × 0.85 = ' + n2(ans) + ' mL/min' : 'Male, no correction = ' + n2(ans) + ' mL/min',
         'Simplified demo band: ' + band
+      ]
+    };
+  },
+  infusion(level) {
+    const kg = R.int(50, 95), dose = R.pick([2, 3, 5, 8, 10]), mg = R.pick([50, 100, 200]), vol = R.pick([250, 500]);
+    const conc = mg * 1000 / vol, mcgmin = dose * kg, ans = Math.round(mcgmin * 60 / conc * 10) / 10;
+    return {
+      kind: 'calc', level, tag: 'Infusion rate', key: 'inf' + kg + dose + mg + vol,
+      title: 'Set the infusion pump',
+      facts: [['Patient weight', kg + ' kg'], ['Ordered dose', dose + ' \u00b5g/kg/min'], ['Bag', mg + ' mg in ' + vol + ' mL']],
+      prompt: 'At what rate (mL/hour) do you set the pump?', unit: 'mL/hr', answer: ans, tol: 0.3,
+      hint: 'Dose per minute = \u00b5g/kg/min \u00d7 kg. Concentration in \u00b5g/mL = mg \u00d7 1000 \u00f7 mL. Then mL/min \u00d7 60.',
+      steps: [
+        'Dose per minute = ' + dose + ' \u00d7 ' + kg + ' = ' + mcgmin + ' \u00b5g/min',
+        'Concentration = ' + mg + ' mg \u00d7 1000 \u00f7 ' + vol + ' mL = ' + n2(conc) + ' \u00b5g/mL',
+        'mL/min = ' + mcgmin + ' \u00f7 ' + n2(conc) + ' = ' + n2(mcgmin / conc),
+        'mL/hr = ' + n2(mcgmin / conc) + ' \u00d7 60 = ' + n2(ans) + ' mL/hr'
       ]
     };
   },
@@ -1775,7 +1979,7 @@ function genCalc(level, cls) {
   const htn = cls && cls !== 'general';
   const pool = htn
     ? { beginner: ['tabs', 'strips', 'mgday'], intermediate: ['mgday', 'strips', 'tabs'], advanced: ['crcl', 'strips', 'mgday'] }[level]
-    : { beginner: ['tabs', 'syrup'], intermediate: ['mgkg', 'young', 'daily'], advanced: ['crcl', 'iv', 'mgkg'] }[level];
+    : { beginner: ['tabs', 'syrup'], intermediate: ['mgkg', 'young', 'daily'], advanced: ['crcl', 'infusion', 'mgkg'] }[level];
   const q = CALC[R.pick(pool)](level, cls);
   q.limit = level === 'advanced' ? 90 : null;
   return q;
@@ -2634,7 +2838,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     const h = $('#home'); const old = $('#trialstrip'); if (old) old.remove();
     if (!isGuest() || !h) return;
     const d = document.createElement('div'); d.id = 'trialstrip'; d.className = 'trialstrip';
-    d.innerHTML = '<span><b>Trial mode.</b> ' + trialLeft() + ' of ' + TRIAL_MAX + ' questions left. The mock exam needs an account. <a href="#premium" class="link">See Premium</a></span><a class="btn primary" href="#register">Register</a>';
+    d.innerHTML = '<span><b>Trial mode.</b> ' + trialLeft() + ' of ' + TRIAL_MAX + ' questions left. Register to unlock the mock exam. <a href="#premium" class="link">See Premium</a></span><a class="btn primary" href="#register">Register</a>';
     h.insertBefore(d, h.firstChild);
   }
   function trialNote() { const e = $('#startnote'); if (e) e.textContent = isGuest() ? 'Trial: ' + trialLeft() + ' of ' + TRIAL_MAX + ' questions left' : '5 cases per round'; }
@@ -2661,7 +2865,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     const tm = /^topic-([a-z]+)$/.exec(h);
     const cls = tm ? CLASSES.filter(c => c.id === tm[1])[0] : null;
     if (h === 'tutor') { history_replaceHome(); return; }
-    if (!ROUTES[h] && !cls && !/^learn-[a-z]+$/.test(h)) h = p ? 'home' : 'welcome';
+    if (!ROUTES[h] && !cls && !/^learn-[a-z]+$/.test(h)) { const bad = h; location.replace(p ? '#home' : '#welcome'); setTimeout(() => wip('Page not found', 'There is no page called "' + bad.slice(0, 40) + '". You are back on the ' + (p ? 'home' : 'start') + ' page.'), 50); return; }
     const open = h === 'welcome' || h === 'login' || h === 'register';
     if (!p && !open && h !== 'about') { location.replace('#welcome'); return; }
     if (p && (h === 'login' || h === 'register')) { location.replace('#home'); return; }
@@ -2669,6 +2873,8 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     if (h === 'login' || h === 'register') { L.mode = h; L.step = 1; L.token = ''; if (typeof OT !== 'undefined') { OT.stage = false; clearInterval(OT.timer); } }
     const lm = /^learn-([a-z]+)$/.exec(h);
     const panel = lm ? 'learn' : cls ? 'soon' : ROUTES[h];
+    document.body.setAttribute('data-r', lm ? 'learn' : cls ? 'learn' : h);
+    document.body.classList.remove('rise'); void document.body.offsetWidth; document.body.classList.add('rise');
     if (S.active && h !== S.module && !lm && h !== 'learn') abandon();
     PANELS.forEach(id => { $('#' + id).hidden = id !== panel; });
     document.body.classList.toggle('bare', open || h === 'onboarding' || (h === 'about' && !p));
@@ -2682,7 +2888,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     else if (h === 'prep') renderPrep();
     else if (h === 'learn' || lm) renderLearn(lm ? lm[1] : null);
     else if (h === 'exams') renderExams();
-    else if (h === 'profile') renderProfile();
+    else if (h === 'profile') { renderProfile(); profileTabs(); }
     else if (h === 'login' || h === 'register') renderLogin();
     else if (h === 'onboarding') renderOnboarding();
     else if (h === 'home') { renderHome(); assignBanner(); prepStrip(); trialStrip(); }
@@ -2696,7 +2902,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
       S.module = h;
       if (!S.active) { showScreen('setup'); setupText(); syncSetup(); }
     } else if (panel === 'soon') renderSoon(h);
-    { const mm = { train: 'train', revise: 'revise', progress: 'progress', premium: 'premium', learn: 'learn', exams: 'exams', prep: 'prep', modes: 'modes' }; if (mm[h] && p) addMini(h, mm[h]); }
+    { const mm = { train: 'train', revise: 'revise', progress: 'progress', premium: 'premium', learn: 'learn', exams: 'exams', prep: 'prep', modes: 'modes' }; if (mm[h] && p) addMini(h, mm[h]); if (h === 'learn') glossaryCard(); }
     window.scrollTo(0, 0);
     if (h === 'home' || h === 'prep' || h === 'faculty' || h === 'community') maybeTour();
   }
@@ -2842,7 +3048,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     $$('#setup .seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.level === S.level)));
     $('#levelnote').textContent = (MODNOTE[S.module] || LEVELNOTE)[S.level];
     const pk = $('#clspick');
-    if (pk.dataset.ch !== CH) { pk.dataset.ch = CH; pk.innerHTML = '<option value="all">All ' + esc(chName().toLowerCase()) + ' classes</option>' + CLASSES.filter(c => CLASS_RX[c.id]).map(c => '<option value="' + c.id + '">' + esc(c.name) + '</option>').join('') + '<option value="general">General drug set (not topic-based)</option>'; }
+    if (pk.dataset.ch !== CH) { pk.dataset.ch = CH; pk.innerHTML = '<option value="all">All classes in this chapter</option>' + CLASSES.filter(c => CLASS_RX[c.id]).map(c => '<option value="' + c.id + '">' + esc(c.name) + '</option>').join('') + '<option value="general">General drug set (not topic-based)</option>'; }
     pk.value = S.cls;
     trialNote(); mentorSetup();
   }
@@ -2873,10 +3079,11 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
   }
 
   /* ---------- session helpers ---------- */
-  const NAMES = ['Ramesh Kumar', 'Sunita Devi', 'Anil Verma', 'Meena Patel', 'Farhan Sheikh', 'Kavita Rao', 'Harpreet Singh', 'Lakshmi Iyer', 'Mohan Yadav', 'Pooja Tiwari'];
+  const NAMES_M = ['Ramesh Kumar', 'Anil Verma', 'Farhan Sheikh', 'Harpreet Singh', 'Mohan Yadav', 'Suresh Patel', 'Rajiv Nair', 'Imran Qureshi'];
+  const NAMES_F = ['Sunita Devi', 'Meena Patel', 'Kavita Rao', 'Lakshmi Iyer', 'Pooja Tiwari', 'Asha Verma', 'Fatima Khan', 'Savita Mishra'];
   const DOCS = ['Dr. R. Sharma', 'Dr. A. Khan', 'Dr. S. Mishra', 'Dr. P. Nair'];
   const pick = a => a[Math.floor(Math.random() * a.length)];
-  const patient = () => ({ name: pick(NAMES), age: 28 + Math.floor(Math.random() * 42), sex: Math.random() < 0.5 ? 'M' : 'F', doc: pick(DOCS) });
+  const patient = () => { const f = Math.random() < 0.5; return { name: pick(f ? NAMES_F : NAMES_M), age: 28 + Math.floor(Math.random() * 42), sex: f ? 'F' : 'M', doc: pick(DOCS) }; };
   function handLine(text, level) {
     const amp = level === 'advanced' ? 4.5 : level === 'intermediate' ? 1.6 : 0;
     if (!amp) return esc(text);
@@ -2911,7 +3118,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
       body =
         '<div class="qgrid"><div class="paper ' + font + '"><div class="mark" aria-hidden="true">SIMULATED</div>' +
         '<div class="rxhead"><div><b>' + esc(q.pt.doc) + '</b><br><span>MBBS, MD &middot; Reg. No. 00000</span></div><div class="rxdate">Date: ' + today() + '</div></div>' +
-        '<div class="rxpt">Name: <b>' + esc(q.pt.name) + '</b> &nbsp; Age/Sex: <b>' + q.pt.age + '/' + q.pt.sex + '</b></div>' +
+        '<div class="rxpt">Name: <b>' + esc(q.pt.name) + '</b> &nbsp; Age/Sex: <b>' + q.pt.age + '/' + q.pt.sex + '</b></div>' + dxHtml(q) +
         q.info.map(l => '<div class="rxinfo">' + esc(l.text) + '</div>').join('') +
         '<div class="rxsym" aria-hidden="true">&#8478;</div>' +
         '<div class="rxlines">' + q.rx.map((l, i) => '<button type="button" class="errline rxline" data-i="' + i + '" aria-pressed="false">' + esc(l) + '</button>').join('') + '</div></div>' +
@@ -2932,7 +3139,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
       body =
         '<div class="qgrid"><div class="paper ' + font + '"><div class="mark" aria-hidden="true">SIMULATED</div>' +
         '<div class="rxhead"><div><b>' + esc(q.pt.doc) + '</b><br><span>MBBS, MD &middot; Reg. No. 00000</span></div><div class="rxdate">Date: ' + today() + '</div></div>' +
-        '<div class="rxpt">Name: <b>' + esc(q.pt.name) + '</b> &nbsp; Age/Sex: <b>' + q.pt.age + '/' + q.pt.sex + '</b></div>' +
+        '<div class="rxpt">Name: <b>' + esc(q.pt.name) + '</b> &nbsp; Age/Sex: <b>' + q.pt.age + '/' + q.pt.sex + '</b></div>' + dxHtml(q) +
         '<div class="rxsym" aria-hidden="true">&#8478;</div><div class="rxlines">' + q.patientLines.map(l => '<div class="rxline">' + handLine(l, q.level) + '</div>').join('') + '</div></div>' +
         '<div class="side"><h2>Make the bill</h2><div class="billbox"><div class="billbar"><span>PharmaSim billing</span><span>Sample prices</span></div>' +
         q.items.map((it, k) => '<fieldset class="bitem"><legend>' + esc(it.name) + '</legend><div class="bmeta">Rx: ' + esc(it.directions) + ' &middot; ' + it.pack + ' tablets per strip' + (q.level === 'beginner' ? ' &middot; tablets needed: <b>' + it.need + '</b>' : '') + '</div>' +
@@ -2958,7 +3165,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
         '<div class="qgrid"><div class="paper ' + font + '" role="img" aria-label="Simulated prescription: ' + esc(q.lines.join('. ')) + '">' +
         '<div class="mark" aria-hidden="true">SIMULATED</div>' +
         '<div class="rxhead"><div><b>' + esc(q.pt.doc) + '</b><br><span>MBBS, MD &middot; Reg. No. 00000</span></div><div class="rxdate">Date: ' + today() + '</div></div>' +
-        '<div class="rxpt">Name: <b>' + esc(q.pt.name) + '</b> &nbsp; Age/Sex: <b>' + q.pt.age + '/' + q.pt.sex + '</b></div>' +
+        '<div class="rxpt">Name: <b>' + esc(q.pt.name) + '</b> &nbsp; Age/Sex: <b>' + q.pt.age + '/' + q.pt.sex + '</b></div>' + dxHtml(q) +
         '<div class="rxsym" aria-hidden="true">&#8478;</div>' +
         '<div class="rxlines">' + q.lines.map(l => '<div class="rxline">' + handLine(l, q.level) + '</div>').join('') + '</div>' +
         '<svg class="sign" viewBox="0 0 120 36" aria-hidden="true"><path d="M4 26c10-24 16-22 14-6s6 10 14-2 8-6 12 2 10-8 18-6 8 8 16 2 12-10 18-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
@@ -3112,6 +3319,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     const raw = $('#num').value.trim().replace(',', '.');
     const v = parseFloat(raw);
     if (raw === '' || !isFinite(v)) { $('#fb').innerHTML = '<p class="warn">Enter a number to check your answer.</p>'; return; }
+    if (v < 0) { $('#fb').innerHTML = '<p class="warn">Doses, volumes and counts cannot be negative. Enter a positive number.</p>'; return; }
     finish(q, { ok: checkCalc(q, v), value: v, tag: q.tag });
   }
 
@@ -3191,8 +3399,8 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     });
     $$('#fbcard [data-learn]').forEach(a => a.addEventListener('click', () => { LF.drug = a.dataset.learn; }));
     $('#next').addEventListener('click', next);
-    tagAnswers();
-    if (!info.ok) { const c = $('#fbcard'); c.hidden = false; $('#explbtn').setAttribute('aria-expanded', 'true'); setTimeout(() => { const t = document.querySelector('.opt.right, .errline.right, .batchrow.right'); (t || c).scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60); }
+    tagAnswers(); addAbbrKey();
+    if (!info.ok) { const c = $('#fbcard'); c.hidden = false; $('#explbtn').setAttribute('aria-expanded', 'true'); $('#explbtn').hidden = true; setTimeout(() => { const t = document.querySelector('.opt.right, .errline.right, .batchrow.right'); (t || c).scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60); }
     if (window.PS_onAnswer) window.PS_onAnswer(q, rec, info);
     $('#explbtn').focus({ preventScroll: true });
   }
@@ -3362,6 +3570,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     $('#lgo').textContent = lg ? 'Log in' : s === 1 ? 'Send verification code' : s === 2 ? 'Verify code' : (reg ? 'Create account' : 'Save password and log in');
     $('#lnote').textContent = otpReal() ? 'Sign-in and verification are handled by Supabase Auth over HTTPS.' : 'Prototype: accounts and passwords are saved on this device only.';
     $('#lmsg').hidden = true;
+    { const pw = $('#polwrap'), pn = $('#polnote'); if (pw) pw.hidden = !(reg && s === 1); if (pn) pn.hidden = !(lg && s === 1); }
     if (s === 2) otpUi();
   }
   function otpUi() {
@@ -3377,6 +3586,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
   function pwMeter() { const v = $('#lnew').value, sc = v ? pwScore(v) : 0; $('#pwmeter').dataset.s = sc; $('#pwhint').textContent = !v ? 'At least 8 characters with a letter and a number.' : !pwOk(v) ? 'Needs 8 or more characters, a letter and a number.' : ['', 'Weak. Longer is stronger.', 'Fair.', 'Good.', 'Strong.'][Math.max(1, sc)]; }
   $('#lnew').addEventListener('input', pwMeter);
   $$('.pwshow').forEach(b => b.addEventListener('click', () => { const i = $('#' + b.dataset.for), sh = i.type === 'password'; i.type = sh ? 'text' : 'password'; b.textContent = sh ? 'Hide' : 'Show'; }));
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-reg-role]'); if (a) { L.role = a.dataset.regRole; L.mode = 'register'; L.step = 1; setTimeout(() => { try { renderLogin(); } catch (x) {} }, 0); } });
   $$('#loginform [data-role]').forEach(b => b.addEventListener('click', () => { L.role = b.dataset.role; renderLogin(); }));
   $$('#loginform [data-mode]').forEach(b => b.addEventListener('click', () => { if (location.hash === '#' + b.dataset.mode) loginReset(b.dataset.mode); else location.hash = '#' + b.dataset.mode; }));
   $$('#methodseg [data-method]').forEach(b => b.addEventListener('click', () => { MTH.m = b.dataset.method; renderLogin(); }));
@@ -3388,9 +3598,10 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
   /* turn a Supabase session into this site's local profile */
   async function sbProfile(token, key, mob) {
     let meta = {}; try { const r = await fetch(SB('/auth/v1/user'), { headers: otpHead(token) }); if (r.ok) meta = (await r.json()).user_metadata || {}; } catch (e) { /* offline */ }
+    try { const ru = await fetch(SB('/auth/v1/user'), { headers: otpHead(token) }); if (ru.ok) { const uj = await ru.json(); sessionStorage.setItem('pharmasim.sbu', uj.id); sessionStorage.setItem('pharmasim.sbt', token); } } catch (e) { /* offline */ }
     return { name: (meta.name || (mob ? 'Student' : key.split('@')[0])).slice(0, 24), email: key, phone: mob ? key : '', role: meta.role === 'faculty' ? 'faculty' : 'student', code: '', onboarded: true, verified: true };
   }
-  function enter(pr) { saveProfile(pr); location.hash = pr.role === 'faculty' ? '#faculty' : (pr.onboarded ? '#home' : '#onboarding'); }
+  function enter(pr) { if (!pr.consent && (L.mode === 'register' || (typeof $ === 'function' && $('#lpol') && $('#lpol').checked))) pr.consent = { v: POLICY_V, at: new Date().toISOString() }; saveProfile(pr); setTimeout(() => { bsync(); }, 300); location.hash = pr.role === 'faculty' ? '#faculty' : (pr.onboarded ? '#home' : '#onboarding'); }
   $('#loginform').addEventListener('submit', async e => {
     e.preventDefault();
     const m = L.mode, s = L.step, lgo = $('#lgo');
@@ -3398,6 +3609,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
       let key = MTH.m === 'mobile' ? $('#lphone').value.replace(/\D/g, '') : $('#lemail').value.trim().toLowerCase();
       if (MTH.m === 'mobile') { if (otpReal() && !OTP_CONFIG.phoneEnabled) { lmsg('Mobile number verification is not switched on yet. Please use Email for now.'); return; } if (!/^[6-9]\d{9}$/.test(key)) { lmsg('Enter a valid 10-digit Indian mobile number.'); return; } key = '+91' + key; }
       else if (!/^\S+@\S+\.\S+$/.test(key)) { lmsg('Enter a valid email address.'); return; }
+      if (m === 'register' && $('#lpol') && !$('#lpol').checked) { lmsg('Please read and accept the User Policy to register.'); return; }
       const acc = accounts()[key];
       if (m === 'login') {
         const pw = $('#lpw').value;
@@ -3466,7 +3678,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
   /* ---------- public landing page ---------- */
   function renderWelcome() {
     const p = profile();
-    $('#lauth').innerHTML = p ? '<a class="btn primary" href="#home">Open app</a><a class="avatar" href="#profile" aria-label="Your profile">' + esc((p.name || 'S')[0].toUpperCase()) + '</a>' : '<a class="llog" href="#login">Log in</a><a class="btn primary" href="#register">Register</a>';
+    $('#lauth').innerHTML = p ? (p.guest ? '<a class="btn primary" href="#login">Log in</a>' : '<a class="btn primary" href="#home">Open app</a>') + '<a class="avatar" href="#profile" aria-label="Your profile">' + esc((p.name || 'S')[0].toUpperCase()) + '</a>' : '<a class="llog" href="#login">Log in</a><a class="btn primary" href="#register">Register</a>';
     $('#lmods').innerHTML = MODULES.map(md => '<article class="modc"><span class="mic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[md.id] || '') + '</svg></span><h3>' + esc(md.name) + '</h3><p>' + esc(md.short || md.desc) + '</p></article>').join('');
     if (typeof miniQ === 'function') miniQ();
     if (!$('#lhex')) return;
@@ -3752,8 +3964,8 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
       '<div class="flash"><div class="fcmeta"><span class="chip alt">' + (it.src === 'm' ? 'Missed question' : 'Note') + '</span>' + (c.cls ? '<span class="chip">' + esc(clsShort(c.cls)) + '</span>' : '') + '<span class="muted">' + esc(c.tag || '') + (c.drug ? ' · ' + esc(c.drug) : '') + '</span></div>' +
       '<p class="lab" style="margin-top:6px">' + esc(head) + '</p><div class="fcfront ' + (it.src === 'm' ? 'mono' : '') + '">' + esc(c.front) + '</div>' +
       (V.shown ? '<div class="fcback ai"><p class="lab" style="color:var(--ai)">Answer</p>' + esc(c.back) + (it.src === 'n' ? '<div class="src">' + CLIP + 'Rx notes, ' + esc(clsName(c.cls)) + ' (draft, pending faculty review)</div>' : '') + '</div>' +
-        '<div class="rate" role="group" aria-label="How did it go"><button type="button" class="btn" data-r="again">Again <small>1</small></button><button type="button" class="btn" data-r="good">Good <small>2</small></button><button type="button" class="btn" data-r="easy">Easy <small>3</small></button></div>'
-        : '<div style="margin-top:18px"><button type="button" class="btn primary" id="vshow">Show answer <small>space</small></button></div>') + '</div>';
+        '<div class="rate" role="group" aria-label="How did it go"><button type="button" class="btn" data-r="again">Again <kbd class="kb" aria-hidden="true">1</kbd></button><button type="button" class="btn" data-r="good">Good <kbd class=\"kb\" aria-hidden=\"true\">2</kbd></button><button type="button" class="btn" data-r="easy">Easy <kbd class=\"kb\" aria-hidden=\"true\">3</kbd></button></div>'
+        : '<div style="margin-top:18px"><button type="button" class="btn primary" id="vshow">Show answer <kbd class="kb" aria-hidden="true">space</kbd></button></div>') + '</div>';
     $('#vquit').addEventListener('click', finishReview);
     if (V.shown) $$('.rate [data-r]').forEach(b => b.addEventListener('click', () => rate(b.dataset.r)));
     else { $('#vshow').addEventListener('click', () => { V.shown = true; drawCard(); }); $('#vshow').focus(); }
@@ -3948,8 +4160,8 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     $('#pform').addEventListener('submit', e => {
       e.preventDefault();
       const nm = $('#pname').value.trim() || p.name;
-      saveProfile(Object.assign({}, p, { name: nm.slice(0, 24), college: $('#pcol').value.trim(), year: $('#pyear').value, goal: $('#pgoal').value }));
-      $('#psaved').textContent = 'Saved.'; chrome(); setTimeout(renderProfile, 600);
+      saveProfile(Object.assign({}, p, { name: nm.slice(0, 24), college: $('#pcol').value.trim(), year: $('#pyear').value, goal: $('#pgoal').value }, extraFields()));
+      $('#psaved').textContent = 'Saved.'; chrome(); setTimeout(() => { renderProfile(); profileTabs(); bsync(); }, 600);
     });
     $('#preset').addEventListener('click', () => {
       const c = $('#pconf');
@@ -4153,7 +4365,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     if (!c || !KB[c.id]) {
       el.innerHTML = '<div class="pagehead"><p class="lab">Learn / ' + esc(chName()) + '</p><h1>Pick a class, <em class="serif">then read it properly.</em></h1><p class="lead">Short notes for each drug class: how it works, side effects, cautions and what to tell the patient. Each section starts with a question to think about first.</p></div>' +
         (backBtn() ? '<div style="margin-bottom:16px">' + backBtn() + '</div>' : '') +
-        '<div class="clsgrid">' + CLASSES.filter(x => KB[x.id]).map(x => '<a href="#learn-' + x.id + '"><b>' + esc(x.name) + '</b><span>' + x.drugs.length + ' drugs &middot; ' + (classMastery()[x.id] ? 'mastery ' + classMastery()[x.id] + '%' : 'not trained yet') + '</span></a>').join('') + '</div>' +
+        '<div class="clsgrid">' + CLASSES.filter(x => KB[x.id]).map(x => '<a href="#learn-' + x.id + '"><b>' + esc(x.name) + '</b><span>' + x.drugs.length + (x.drugs.length === 1 ? ' drug' : ' drugs') + ' &middot; ' + (classMastery()[x.id] ? 'mastery ' + classMastery()[x.id] + '%' : 'not trained yet') + '</span></a>').join('') + '</div>' +
         '<p class="learnnote" style="margin-top:18px">' + esc(chPack().note) + '</p>';
       return;
     }
@@ -4272,7 +4484,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
 
   /* ---------- Premium (prototype: plans are proposals, no payment is taken) ---------- */
   const PLANS = [
-    { id: 'free', name: 'Free', price: 'Rs 0', per: 'always', pts: ['One chapter: antihypertensives', 'Prescription, dose and error rounds', 'Notes and flashcards', 'Practice history on your device'] },
+    { id: 'free', name: 'Free', price: 'Rs 0', per: 'always', pts: ['Two chapters: antihypertensive and antianginal', 'Prescription, dose and error rounds', 'Notes and flashcards', 'Practice history on your device'] },
     { id: 'pro', name: 'Student Pro', price: 'Rs 149', per: 'per month, or Rs 999 a year', hot: true, pts: ['Every chapter as it launches', 'Unlimited rounds and mock exams', 'GPAT-style question bank (in build)', 'Spaced revision and progress analytics'] },
     { id: 'inst', name: 'Institution', price: 'Rs 299 to 499', per: 'per student a year, by batch', pts: ['Institution and class code', 'Faculty dashboard and assigned practice', 'Class progress and weak-topic report', 'Set up with our team for your college'] }
   ];
@@ -4387,6 +4599,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     el.innerHTML = '<div class="pagehead"><p class="lab">' + H.lab + '</p><h1>' + H.h + '</h1><p class="lead">' + H.lead + '</p></div>' +
       '<div class="hubgrid">' + H.o.map((o, i) => '<button type="button" class="hubcard" data-i="' + i + '"><span class="mcic">' + SVGI(o[1], 32) + '</span><b>' + o[0] + '</b><span>' + o[2] + '</span><span class="wiptag">Work in progress</span></button>').join('') + '</div>';
     $$('.hubcard', el).forEach(b => b.addEventListener('click', () => wip(H.o[+b.dataset.i][0])));
+    if (kind === 'community' && typeof communityExtra === 'function') communityExtra(el);
   }
 
   /* ---- mini animated art cards on other pages (same engine as the home hero) ---- */
@@ -4436,10 +4649,12 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
   function roleGate() { const p = profile(), ok = p && (p.role === 'faculty' || p.guest); $$('[data-role="faculty"]').forEach(a => { a.hidden = !ok; }); }
   function rankChrome() {
     roleGate();
-    const host = $('#avatar'); if (!host) return;
-    let b = $('#rkb'); if (!b) { b = document.createElement('a'); b.id = 'rkb'; b.className = 'rankbadge'; b.href = '#progress'; host.parentNode.insertBefore(b, host); }
+    const av = $('#avatar'); if (!av) return;
+    let u = $('#uchip');
+    if (!u) { u = document.createElement('div'); u.id = 'uchip'; u.className = 'uchip'; const tp = $('.topin'); if (tp) tp.appendChild(u); u.appendChild(av); const old = $('#rkb'); if (old) old.remove(); const rb = document.createElement('span'); rb.id = 'rkb'; rb.className = 'rkmini'; u.appendChild(rb); }
     const k = rankOf(xpTotal());
-    b.innerHTML = rankIcon(k.i, 24) + '<span>' + esc(k.label) + '</span>'; b.title = k.label + ' \u00b7 ' + xpTotal() + ' XP'; b.setAttribute('aria-label', 'Rank ' + k.label + ', ' + xpTotal() + ' XP. Open progress.');
+    $('#rkb').innerHTML = rankIcon(k.i, 20);
+    u.title = k.label + ' \u00b7 ' + xpTotal() + ' XP'; u.setAttribute('aria-label', 'Profile rank ' + k.label + ', ' + xpTotal() + ' XP. Open progress.');
   }
   const LVL = ['beginner', 'intermediate', 'advanced'], LVLN = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
   function mentorFor(mod) {
@@ -4653,6 +4868,306 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     return { set: set, get: () => lang, mount: mountSwitch };
   })();
 
+  /* ================= step13: diagnosis + symptoms on the prescription, Latin abbreviation key ================= */
+  const DXMAP = {
+    diuretics: [['Hypertension with ankle oedema', 'swollen ankles, breathlessness on climbing stairs'], ['Essential hypertension', 'headache, mild swelling of the feet']],
+    ace: [['Hypertension', 'headache, giddiness'], ['Hypertension with diabetes', 'tiredness, headache; BP high on two visits']],
+    arb: [['Hypertension', 'headache, giddiness'], ['Hypertension (cough on an earlier tablet)', 'dry cough, headache']],
+    renin: [['Hypertension not controlled on other drugs', 'headache, palpitations']],
+    ccb: [['Hypertension', 'headache, light-headedness'], ['Hypertension in an older adult', 'giddiness on standing, headache']],
+    beta: [['Hypertension with fast heart rate', 'palpitations, anxiety, headache'], ['Hypertension', 'headache, tiredness']],
+    betaalpha: [['Hypertension, BP not controlled', 'headache, palpitations']],
+    alpha: [['Hypertension with urinary hesitancy', 'weak urine stream, passing urine at night, headache']],
+    central: [['Hypertension', 'headache, restlessness']],
+    vaso: [['Severe hypertension, not controlled', 'severe headache, blurring of vision']],
+    nitrates: [['Stable angina', 'chest tightness on walking, relieved by rest']],
+    aabeta: [['Stable angina', 'chest pain on exertion, palpitations']],
+    aaccb: [['Stable angina', 'chest pain on exertion, relieved by rest'], ['Variant (rest) angina', 'chest pain at night, at rest']],
+    kopener: [['Angina not settling on other tablets', 'chest pain on walking despite treatment']],
+    aaother: [['Chronic stable angina', 'chest pain on effort, breathlessness']]
+  };
+  function dxHtml(q) {
+    if (!q || q.kind === 'err' || q.kind === 'case') return '';
+    const v = DXMAP[q.cls] || [['Hypertension', 'headache, giddiness']];
+    let h = 0; const k = String(q.key || q.drug || ''); for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0;
+    const d = v[h % v.length];
+    return '<div class="rxdx"><span><b>Dx</b> (diagnosis): ' + esc(d[0]) + '</span><span><b>C/o</b> (complaints of): ' + esc(d[1]) + '</span></div>';
+  }
+  const ABBR = [
+    ['OD', 'omni die', 'once daily'], ['BD', 'bis in die', 'twice daily'], ['TDS', 'ter die sumendum', 'three times daily'], ['QID', 'quater in die', 'four times daily'],
+    ['HS', 'hora somni', 'at bedtime'], ['AC', 'ante cibum', 'before food'], ['PC', 'post cibum', 'after food'], ['SOS', 'si opus sit', 'if needed'], ['STAT', 'statim', 'immediately'],
+    ['Tab', 'tabella', 'tablet'], ['Cap', 'capsula', 'capsule'], ['Syp', 'sirupus', 'syrup'], ['Inj', 'injectio', 'injection']
+  ];
+  function abbrKey(q) {
+    if (!q) return '';
+    const txt = [].concat(q.lines || [], q.patientLines || [], q.rx || [], q.info ? q.info.map(i => i.text) : []).join(' ');
+    if (!txt) return '';
+    const hit = ABBR.filter(a => new RegExp('(^|[^A-Za-z])' + a[0] + '\\.?([^A-Za-z]|$)').test(txt));
+    const dash = /\b[0-3]-[0-3]-[0-3]\b/.test(txt);
+    if (!hit.length && !dash) return '';
+    return '<div class="abbrkey"><b>Abbreviation key</b><ul>' + hit.map(a => '<li><span class="mono">' + a[0] + '</span> <i>' + a[1] + '</i> = ' + a[2] + '</li>').join('') + (dash ? '<li><span class="mono">1-0-1</span> morning, afternoon, night doses</li>' : '') + '</ul></div>';
+  }
+  function addAbbrKey() {
+    const c = $('#fbcard'); if (!c || c.querySelector('.abbrkey')) return;
+    const q = S.qs && S.qs[S.i]; const h = abbrKey(q); if (h) c.insertAdjacentHTML('beforeend', h);
+  }
+  function glossaryCard() {
+    const sec = $('#learn'); if (!sec || sec.querySelector('.glossary')) return;
+    const d = document.createElement('section'); d.className = 'glossary';
+    d.innerHTML = '<h3>Prescription abbreviations</h3><p class="muted">Most come from Latin. Knowing the word makes the short form easy to remember.</p><dl>' + ABBR.concat([['Rx', 'recipe', 'take (the superscription of a prescription)'], ['Dx', 'diagnosis', 'the medical condition'], ['C/o', 'complaints of', 'symptoms the patient reports']]).map(a => '<div><dt class="mono">' + a[0] + '</dt><dd><i>' + a[1] + '</i>: ' + a[2] + '</dd></div>').join('') + '</dl>';
+    sec.appendChild(d);
+  }
+
+
+/* ---- Community hub: richer sample preview (all sample data, features still work in progress) ---- */
+function communityExtra(el) {
+  const lb = [['Aarav S.', 2650], ['Meera K.', 1980], ['Farhan S.', 1420], ['Ishita R.', 880], ['Kabir T.', 610]].map((r, i) => {
+    const k = rankOf(r[1]); return '<li><span class="lbn">' + (i + 1) + '</span>' + rankIcon(k.i, 20) + '<b>' + r[0] + '</b><small>' + k.label + '</small><span class="mono">' + r[1] + ' XP</span></li>';
+  }).join('');
+  const feats = [
+    ['Class rooms', 'Teacher creates a room, students join with a 6-letter code.', ['Private to your class', 'Teacher sees accuracy by topic', 'Leave or rejoin anytime']],
+    ['Discussion board', 'Ask a doubt and get answers from classmates and mentors.', ['Tag a drug class or case', 'Mark the best answer', 'Save threads to Revise']],
+    ['Leaderboards', 'Weekly XP by class, batch or college.', ['Uses the same ranks as Progress', 'Resets every Monday', 'Opt out any time']],
+    ['Weekly challenge', 'One shared set of cases. Everyone gets the same questions.', ['Timed, same for all', 'Badge for the top 10', 'Review answers after']],
+    ['Study groups', 'Small groups of 3 to 6 who revise the same chapter.', ['Shared due cards', 'Group streak', 'Chat-free, focus first']],
+    ['Peer notes', 'Short notes written by students, checked by faculty.', ['Draft until reviewed', 'Cites the textbook chapter', 'Report an error button']],
+    ['Mentor hours', 'Seniors and faculty answer doubts at fixed times.', ['Book a 15 minute slot', 'Topic wise queue', 'Feedback after each slot']],
+    ['Badges', 'Earn recognition for habits, not just scores.', ['7-day streak', 'First 100 correct', 'Helped 10 classmates']]
+  ];
+  const box = document.createElement('div'); box.className = 'comext';
+  box.innerHTML = '<div class="comsec"><p class="lab">Sample preview <span class="wiptag">sample data</span></p>' +
+    '<div class="comprev">' +
+    '<div class="comcard"><h3>Weekly leaderboard</h3><ol class="lbl">' + lb + '</ol></div>' +
+    '<div class="comcard"><h3>Class code</h3><div class="ccode mono">PHX-4K9</div><p class="mut">Share this with your class. Students paste it on the Join screen.</p><p class="mut" style="margin-top:8px">32 students \u00b7 4 assignments due</p></div>' +
+    '<div class="comcard"><h3>From the discussion board</h3><div class="thr"><b>Why is a beta blocker avoided in asthma?</b><p class="mut">Blocking beta-2 receptors in the bronchi can tighten the airways. <span class="chip">Answered</span> <span class="chip alt">Beta blockers</span></p></div><div class="thr"><b>OD or BD for amlodipine?</b><p class="mut">OD (omni die, once daily) because of its long half-life. <span class="chip">Answered</span></p></div></div>' +
+    '</div></div>' +
+    '<div class="comsec"><p class="lab">What you will be able to do</p><div class="hubgrid cfeat">' + feats.map((f, i) => '<button type="button" class="hubcard" data-cf="' + i + '"><b>' + f[0] + '</b><span>' + f[1] + '</span><ul class="cfl">' + f[2].map(x => '<li>' + x + '</li>').join('') + '</ul><span class="wiptag">Work in progress</span></button>').join('') + '</div></div>';
+  el.appendChild(box);
+  $$('[data-cf]', box).forEach(b => b.addEventListener('click', () => wip(feats[+b.dataset.cf][0])));
+}
+
+/* ---- a11y + small hygiene ---- */
+(function () {
+  function fix() {
+    $$('svg:not([role]):not([aria-label]):not([aria-hidden])').forEach(s => { if (!s.querySelector('title')) s.setAttribute('aria-hidden', 'true'); });
+    $$('.rstab').forEach(t => { const p = t.dataset.rs; if (p && !t.getAttribute('aria-controls')) t.setAttribute('aria-controls', 'rsp-' + p); });
+    $$('.rspanel[data-rsp]').forEach(p => { if (!p.id) p.id = 'rsp-' + p.dataset.rsp; });
+    const sp = $('#splash'); if (sp && !sp.getAttribute('aria-modal')) { sp.setAttribute('aria-modal', 'true'); sp.setAttribute('tabindex', '-1'); }
+    const hh = $$('#splash h1[aria-label]'); hh.forEach(x => { if (!x.textContent.trim()) x.remove(); });
+  }
+  fix(); new MutationObserver(() => { clearTimeout(fix.t); fix.t = setTimeout(fix, 200); }).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { const sp = $('#splash'); if (sp && !sp.hidden && sp.offsetParent !== null) { const b = sp.querySelector('button,a'); if (b) b.click(); } } });
+  if (!$('.skip')) { const a = document.createElement('a'); a.className = 'skip'; a.href = '#'; a.textContent = 'Skip to content'; a.addEventListener('click', e => { e.preventDefault(); const m = document.querySelector('main:not([hidden]),section:not([hidden])[aria-label]'); if (m) { m.setAttribute('tabindex', '-1'); m.focus(); } }); document.body.insertBefore(a, document.body.firstChild); }
+})();
+
+/* User Policy text. Version 2026-12-28. Draft prepared for a student project; the owner should have it reviewed by a qualified lawyer. */
+const POLICY_V = '2026-12-28';
+const POLICY = {
+en: { name: 'English', title: 'User Policy, Terms of Use and Privacy Notice', sub: 'PharmaSim AI. Version ' + POLICY_V + '. Please read every clause before you register or continue to use the Platform.', s: [
+['1. Preamble and Definitions', 'This User Policy (the "Policy") is a binding agreement between you (the "User") and Digvijay Singh (the "Developer"), a B.Pharm student of the University Institute of Pharmacy, Pt. Ravishankar Shukla University, Raipur, Chhattisgarh, India, who owns and operates the PharmaSim AI website, web application and all associated content (together, the "Platform").\n"Personal Data" means any data about an identifiable individual that you provide or that is generated through your use of the Platform. "Processing" includes collection, recording, storage, use, sharing, alteration and erasure.\nBy ticking the consent box, registering, logging in or continuing to use the Platform you confirm that you have read, understood and accepted every clause of this Policy.'],
+['2. Eligibility and Capacity', 'The Platform is meant for students, teachers and persons connected with pharmacy education. You must be at least eighteen (18) years of age, or, if you are below eighteen, you may use the Platform only with the verifiable consent and supervision of a parent or lawful guardian, who shall be bound by this Policy on your behalf.\nYou represent that the information you give is true, accurate and complete, and that you are competent to contract under the Indian Contract Act, 1872. The Developer may refuse or cancel an account where this representation is found to be false.'],
+['3. Educational Purpose and Medical Disclaimer', 'The Platform is a training simulator and prototype. All patients, prescriptions, cases, doses, prices, bills and statistics shown are simulated or sample data unless expressly stated otherwise.\nNothing on the Platform is, or may be treated as, medical, pharmaceutical, clinical, diagnostic, legal or professional advice. The Platform must never be used to prescribe, dispense, dose, counsel or treat any real patient. Clinical notes are drafts pending faculty review and may contain errors. You must verify every fact against current approved textbooks, the Indian Pharmacopoeia, official formularies and the guidance of a registered professional.\nThe "AI mentor", "Rx tutor" and similar features are rule-based adaptive tools. They are not a substitute for a teacher, pharmacist or physician.'],
+['4. Personal Data We Collect', 'We may collect: (a) identity and contact data: name, email address, mobile number, role (student or faculty); (b) academic data that you choose to enter: university, college, course, semester, year of admission, enrolment or roll number, latest result, strong and weak subjects, study hours, examination goal, career interest, city and state; (c) usage data: rounds played, answers, scores, accuracy, time taken, streak, experience points, rank, revision cards, mock examination results, class code and community activity; (d) technical data stored on your device: theme, language, chapter, preferences; and (e) a record of your consent (the Policy version and the date and time of acceptance).\nYour password is never seen by the Developer. It is handled and stored in hashed form by the authentication provider named in clause 7.\nYou are not required to provide optional academic details. Fields marked optional may be left blank.'],
+['5. Purpose of Processing and Consent', 'Your Personal Data is processed only for these purposes: creating and securing your account; operating, personalising and improving the Platform and its difficulty adjustment; showing you your progress; enabling class, faculty and community features; academic evaluation of the project; prevention of misuse and fraud; compliance with law; and responding to your queries and grievances.\nYour consent is free, specific, informed and unambiguous and is given by the affirmative act of ticking the consent box. You may withdraw consent at any time as provided in clause 9, but withdrawal does not affect processing already done lawfully, and the Platform may then be unable to serve you.\nThe Developer does not sell your Personal Data, does not use it for third-party advertising and does not knowingly use it to build profiles for any purpose outside this clause.'],
+['6. Access by the Developer', 'You expressly understand and agree that the Personal Data stored on the Developer\'s backend database (including your profile, academic details, progress statistics and consent record) is accessible to the Developer through the administration console of the backend service, for the purposes in clause 5, including technical support, debugging, academic evaluation of the project, security review and statistical analysis.\nThe Developer shall use that access only for those purposes, shall keep the data confidential, shall not disclose it to any third party except as stated in clauses 7 and 12, and shall publish any research result only in aggregated or de-identified form.\nUser-to-user visibility (for example on leaderboards or in a class) is limited to what the feature displays and is stated on the feature itself.'],
+['7. Storage, Security and Service Providers', 'Data is processed using the following service providers, who act on the Developer\'s instructions: (a) Supabase, for authentication, one-time passcodes, email delivery and database storage; (b) GitHub Pages, for hosting the website; and (c) Google Fonts, for typefaces, which may receive your IP address when fonts load. Their servers may be located outside India, and you consent to such transfer to the extent permitted by law.\nThe Developer applies reasonable security practices, including encrypted transport (HTTPS), role-based access, row-level security on the database, and a Content Security Policy in the web application. No system is completely secure. The Developer does not guarantee absolute security and shall not be liable for unauthorised access caused by events beyond reasonable control, including the User\'s own negligence in protecting a device or password.\nIn the event of a personal data breach, the Developer shall inform affected Users and any authority as required by applicable law.'],
+['8. Retention and Deletion', 'Personal Data is retained while your account is active and for such further period as is necessary for the purposes in clause 5 or required by law. When you delete your account, your profile and progress are erased from the Platform; copies in backups or logs may persist for a limited period and are then overwritten. Anonymised or aggregated data that no longer identifies you may be retained.\nThe account-deletion control is kept in the Privacy and Account section of your profile. A deletion request may also be sent to the contact in clause 20.'],
+['9. Your Rights and Grievance Redressal', 'Subject to applicable law, including the Digital Personal Data Protection Act, 2023, you have the right to: obtain a summary of the Personal Data processed and the processing activities; request correction, completion and updating of your data; request erasure of your data; withdraw consent; nominate another person to exercise your rights in the event of your death or incapacity; and have your grievance redressed.\nYou may correct most details yourself on your profile page. For other requests or grievances, write to the Grievance Officer in clause 20. The Developer shall acknowledge within seventy-two (72) hours and endeavour to resolve within thirty (30) days, or any shorter period prescribed by law. If you remain dissatisfied, you may approach the Data Protection Board of India or any competent authority.'],
+['10. User Obligations and Prohibited Conduct', 'You shall: keep your login credentials confidential and remain responsible for all activity under your account; give accurate information; and use the Platform only for lawful, educational purposes.\nYou shall not: attempt to gain unauthorised access to the Platform, its backend, other Users\' data or any account; probe, scan or test vulnerabilities without written permission; introduce malware; scrape, copy, mirror, reverse-engineer or resell the Platform or its content; use automated tools to inflate scores or ranks; impersonate any person; upload unlawful, defamatory, obscene, harassing or infringing content; or use the Platform in any manner that violates the Information Technology Act, 2000 and the rules made under it, or any other law.\nBreach of this clause may result in suspension, termination and legal action.'],
+['11. Intellectual Property', 'The Platform, its design, software, structure, original text, notes, questions, graphics, the "DvS Creation" name and the "PharmaSim" name are the property of the Developer, or are used under lawful permission, and are protected by applicable copyright and related laws. You are granted a limited, personal, non-exclusive, non-transferable, revocable licence to use the Platform for learning. No other right is granted.\nDrug names, trademarks and textbook titles that may be mentioned belong to their respective owners and are used only for identification and education. If you believe any content infringes your rights, write to clause 20 and it will be examined and, where appropriate, removed.'],
+['12. Disclosure of Data', 'Personal Data shall not be disclosed except: to the service providers in clause 7; to your teacher or class administrator, where you join a class and only to the extent the class feature shows; where required by law, court order or a lawful request of a competent authority; to protect the rights, property or safety of the Developer, Users or the public; or with your further consent.'],
+['13. Disclaimer of Warranties', 'The Platform is provided "as is" and "as available", without warranty of any kind, express or implied, including merchantability, fitness for a particular purpose, accuracy, completeness, availability, uninterrupted or error-free operation, and non-infringement, to the fullest extent permitted by law. Content may change, be incomplete or be withdrawn without notice.'],
+['14. Limitation of Liability and Indemnity', 'To the fullest extent permitted by law, the Developer shall not be liable for any direct, indirect, incidental, special, consequential or punitive loss or damage, including loss of data, marks, examination results, employment, profit or goodwill, arising from your use of or inability to use the Platform, from reliance on its content, or from any clinical, dispensing or professional decision made by you. Where liability cannot be excluded, it shall be limited to the amount you paid to the Developer for the Platform in the preceding twelve months, which for the free service is nil.\nYou agree to indemnify and hold harmless the Developer from claims, losses and expenses, including reasonable legal fees, arising from your breach of this Policy, your misuse of the Platform or your violation of any law or third-party right.'],
+['15. Plans, Pricing and Payments', 'Premium plans and prices shown in the prototype are proposals only. No payment is currently collected. If paid plans are introduced, separate terms covering price, taxes, billing and refunds will be published before any payment is accepted.'],
+['16. Third-party Links and Services', 'The Platform may link to third-party websites (for example LinkedIn). The Developer does not control them and is not responsible for their content, availability or privacy practices. Use them at your own risk and read their policies.'],
+['17. Suspension and Termination', 'The Developer may, with or without notice, suspend, restrict or terminate your access where you breach this Policy, where required by law, or where continuing the service is unsafe or impracticable. You may stop using the Platform and delete your account at any time. Clauses that by their nature should survive termination (including 3, 11, 13, 14, 18 and 19) shall survive.'],
+['18. Amendments', 'The Developer may amend this Policy from time to time. The version date is shown at the top. Material changes will be notified on the Platform, and where the change affects how your Personal Data is used, fresh consent will be sought. Continued use after notice means acceptance of the revised Policy, except where the law requires fresh consent.'],
+['19. Governing Law, Jurisdiction and General Provisions', 'This Policy is governed by the laws of India. Subject to any mandatory right you have to approach a consumer or data protection authority, the courts at Raipur, Chhattisgarh shall have exclusive jurisdiction. The parties shall first attempt to resolve any dispute amicably by written notice and discussion for thirty (30) days.\nIf any provision is held invalid or unenforceable, the remainder continues in force. Failure to enforce any right is not a waiver. This Policy is the entire agreement between you and the Developer on its subject and supersedes earlier understandings. Neither party is liable for delay or failure caused by events beyond reasonable control (force majeure). You may not assign this Policy; the Developer may assign it to a successor of the Platform. Headings are for convenience only. This Policy is made in English, Hindi and Hinglish; in case of conflict of meaning, the English text prevails.'],
+['20. Contact and Grievance Officer', 'Name: Digvijay Singh, Developer and Grievance Officer.\nEmail: digvijay.uid17@gmail.com\nAddress for correspondence: University Institute of Pharmacy, Pt. Ravishankar Shukla University, Raipur, Chhattisgarh, India.']
+]},
+hi: { name: 'हिन्दी', title: 'उपयोगकर्ता नीति, उपयोग की शर्तें एवं गोपनीयता सूचना', sub: 'PharmaSim AI. संस्करण ' + POLICY_V + '. पंजीकरण करने या प्लेटफ़ॉर्म का उपयोग जारी रखने से पूर्व कृपया प्रत्येक खंड को ध्यानपूर्वक पढ़ें।', s: [
+['1. प्रस्तावना एवं परिभाषाएँ', 'यह उपयोगकर्ता नीति ("नीति") आपके ("उपयोगकर्ता") तथा दिग्विजय सिंह ("डेवलपर") के मध्य एक बाध्यकारी अनुबंध है। डेवलपर यूनिवर्सिटी इंस्टीट्यूट ऑफ़ फ़ार्मेसी, पं. रविशंकर शुक्ल विश्वविद्यालय, रायपुर, छत्तीसगढ़ में बी.फ़ार्म का छात्र है और PharmaSim AI वेबसाइट, वेब एप्लिकेशन तथा सभी संबद्ध सामग्री ("प्लेटफ़ॉर्म") का स्वामी एवं संचालक है।\n"व्यक्तिगत डेटा" से तात्पर्य किसी पहचाने जा सकने योग्य व्यक्ति से संबंधित ऐसी जानकारी से है जो आप प्रदान करते हैं या प्लेटफ़ॉर्म के उपयोग से उत्पन्न होती है। "प्रसंस्करण" में संग्रहण, अभिलेखन, भंडारण, उपयोग, साझाकरण, परिवर्तन एवं विलोपन सम्मिलित हैं।\nसहमति-बॉक्स पर चिह्न लगाकर, पंजीकरण या लॉगिन करके अथवा प्लेटफ़ॉर्म का उपयोग जारी रखकर आप पुष्टि करते हैं कि आपने इस नीति के प्रत्येक खंड को पढ़ा, समझा एवं स्वीकार किया है।'],
+['2. पात्रता एवं क्षमता', 'यह प्लेटफ़ॉर्म फ़ार्मेसी शिक्षा से जुड़े विद्यार्थियों, शिक्षकों एवं व्यक्तियों के लिए है। उपयोगकर्ता की आयु न्यूनतम अठारह (18) वर्ष होनी चाहिए। अठारह वर्ष से कम आयु का व्यक्ति केवल माता-पिता अथवा वैध अभिभावक की सत्यापन-योग्य सहमति एवं पर्यवेक्षण में ही उपयोग कर सकता है, और ऐसे अभिभावक उसकी ओर से इस नीति से बाध्य होंगे।\nआप घोषित करते हैं कि आपके द्वारा दी गई जानकारी सत्य, सटीक एवं पूर्ण है तथा आप भारतीय संविदा अधिनियम, 1872 के अंतर्गत संविदा करने के लिए सक्षम हैं। यह घोषणा असत्य पाए जाने पर डेवलपर खाता अस्वीकार या निरस्त कर सकता है।'],
+['3. शैक्षिक उद्देश्य एवं चिकित्सीय अस्वीकरण', 'यह प्लेटफ़ॉर्म एक प्रशिक्षण सिम्युलेटर एवं प्रोटोटाइप है। यहाँ दर्शाए गए सभी रोगी, पर्चे, केस, मात्राएँ, मूल्य, बिल एवं आँकड़े, जब तक स्पष्ट रूप से अन्यथा न कहा गया हो, काल्पनिक अथवा नमूना डेटा हैं।\nप्लेटफ़ॉर्म पर उपलब्ध कोई भी सामग्री चिकित्सीय, औषधीय, नैदानिक, कानूनी अथवा व्यावसायिक परामर्श नहीं है और न ही उसे ऐसा माना जाएगा। प्लेटफ़ॉर्म का उपयोग किसी वास्तविक रोगी को औषधि लिखने, देने, मात्रा तय करने, परामर्श देने या उपचार हेतु कदापि न करें। नैदानिक नोट्स प्रारूप (ड्राफ़्ट) हैं, जो शिक्षकों की समीक्षा के अधीन हैं और उनमें त्रुटियाँ हो सकती हैं। प्रत्येक तथ्य का मिलान वर्तमान मान्य पाठ्यपुस्तकों, भारतीय फ़ार्माकोपिया, आधिकारिक फ़ॉर्मुलरी एवं पंजीकृत पेशेवर के मार्गदर्शन से अवश्य करें।\n"AI मेंटर", "Rx ट्यूटर" आदि सुविधाएँ नियम-आधारित अनुकूलन उपकरण हैं। वे किसी शिक्षक, फ़ार्मासिस्ट अथवा चिकित्सक का विकल्प नहीं हैं।'],
+['4. हमारे द्वारा एकत्र किया जाने वाला व्यक्तिगत डेटा', 'हम निम्नलिखित डेटा एकत्र कर सकते हैं: (क) पहचान एवं संपर्क: नाम, ईमेल, मोबाइल नंबर, भूमिका (छात्र/शिक्षक); (ख) शैक्षणिक विवरण जो आप स्वेच्छा से भरें: विश्वविद्यालय, महाविद्यालय, पाठ्यक्रम, सेमेस्टर, प्रवेश वर्ष, नामांकन/रोल नंबर, नवीनतम परिणाम, मजबूत एवं कमजोर विषय, अध्ययन के घंटे, परीक्षा लक्ष्य, करियर रुचि, शहर एवं राज्य; (ग) उपयोग डेटा: खेले गए राउंड, उत्तर, अंक, सटीकता, लिया गया समय, स्ट्रीक, अनुभव अंक (XP), रैंक, रिवीज़न कार्ड, मॉक परीक्षा परिणाम, क्लास कोड तथा समुदाय गतिविधि; (घ) आपके उपकरण पर संग्रहीत तकनीकी डेटा: थीम, भाषा, अध्याय, पसंद; तथा (ङ) आपकी सहमति का अभिलेख (नीति का संस्करण तथा स्वीकृति की तिथि एवं समय)।\nआपका पासवर्ड डेवलपर को कभी दिखाई नहीं देता। उसे खंड 7 में वर्णित प्रमाणीकरण प्रदाता द्वारा हैश रूप में संभाला एवं संग्रहीत किया जाता है।\nवैकल्पिक शैक्षणिक विवरण देना अनिवार्य नहीं है; "वैकल्पिक" चिह्नित स्थान खाली छोड़े जा सकते हैं।'],
+['5. प्रसंस्करण का उद्देश्य एवं सहमति', 'आपका व्यक्तिगत डेटा केवल इन उद्देश्यों के लिए प्रसंस्कृत किया जाता है: आपका खाता बनाना एवं सुरक्षित रखना; प्लेटफ़ॉर्म तथा उसके कठिनाई-स्तर समायोजन का संचालन, वैयक्तिकरण एवं सुधार; आपकी प्रगति दिखाना; क्लास, शिक्षक एवं समुदाय सुविधाएँ उपलब्ध कराना; परियोजना का शैक्षणिक मूल्यांकन; दुरुपयोग एवं धोखाधड़ी की रोकथाम; कानून का पालन; तथा आपके प्रश्नों एवं शिकायतों का उत्तर देना।\nआपकी सहमति स्वतंत्र, विशिष्ट, सूचित एवं असंदिग्ध है और सहमति-बॉक्स पर चिह्न लगाने की सकारात्मक कृति द्वारा दी जाती है। आप खंड 9 के अनुसार किसी भी समय सहमति वापस ले सकते हैं; किंतु इससे पूर्व में वैध रूप से किए गए प्रसंस्करण पर प्रभाव नहीं पड़ेगा और तब प्लेटफ़ॉर्म आपको सेवा देने में असमर्थ हो सकता है।\nडेवलपर आपका व्यक्तिगत डेटा बेचता नहीं है, उसे तृतीय-पक्ष विज्ञापन के लिए उपयोग नहीं करता तथा इस खंड से बाहर किसी प्रयोजन के लिए प्रोफ़ाइल बनाने में जानबूझकर उपयोग नहीं करता।'],
+['6. डेवलपर की पहुँच', 'आप स्पष्ट रूप से समझते एवं सहमत हैं कि डेवलपर के बैकएंड डेटाबेस में संग्रहीत आपका व्यक्तिगत डेटा (प्रोफ़ाइल, शैक्षणिक विवरण, प्रगति आँकड़े एवं सहमति अभिलेख सहित) बैकएंड सेवा के प्रशासन कंसोल के माध्यम से डेवलपर के लिए सुलभ है, जो खंड 5 के उद्देश्यों, जैसे तकनीकी सहायता, त्रुटि-निवारण, परियोजना का शैक्षणिक मूल्यांकन, सुरक्षा समीक्षा एवं सांख्यिकीय विश्लेषण, के लिए है।\nडेवलपर इस पहुँच का उपयोग केवल उन्हीं उद्देश्यों के लिए करेगा, डेटा को गोपनीय रखेगा, खंड 7 एवं 12 में वर्णित स्थितियों के अतिरिक्त किसी तृतीय पक्ष को प्रकट नहीं करेगा, और कोई भी शोध परिणाम केवल समेकित अथवा पहचानरहित रूप में प्रकाशित करेगा।\nउपयोगकर्ताओं के बीच दृश्यता (जैसे लीडरबोर्ड अथवा क्लास में) उतनी ही सीमित है जितनी सुविधा स्वयं दर्शाती है।'],
+['7. भंडारण, सुरक्षा एवं सेवा प्रदाता', 'डेटा का प्रसंस्करण निम्न सेवा प्रदाताओं द्वारा, जो डेवलपर के निर्देशों पर कार्य करते हैं, किया जाता है: (क) Supabase, प्रमाणीकरण, वन-टाइम पासकोड, ईमेल वितरण तथा डेटाबेस भंडारण हेतु; (ख) GitHub Pages, वेबसाइट होस्टिंग हेतु; तथा (ग) Google Fonts, अक्षर-शैलियों हेतु, जिन्हें फ़ॉन्ट लोड होते समय आपका IP पता प्राप्त हो सकता है। इनके सर्वर भारत के बाहर हो सकते हैं और आप विधि द्वारा अनुमत सीमा तक ऐसे अंतरण पर सहमति देते हैं।\nडेवलपर उचित सुरक्षा उपाय अपनाता है, जिनमें एन्क्रिप्टेड ट्रांसपोर्ट (HTTPS), भूमिका-आधारित पहुँच, डेटाबेस पर रो-लेवल सिक्योरिटी तथा वेब एप्लिकेशन में कंटेंट सिक्योरिटी पॉलिसी सम्मिलित हैं। कोई भी प्रणाली पूर्णतः सुरक्षित नहीं होती। डेवलपर पूर्ण सुरक्षा की गारंटी नहीं देता और उचित नियंत्रण से परे घटनाओं, जिनमें उपयोगकर्ता द्वारा अपने उपकरण या पासवर्ड की सुरक्षा में लापरवाही भी सम्मिलित है, से हुई अनधिकृत पहुँच के लिए उत्तरदायी नहीं होगा।\nव्यक्तिगत डेटा के उल्लंघन की स्थिति में डेवलपर प्रभावित उपयोगकर्ताओं तथा लागू कानून द्वारा अपेक्षित प्राधिकारी को सूचित करेगा।'],
+['8. प्रतिधारण एवं विलोपन', 'व्यक्तिगत डेटा आपका खाता सक्रिय रहने तक, तथा खंड 5 के उद्देश्यों अथवा कानून की आवश्यकता के अनुसार आगे की अवधि तक, रखा जाता है। खाता हटाने पर आपकी प्रोफ़ाइल एवं प्रगति प्लेटफ़ॉर्म से मिटा दी जाती है; बैकअप या लॉग में प्रतियाँ सीमित अवधि तक रह सकती हैं और बाद में अधिलेखित हो जाती हैं। जो गुमनाम अथवा समेकित डेटा आपकी पहचान नहीं कराता, वह रखा जा सकता है।\nखाता-विलोपन का विकल्प आपकी प्रोफ़ाइल के "गोपनीयता एवं खाता" अनुभाग में रखा गया है। विलोपन का अनुरोध खंड 20 में दिए संपर्क पर भी भेजा जा सकता है।'],
+['9. आपके अधिकार एवं शिकायत निवारण', 'लागू कानून, जिनमें डिजिटल पर्सनल डेटा प्रोटेक्शन अधिनियम, 2023 सम्मिलित है, के अधीन आपको अधिकार है कि: प्रसंस्कृत व्यक्तिगत डेटा एवं प्रसंस्करण गतिविधियों का सार प्राप्त करें; अपने डेटा के सुधार, पूर्णता एवं अद्यतन का अनुरोध करें; डेटा मिटाने का अनुरोध करें; सहमति वापस लें; मृत्यु अथवा अक्षमता की स्थिति में अपने अधिकारों के प्रयोग हेतु किसी अन्य को नामित करें; तथा अपनी शिकायत का निवारण कराएँ।\nअधिकांश विवरण आप अपने प्रोफ़ाइल पृष्ठ पर स्वयं सुधार सकते हैं। अन्य अनुरोधों या शिकायतों हेतु खंड 20 में दिए शिकायत अधिकारी को लिखें। डेवलपर बहत्तर (72) घंटे में पावती देगा तथा तीस (30) दिनों में, अथवा कानून द्वारा निर्धारित कम अवधि में, निपटान का प्रयास करेगा। असंतुष्ट रहने पर आप भारतीय डेटा संरक्षण बोर्ड अथवा किसी सक्षम प्राधिकारी से संपर्क कर सकते हैं।'],
+['10. उपयोगकर्ता के दायित्व एवं निषिद्ध आचरण', 'आप: अपने लॉगिन विवरण गोपनीय रखेंगे और अपने खाते के अंतर्गत सभी गतिविधियों के लिए उत्तरदायी रहेंगे; सटीक जानकारी देंगे; तथा प्लेटफ़ॉर्म का उपयोग केवल वैध, शैक्षिक उद्देश्यों के लिए करेंगे।\nआप: प्लेटफ़ॉर्म, उसके बैकएंड, अन्य उपयोगकर्ताओं के डेटा अथवा किसी खाते तक अनधिकृत पहुँच का प्रयास नहीं करेंगे; लिखित अनुमति के बिना कमज़ोरियों की जाँच, स्कैन या परीक्षण नहीं करेंगे; मैलवेयर नहीं डालेंगे; प्लेटफ़ॉर्म या सामग्री की स्क्रेपिंग, प्रतिलिपि, मिरर, रिवर्स-इंजीनियरिंग या पुनर्विक्रय नहीं करेंगे; अंक या रैंक बढ़ाने हेतु स्वचालित उपकरणों का उपयोग नहीं करेंगे; किसी का प्रतिरूपण नहीं करेंगे; अवैध, मानहानिकारक, अश्लील, उत्पीड़क अथवा अधिकार-भंग करने वाली सामग्री नहीं डालेंगे; तथा सूचना प्रौद्योगिकी अधिनियम, 2000 एवं उसके अंतर्गत बने नियमों या किसी अन्य कानून का उल्लंघन करने वाले ढंग से प्लेटफ़ॉर्म का उपयोग नहीं करेंगे।\nइस खंड के उल्लंघन पर निलंबन, समापन एवं विधिक कार्रवाई हो सकती है।'],
+['11. बौद्धिक संपदा', 'प्लेटफ़ॉर्म, उसका डिज़ाइन, सॉफ़्टवेयर, संरचना, मौलिक पाठ, नोट्स, प्रश्न, ग्राफ़िक्स, "DvS Creation" एवं "PharmaSim" नाम डेवलपर की संपत्ति हैं अथवा वैध अनुमति से प्रयुक्त हैं और लागू कॉपीराइट एवं संबंधित कानूनों से संरक्षित हैं। आपको अध्ययन हेतु प्लेटफ़ॉर्म के उपयोग का सीमित, व्यक्तिगत, अनन्य-रहित, अहस्तांतरणीय एवं प्रतिसंहरणीय लाइसेंस दिया जाता है। अन्य कोई अधिकार प्रदान नहीं किया जाता।\nउल्लिखित औषधि नाम, ट्रेडमार्क एवं पाठ्यपुस्तकों के शीर्षक अपने-अपने स्वामियों के हैं और केवल पहचान एवं शिक्षा हेतु प्रयुक्त हैं। यदि आपको लगे कि कोई सामग्री आपके अधिकारों का उल्लंघन करती है, तो खंड 20 पर लिखें; उसकी जाँच की जाएगी और उचित होने पर हटाया जाएगा।'],
+['12. डेटा का प्रकटीकरण', 'व्यक्तिगत डेटा प्रकट नहीं किया जाएगा, सिवाय: खंड 7 के सेवा प्रदाताओं को; आपके शिक्षक अथवा क्लास प्रशासक को, जहाँ आप कोई क्लास जॉइन करते हैं और केवल उतना जितना क्लास सुविधा दर्शाती है; जहाँ कानून, न्यायालय के आदेश अथवा सक्षम प्राधिकारी के वैध अनुरोध से अपेक्षित हो; डेवलपर, उपयोगकर्ताओं अथवा जनता के अधिकारों, संपत्ति या सुरक्षा की रक्षा हेतु; अथवा आपकी अतिरिक्त सहमति से।'],
+['13. वारंटी अस्वीकरण', 'प्लेटफ़ॉर्म "जैसा है" एवं "जैसा उपलब्ध है" आधार पर, विधि द्वारा अनुमत अधिकतम सीमा तक, किसी भी प्रकार की प्रत्यक्ष या अप्रत्यक्ष वारंटी के बिना प्रदान किया जाता है, जिसमें व्यापारिकता, विशेष प्रयोजन हेतु उपयुक्तता, सटीकता, पूर्णता, उपलब्धता, निर्बाध या त्रुटिरहित संचालन तथा अधिकार-अनुल्लंघन सम्मिलित हैं। सामग्री बिना सूचना बदली, अपूर्ण हो सकती है या हटाई जा सकती है।'],
+['14. दायित्व की सीमा एवं क्षतिपूर्ति', 'विधि द्वारा अनुमत अधिकतम सीमा तक, प्लेटफ़ॉर्म के उपयोग या अनुपयोग, उसकी सामग्री पर निर्भरता, अथवा आपके द्वारा लिए गए किसी नैदानिक, औषधि-वितरण या व्यावसायिक निर्णय से उत्पन्न किसी भी प्रत्यक्ष, अप्रत्यक्ष, आनुषंगिक, विशेष, परिणामी या दंडात्मक हानि, जिसमें डेटा, अंक, परीक्षा परिणाम, रोज़गार, लाभ या साख की हानि सम्मिलित है, के लिए डेवलपर उत्तरदायी नहीं होगा। जहाँ दायित्व को बाहर नहीं रखा जा सकता, वहाँ वह पिछले बारह माह में आपके द्वारा डेवलपर को प्लेटफ़ॉर्म हेतु भुगतान की राशि तक सीमित होगा, जो निःशुल्क सेवा के लिए शून्य है।\nआप इस नीति के उल्लंघन, प्लेटफ़ॉर्म के दुरुपयोग अथवा किसी कानून या तृतीय-पक्ष अधिकार के उल्लंघन से उत्पन्न दावों, हानियों एवं व्ययों, जिनमें उचित विधिक शुल्क सम्मिलित है, से डेवलपर को क्षतिपूर्ति देने एवं सुरक्षित रखने के लिए सहमत हैं।'],
+['15. योजनाएँ, मूल्य एवं भुगतान', 'प्रोटोटाइप में दिखाई गई प्रीमियम योजनाएँ एवं मूल्य केवल प्रस्ताव हैं। वर्तमान में कोई भुगतान नहीं लिया जाता। यदि सशुल्क योजनाएँ आरंभ होंगी, तो कोई भुगतान स्वीकार करने से पूर्व मूल्य, कर, बिलिंग एवं वापसी संबंधी पृथक शर्तें प्रकाशित की जाएँगी।'],
+['16. तृतीय-पक्ष लिंक एवं सेवाएँ', 'प्लेटफ़ॉर्म तृतीय-पक्ष वेबसाइटों (जैसे LinkedIn) के लिंक दे सकता है। डेवलपर का उन पर नियंत्रण नहीं है और वह उनकी सामग्री, उपलब्धता अथवा गोपनीयता व्यवहार के लिए उत्तरदायी नहीं है। उनका उपयोग अपने जोखिम पर करें और उनकी नीतियाँ पढ़ें।'],
+['17. निलंबन एवं समापन', 'यदि आप इस नीति का उल्लंघन करते हैं, कानून द्वारा अपेक्षित हो, अथवा सेवा जारी रखना असुरक्षित या अव्यावहारिक हो, तो डेवलपर सूचना सहित या रहित आपकी पहुँच निलंबित, प्रतिबंधित अथवा समाप्त कर सकता है। आप किसी भी समय प्लेटफ़ॉर्म का उपयोग बंद कर सकते हैं और अपना खाता हटा सकते हैं। जो खंड अपनी प्रकृति से समापन के बाद भी लागू रहने चाहिए (खंड 3, 11, 13, 14, 18 एवं 19 सहित), वे लागू रहेंगे।'],
+['18. संशोधन', 'डेवलपर समय-समय पर इस नीति में संशोधन कर सकता है। संस्करण की तिथि शीर्ष पर दर्शाई गई है। महत्वपूर्ण परिवर्तनों की सूचना प्लेटफ़ॉर्म पर दी जाएगी, और जहाँ परिवर्तन आपके व्यक्तिगत डेटा के उपयोग को प्रभावित करे, वहाँ नई सहमति माँगी जाएगी। सूचना के बाद उपयोग जारी रखना संशोधित नीति की स्वीकृति माना जाएगा, सिवाय जहाँ कानून नई सहमति अपेक्षित करता हो।'],
+['19. शासकीय विधि, क्षेत्राधिकार एवं सामान्य प्रावधान', 'यह नीति भारत के कानूनों द्वारा शासित है। उपभोक्ता अथवा डेटा संरक्षण प्राधिकारी के पास जाने के आपके किसी अनिवार्य अधिकार के अधीन, रायपुर, छत्तीसगढ़ के न्यायालयों का अनन्य क्षेत्राधिकार होगा। पक्षकार पहले तीस (30) दिन तक लिखित सूचना एवं वार्ता द्वारा विवाद को सौहार्दपूर्ण ढंग से सुलझाने का प्रयास करेंगे।\nयदि कोई प्रावधान अवैध या अप्रवर्तनीय पाया जाए, तो शेष प्रावधान लागू रहेंगे। किसी अधिकार को लागू न करना उसका त्याग नहीं है। यह नीति इसके विषय पर आपके एवं डेवलपर के मध्य संपूर्ण करार है और पूर्व समझ का स्थान लेती है। उचित नियंत्रण से परे घटनाओं (अप्रत्याशित घटना) से हुई देरी या विफलता के लिए कोई पक्ष उत्तरदायी नहीं होगा। आप इस नीति को समनुदेशित नहीं कर सकते; डेवलपर इसे प्लेटफ़ॉर्म के उत्तराधिकारी को समनुदेशित कर सकता है। शीर्षक केवल सुविधा हेतु हैं। यह नीति अंग्रेज़ी, हिन्दी एवं हिंग्लिश में बनाई गई है; अर्थ में विरोध होने पर अंग्रेज़ी पाठ मान्य होगा।'],
+['20. संपर्क एवं शिकायत अधिकारी', 'नाम: दिग्विजय सिंह, डेवलपर एवं शिकायत अधिकारी।\nईमेल: digvijay.uid17@gmail.com\nपत्राचार का पता: यूनिवर्सिटी इंस्टीट्यूट ऑफ़ फ़ार्मेसी, पं. रविशंकर शुक्ल विश्वविद्यालय, रायपुर, छत्तीसगढ़, भारत।']
+]},
+hl: { name: 'Hinglish', title: 'User Policy, Terms of Use aur Privacy Notice', sub: 'PharmaSim AI. Version ' + POLICY_V + '. Register karne ya Platform use karna jaari rakhne se pehle har clause dhyan se padhiye.', s: [
+['1. Shuruaat aur Definitions', 'Yeh User Policy ("Policy") aapke ("User") aur Digvijay Singh ("Developer") ke beech ek binding agreement hai. Developer University Institute of Pharmacy, Pt. Ravishankar Shukla University, Raipur, Chhattisgarh ka B.Pharm student hai aur PharmaSim AI website, web app aur isse jude sabhi content ("Platform") ka owner aur operator hai.\n"Personal Data" ka matlab kisi pehchaane ja sakne wale vyakti ka woh data hai jo aap dete hain ya Platform use karne se ban jaata hai. "Processing" me collect karna, record, store, use, share, change aur delete karna shamil hai.\nConsent box tick karke, register ya login karke, ya Platform use karte rehkar aap confirm karte hain ki aapne is Policy ka har clause padha, samjha aur maan liya hai.'],
+['2. Eligibility aur Capacity', 'Platform pharmacy education se jude students, teachers aur logon ke liye hai. User ki umar kam se kam 18 saal honi chahiye. 18 saal se kam umar ka vyakti sirf parent ya lawful guardian ki verifiable consent aur nigrani me use kar sakta hai, aur woh guardian uski taraf se is Policy se bound honge.\nAap declare karte hain ki aapki di hui jaankari sahi, accurate aur poori hai aur aap Indian Contract Act, 1872 ke tahat contract karne ke liye competent hain. Yeh declaration jhooti nikle to Developer account refuse ya cancel kar sakta hai.'],
+['3. Educational Purpose aur Medical Disclaimer', 'Platform ek training simulator aur prototype hai. Yahan dikhaye gaye saare patients, prescriptions, cases, doses, prices, bills aur statistics simulated ya sample data hain, jab tak clearly alag na likha ho.\nPlatform par kuch bhi medical, pharmaceutical, clinical, legal ya professional advice nahi hai aur use aisa nahi maana jaayega. Platform ko kabhi bhi kisi asli patient ko dawa likhne, dene, dose tay karne, counsel karne ya ilaaj ke liye use mat kijiye. Clinical notes draft hain, faculty review baaki hai aur unme galtiyan ho sakti hain. Har fact ko current approved textbooks, Indian Pharmacopoeia, official formularies aur registered professional ki guidance se zaroor verify kijiye.\n"AI mentor", "Rx tutor" jaise features rule-based adaptive tools hain. Yeh teacher, pharmacist ya doctor ka substitute nahi hain.'],
+['4. Hum Kaun Sa Personal Data Collect Karte Hain', 'Hum yeh collect kar sakte hain: (a) identity aur contact data: naam, email, mobile number, role (student ya faculty); (b) academic details jo aap khud bharein: university, college, course, semester, admission year, enrolment ya roll number, latest result, strong aur weak subjects, study hours, exam goal, career interest, city aur state; (c) usage data: khele gaye rounds, answers, scores, accuracy, time, streak, XP, rank, revision cards, mock exam results, class code aur community activity; (d) aapke device par stored technical data: theme, language, chapter, preferences; aur (e) aapki consent ka record (Policy version aur accept karne ki date aur time).\nAapka password Developer ko kabhi dikhta nahi. Use clause 7 me bataye gaye authentication provider hashed form me sambhalta aur store karta hai.\nOptional academic details dena zaroori nahi hai. "Optional" likhe fields khali chhode ja sakte hain.'],
+['5. Processing ka Purpose aur Consent', 'Aapka Personal Data sirf in purposes ke liye process hota hai: account banana aur secure rakhna; Platform aur uske difficulty adjustment ko chalana, personalise karna aur behtar banana; aapki progress dikhana; class, faculty aur community features dena; project ka academic evaluation; misuse aur fraud rokna; kanoon ka paalan; aur aapke sawal aur shikayat ka jawab dena.\nAapki consent free, specific, informed aur unambiguous hai aur consent box tick karne ke affirmative act se di jaati hai. Aap clause 9 ke anusaar kabhi bhi consent wapas le sakte hain, lekin isse pehle ki lawful processing par asar nahi padega aur tab Platform aapko service nahi de paayega.\nDeveloper aapka Personal Data bechta nahi hai, third-party advertising ke liye use nahi karta aur is clause ke bahar kisi purpose ke liye profile banane me jaan-boojhkar use nahi karta.'],
+['6. Developer ka Access', 'Aap clearly samajhte aur maante hain ki Developer ke backend database me stored aapka Personal Data (profile, academic details, progress statistics aur consent record sahit) backend service ke admin console ke zariye Developer ko accessible hai, clause 5 ke purposes ke liye, jaise technical support, debugging, project ka academic evaluation, security review aur statistical analysis.\nDeveloper is access ko sirf unhi purposes ke liye use karega, data ko confidential rakhega, clause 7 aur 12 me bataye cases ke alawa kisi third party ko disclose nahi karega, aur koi bhi research result sirf aggregated ya de-identified form me publish karega.\nUsers ke beech visibility (jaise leaderboard ya class me) utni hi limited hai jitni feature khud dikhata hai.'],
+['7. Storage, Security aur Service Providers', 'Data ko yeh service providers process karte hain, jo Developer ke instructions par kaam karte hain: (a) Supabase, authentication, one-time passcodes, email delivery aur database storage ke liye; (b) GitHub Pages, website hosting ke liye; aur (c) Google Fonts, typefaces ke liye, jisko font load hote waqt aapka IP address mil sakta hai. Unke servers India ke bahar ho sakte hain aur aap kanoon ki anumati ki had tak is transfer ke liye consent dete hain.\nDeveloper reasonable security practices apnata hai, jaise encrypted transport (HTTPS), role-based access, database par row-level security aur web app me Content Security Policy. Koi bhi system poori tarah secure nahi hota. Developer absolute security ki guarantee nahi deta aur reasonable control se bahar ki ghatnaon, jinme User ki apne device ya password ki suraksha me laparwahi bhi shamil hai, unse hui unauthorised access ke liye liable nahi hoga.\nPersonal data breach hone par Developer affected Users ko aur kanoon se zaroori authority ko inform karega.'],
+['8. Retention aur Deletion', 'Personal Data tab tak rakha jaata hai jab tak aapka account active hai, aur clause 5 ke purposes ya kanoon ki zaroorat ke anusaar aage ki avadhi tak. Account delete karne par aapki profile aur progress Platform se mita di jaati hai; backups ya logs me copies kuch limited time tak reh sakti hain aur phir overwrite ho jaati hain. Jo anonymised ya aggregated data aapko identify nahi karta, woh rakha ja sakta hai.\nAccount-deletion ka option aapki profile ke "Privacy aur Account" section me rakha gaya hai. Deletion request clause 20 ke contact par bhi bheji ja sakti hai.'],
+['9. Aapke Rights aur Grievance Redressal', 'Lagu kanoon, jisme Digital Personal Data Protection Act, 2023 shamil hai, ke adheen aapko right hai ki: process kiye gaye Personal Data aur processing activities ka summary lein; apne data ko correct, complete aur update karwayein; data erase karne ki request karein; consent wapas lein; apni maut ya incapacity ki sthiti me apne rights ke liye kisi aur ko nominate karein; aur apni shikayat ka nivaran karwayein.\nZyadatar details aap apne profile page par khud sudhaar sakte hain. Doosri requests ya shikayat ke liye clause 20 ke Grievance Officer ko likhiye. Developer 72 ghante me acknowledge karega aur 30 din me, ya kanoon ki tay kam avadhi me, nipatane ki koshish karega. Santusht na hone par aap Data Protection Board of India ya kisi competent authority ke paas ja sakte hain.'],
+['10. User ki Zimmedariyan aur Prohibited Conduct', 'Aap: apne login credentials confidential rakhenge aur apne account ki sabhi activity ke liye zimmedar rahenge; sahi jaankari denge; aur Platform ko sirf lawful, educational purposes ke liye use karenge.\nAap yeh nahi karenge: Platform, uske backend, dusre Users ke data ya kisi account tak unauthorised access ki koshish; likhit permission ke bina vulnerabilities ki jaanch, scan ya test; malware daalna; Platform ya content ko scrape, copy, mirror, reverse-engineer ya resell karna; score ya rank badhane ke liye automated tools use karna; kisi ka impersonation; unlawful, defamatory, obscene, harassing ya infringing content daalna; aur Information Technology Act, 2000 aur uske rules ya kisi bhi anya kanoon ka ulanghan karte hue Platform use karna.\nIs clause ke ulanghan par suspension, termination aur legal action ho sakti hai.'],
+['11. Intellectual Property', 'Platform, uska design, software, structure, original text, notes, questions, graphics, "DvS Creation" aur "PharmaSim" naam Developer ki property hain ya lawful permission se use hue hain aur lagu copyright aur related kanoon se protected hain. Aapko padhai ke liye Platform use karne ka limited, personal, non-exclusive, non-transferable aur revocable licence diya jaata hai. Koi aur right nahi diya jaata.\nJo drug names, trademarks aur textbook titles mention hote hain woh apne-apne owners ke hain aur sirf pehchaan aur education ke liye use hue hain. Agar aapko lagta hai ki koi content aapke rights ka ulanghan karta hai, to clause 20 par likhiye; uski jaanch hogi aur uchit hone par hata diya jaayega.'],
+['12. Data ka Disclosure', 'Personal Data disclose nahi kiya jaayega, siway: clause 7 ke service providers ko; aapke teacher ya class administrator ko, jahan aap koi class join karte hain aur sirf utna jitna class feature dikhata hai; jahan kanoon, court order ya competent authority ki lawful request se zaroori ho; Developer, Users ya public ke rights, property ya safety ki raksha ke liye; ya aapki additional consent se.'],
+['13. Warranty Disclaimer', 'Platform "as is" aur "as available" basis par, kanoon ki anumati ki adhikatam had tak, bina kisi express ya implied warranty ke diya jaata hai, jisme merchantability, kisi khaas purpose ke liye fitness, accuracy, completeness, availability, uninterrupted ya error-free operation aur non-infringement shamil hain. Content bina notice ke badal sakta hai, adhura ho sakta hai ya hataya ja sakta hai.'],
+['14. Liability ki Seema aur Indemnity', 'Kanoon ki anumati ki adhikatam had tak, Platform ke use ya non-use, uske content par bharosa, ya aapke dwara liye gaye kisi clinical, dispensing ya professional decision se hone wale kisi bhi direct, indirect, incidental, special, consequential ya punitive nuksaan, jisme data, marks, exam results, naukri, profit ya goodwill ka nuksaan shamil hai, ke liye Developer liable nahi hoga. Jahan liability exclude nahi ho sakti, wahan woh pichhle 12 mahine me aapke dwara Developer ko Platform ke liye diye gaye amount tak limited hogi, jo free service ke liye zero hai.\nAap is Policy ke breach, Platform ke misuse ya kisi kanoon ya third-party right ke ulanghan se hone wale claims, losses aur expenses, jisme reasonable legal fees shamil hain, se Developer ko indemnify karne aur surakshit rakhne ke liye sahmat hain.'],
+['15. Plans, Pricing aur Payments', 'Prototype me dikhaye gaye Premium plans aur prices sirf proposals hain. Abhi koi payment nahi liya jaata. Agar paid plans shuru hue to koi bhi payment lene se pehle price, taxes, billing aur refunds ki alag terms publish ki jaayengi.'],
+['16. Third-party Links aur Services', 'Platform third-party websites (jaise LinkedIn) ke links de sakta hai. Developer ka un par control nahi hai aur woh unke content, availability ya privacy practices ke liye zimmedar nahi hai. Unhe apne risk par use kijiye aur unki policies padhiye.'],
+['17. Suspension aur Termination', 'Agar aap is Policy ka ulanghan karte hain, kanoon se zaroori ho, ya service chalana unsafe ya impracticable ho, to Developer notice ke saath ya bina aapka access suspend, restrict ya terminate kar sakta hai. Aap kabhi bhi Platform use karna band kar sakte hain aur apna account delete kar sakte hain. Jo clauses apni prakriti se termination ke baad bhi lagu rehne chahiye (clause 3, 11, 13, 14, 18 aur 19 sahit), woh lagu rahenge.'],
+['18. Amendments', 'Developer samay-samay par is Policy me badlaav kar sakta hai. Version ki date upar dikhayi gayi hai. Mahatvapurn badlaavon ki soochna Platform par di jaayegi, aur jahan badlaav aapke Personal Data ke use ko affect kare wahan nayi consent maangi jaayegi. Notice ke baad use jaari rakhna revised Policy ki sweekriti maana jaayega, siway jahan kanoon nayi consent maange.'],
+['19. Governing Law, Jurisdiction aur General Provisions', 'Yeh Policy India ke kanoon se governed hai. Consumer ya data protection authority ke paas jaane ke aapke kisi mandatory right ke adheen, Raipur, Chhattisgarh ki courts ka exclusive jurisdiction hoga. Dono pakshkar pehle 30 din tak likhit notice aur baatcheet se vivaad ko aapsi sehmati se suljhane ki koshish karenge.\nAgar koi provision invalid ya unenforceable paya jaaye to baaki provisions lagu rahenge. Kisi right ko enforce na karna uska waiver nahi hai. Yeh Policy is vishay par aapke aur Developer ke beech poora agreement hai aur pehle ki samajh ko replace karti hai. Reasonable control se bahar ki ghatnaon (force majeure) se hui deri ya failure ke liye koi pakshkar liable nahi hoga. Aap is Policy ko assign nahi kar sakte; Developer ise Platform ke successor ko assign kar sakta hai. Headings sirf suvidha ke liye hain. Yeh Policy English, Hindi aur Hinglish me banayi gayi hai; matlab me virodh hone par English text maanya hoga.'],
+['20. Contact aur Grievance Officer', 'Naam: Digvijay Singh, Developer aur Grievance Officer.\nEmail: digvijay.uid17@gmail.com\nPatra-vyavhar ka pata: University Institute of Pharmacy, Pt. Ravishankar Shukla University, Raipur, Chhattisgarh, India.']
+]}
+};
+
+/* ---- policy modal ---- */
+function openPolicy(lang, onAccept) {
+  let m = $('#polmodal'); if (m) m.remove();
+  const L0 = POLICY[lang] ? lang : 'en';
+  m = document.createElement('div'); m.id = 'polmodal'; m.className = 'polmodal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'User Policy');
+  const draw = lg => {
+    const P = POLICY[lg];
+    m.innerHTML = '<div class="polbox"><div class="polhead"><div class="poltabs" role="tablist">' + Object.keys(POLICY).map(k => '<button type="button" role="tab" data-pl="' + k + '" aria-selected="' + (k === lg) + '">' + POLICY[k].name + '</button>').join('') + '</div><button type="button" class="polx" aria-label="Close">&times;</button></div>' +
+      '<div class="polbody" tabindex="0" lang="' + (lg === 'hi' ? 'hi' : 'en') + '"><h2>' + esc(P.title) + '</h2><p class="mut">' + esc(P.sub) + '</p>' +
+      '<nav class="poltoc" aria-label="Clauses">' + P.s.map((x, i) => '<a href="#" data-pj="' + i + '">' + esc(x[0]) + '</a>').join('') + '</nav>' +
+      P.s.map((x, i) => '<section id="pl-' + i + '"><h3>' + esc(x[0]) + '</h3>' + x[1].split('\n').map(t => '<p>' + esc(t) + '</p>').join('') + '</section>').join('') +
+      '<p class="mut">Draft prepared for a student project. The Developer recommends independent legal review before commercial launch.</p></div>' +
+      '<div class="polfoot"><button type="button" class="btn" data-pc>Close</button>' + (onAccept ? '<button type="button" class="btn primary" data-pa>I have read and accept</button>' : '') + '</div></div>';
+    $$('[data-pl]', m).forEach(b => b.addEventListener('click', () => draw(b.dataset.pl)));
+    $$('[data-pj]', m).forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = $('#pl-' + a.dataset.pj, m); if (t) t.scrollIntoView({ block: 'start' }); }));
+    const close = () => { m.remove(); document.removeEventListener('keydown', esc2); if (last) last.focus(); };
+    $('.polx', m).addEventListener('click', close); $('[data-pc]', m).addEventListener('click', close);
+    const pa = $('[data-pa]', m); if (pa) pa.addEventListener('click', () => { onAccept(); close(); });
+    m._close = close;
+  };
+  const last = document.activeElement;
+  const esc2 = e => { if (e.key === 'Escape' && m._close) m._close(); };
+  document.addEventListener('keydown', esc2);
+  document.body.appendChild(m); draw(L0); $('.polx', m).focus();
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('[data-policy]'); if (!a) return;
+  e.preventDefault();
+  const lg = (store.get && store.get('pharmasim.lang')) || null;
+  openPolicy(lg === 'hi' ? 'hi' : lg === 'hl' ? 'hl' : 'en', a.dataset.policy === 'accept' ? () => { const c = $('#lpol'); if (c) c.checked = true; } : null);
+});
+
+/* ---- backend sync (Supabase table student_profiles, row-level security) ---- */
+function bsyncOn() { try { return !!(sessionStorage.getItem('pharmasim.sbt') && sessionStorage.getItem('pharmasim.sbu')); } catch (e) { return false; } }
+async function bsync() {
+  try {
+    if (!bsyncOn() || typeof OTP_CONFIG === 'undefined' || !OTP_CONFIG.supabaseUrl) return false;
+    const p = profile(); if (!p || p.guest) return false;
+    const st = stats(), rk = typeof rankOf === 'function' ? rankOf(st.xp) : { label: '' };
+    const body = { id: sessionStorage.getItem('pharmasim.sbu'), email: p.email || null, name: p.name || null, role: p.role || 'student', details: p.det || {}, stats: { xp: st.xp, rank: rk.label, rounds: st.sessions, accuracy: st.tot ? Math.round(100 * st.cor / st.tot) : null, streak: st.streak }, consent_version: p.consent ? p.consent.v : null, consent_at: p.consent ? p.consent.at : null, updated_at: new Date().toISOString() };
+    const r = await fetch(SB('/rest/v1/student_profiles?on_conflict=id'), { method: 'POST', headers: Object.assign({}, otpHead(sessionStorage.getItem('pharmasim.sbt')), { Prefer: 'resolution=merge-duplicates,return=minimal' }), body: JSON.stringify(body) });
+    return r.ok;
+  } catch (e) { return false; }
+}
+
+/* ---- profile tabs: Overview, My details, Privacy and account ---- */
+const DET_FIELDS = [
+  ['uni', 'University', 'text', 'Pt. Ravishankar Shukla University', 60], ['col', 'College or institute', 'text', 'University Institute of Pharmacy', 70],
+  ['course', 'Course', 'sel', ['B.Pharm', 'D.Pharm', 'M.Pharm', 'Pharm.D', 'Other']], ['sem', 'Current semester', 'sel', ['1', '2', '3', '4', '5', '6', '7', '8']],
+  ['adm', 'Year of admission', 'sel', ['2021', '2022', '2023', '2024', '2025', '2026']], ['grad', 'Expected graduation', 'sel', ['2026', '2027', '2028', '2029', '2030']],
+  ['roll', 'Enrolment or roll number (optional)', 'text', 'Optional', 20], ['res', 'Latest result, SGPA or percentage (optional)', 'text', 'e.g. 8.2 SGPA', 12],
+  ['strong', 'Strongest subjects', 'text', 'e.g. Pharmacology', 80], ['weak', 'Subjects you find hard', 'text', 'e.g. Pharmaceutics', 80],
+  ['hrs', 'Study hours per day', 'sel', ['Under 1', '1 to 2', '2 to 4', '4 to 6', 'More than 6']], ['exam', 'Main exam goal', 'sel', ['University exams', 'GPAT', 'NIPER JEE', 'Pharmacist registration', 'Drug Inspector', 'Other']],
+  ['career', 'Career interest', 'sel', ['Community pharmacy', 'Hospital and clinical pharmacy', 'Regulatory affairs', 'Pharma industry', 'Research', 'Higher studies abroad', 'Not decided']], ['intern', 'Internship or work experience', 'sel', ['None yet', 'Under 3 months', '3 to 6 months', 'More than 6 months']],
+  ['city', 'City', 'text', 'e.g. Raipur', 30], ['state', 'State', 'text', 'e.g. Chhattisgarh', 30],
+  ['goal2', 'What do you want from PharmaSim? (optional)', 'text', 'In one line', 140]
+];
+function detField(f, d) {
+  const v = d[f[0]] || '', id = 'pd_' + f[0];
+  if (f[2] === 'sel') return '<div class="field"><label for="' + id + '">' + f[1] + '</label><select id="' + id + '" data-pf="' + f[0] + '"><option value="">Select</option>' + f[3].map(o => '<option' + (v === o ? ' selected' : '') + '>' + o + '</option>').join('') + '</select></div>';
+  return '<div class="field"><label for="' + id + '">' + f[1] + '</label><input id="' + id + '" data-pf="' + f[0] + '" maxlength="' + f[4] + '" placeholder="' + esc(f[3]) + '" value="' + esc(v) + '"></div>';
+}
+function extraFields() { const d = {}; $$('[data-pf]').forEach(e => { d[e.dataset.pf] = (e.value || '').trim(); }); return { det: d }; }
+function profileTabs() {
+  const el = $('#profile'); if (!el || el.querySelector('.ptabs') || !$('#pform')) return;
+  const p = profile() || {}, d = p.det || {};
+  const head = el.querySelector('.profhead'), kp = el.querySelector('.kpis'), grids = $$('.revgrid', el), danger = el.querySelector('.dangercard');
+  const form = $('#pform'), plan = form.nextElementSibling;
+  const tabs = document.createElement('div'); tabs.className = 'ptabs'; tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Profile sections');
+  tabs.innerHTML = [['ov', 'Overview'], ['dt', 'My details'], ['pv', 'Privacy and account']].map((t, i) => '<button type="button" role="tab" id="pt-' + t[0] + '" data-pt="' + t[0] + '" aria-selected="' + (i === 0) + '" tabindex="' + (i ? -1 : 0) + '">' + t[1] + '</button>').join('');
+  const mk = id => { const s = document.createElement('div'); s.className = 'ppanel'; s.id = 'pp-' + id; s.setAttribute('role', 'tabpanel'); s.setAttribute('aria-labelledby', 'pt-' + id); s.hidden = id !== 'ov'; return s; };
+  const ov = mk('ov'), dt = mk('dt'), pv = mk('pv');
+  head.insertAdjacentElement('afterend', tabs); tabs.insertAdjacentElement('afterend', ov); ov.insertAdjacentElement('afterend', dt); dt.insertAdjacentElement('afterend', pv);
+  [kp, grids[0]].forEach(n => n && ov.appendChild(n));
+  if (plan) ov.appendChild(plan);
+  /* details form: extend with academic fields */
+  const sv = form.querySelector('button[type=submit]');
+  const ex = document.createElement('div'); ex.className = 'detgrid';
+  ex.innerHTML = '<p class="lab" style="grid-column:1/-1;margin-top:6px">Academic details <span class="mut">(all optional)</span></p>' + DET_FIELDS.map(f => detField(f, d)).join('');
+  sv.parentNode.insertBefore(ex, sv);
+  const note = document.createElement('p'); note.className = 'mut'; note.style.cssText = 'margin:10px 0'; note.innerHTML = 'Saved with your account and visible to the Developer for support and academic evaluation, as described in the <a href="#" data-policy>User Policy</a>.';
+  sv.parentNode.insertBefore(note, sv);
+  const hd = form.querySelector('h3'); if (hd) hd.textContent = 'My details';
+  form.classList.add('wide');
+  dt.appendChild(grids[1] ? grids[1] : form); if (grids[1]) { /* grid holds form (and maybe plan); keep form only */ }
+  /* privacy panel */
+  const cs = p.consent ? 'Accepted version ' + p.consent.v + ' on ' + new Date(p.consent.at).toLocaleString() : 'Not recorded for this device (guest or older account).';
+  const box = document.createElement('div'); box.className = 'card';
+  box.innerHTML = '<h3>Privacy</h3><p class="muted">Consent: ' + esc(cs) + '</p><p class="muted">Your account details and progress summary are stored on the Developer\u2019s backend so that support and evaluation are possible. Read the full policy in English, Hindi or Hinglish.</p>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn" data-policy="read">Read User Policy</button><button type="button" class="btn" id="pexport">Download my data</button><button type="button" class="btn" id="psyncnow">Sync to backend now</button></div><p class="mut" id="psyncmsg" role="status" style="margin-top:8px"></p>';
+  pv.appendChild(box);
+  if (danger) {
+    const det = document.createElement('details'); det.className = 'deepdel'; det.innerHTML = '<summary>Advanced account actions</summary>';
+    det.appendChild(danger); pv.appendChild(det);
+    const dfm = $('#delform'); if (dfm) { const f = document.createElement('div'); f.className = 'field'; f.innerHTML = '<label for="delconfirm">Type DELETE to confirm</label><input id="delconfirm" autocomplete="off" placeholder="DELETE">'; dfm.insertBefore(f, dfm.querySelector('#delerr')); dfm.addEventListener('submit', ev => { if ($('#delconfirm').value.trim() !== 'DELETE') { ev.preventDefault(); ev.stopImmediatePropagation(); const er = $('#delerr'); er.hidden = false; er.textContent = 'Type the word DELETE exactly to continue.'; } }, true); }
+  }
+  $('#pexport').addEventListener('click', () => {
+    const data = { profile: Object.assign({}, profile(), { pw: undefined }), stats: stats(), history: history, exported: new Date().toISOString() };
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); a.download = 'pharmasim-my-data.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  });
+  $('#psyncnow').addEventListener('click', async () => { const ok = await bsync(); $('#psyncmsg').textContent = ok ? 'Synced.' : (bsyncOn() ? 'Could not sync. Check the connection and try again.' : 'Log in with your account in this session to sync (guest or offline mode does not sync).'); });
+  const pick = b => { $$('[data-pt]', tabs).forEach(t => { const on = t === b; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; $('#pp-' + t.dataset.pt).hidden = !on; }); };
+  tabs.addEventListener('click', e => { const b = e.target.closest('[data-pt]'); if (b) pick(b); });
+  tabs.addEventListener('keydown', e => { const b = e.target.closest('[data-pt]'); if (!b || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return; const all = $$('[data-pt]', tabs), i = all.indexOf(b), n = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; pick(n); n.focus(); });
+}
+
+/* ---- special thanks under the DvS band ---- */
+const THANKS = [
+  ['Mayank Sahu', 'Technical and equipment support', 'For placing his personal laptop at the Developer\u2019s disposal as the primary workstation on which this platform was designed, built and tested, and for the sustained technical assistance rendered throughout development.'],
+  ['Divyanshu Verma', 'Product testing', 'For undertaking systematic product testing and for reporting usability observations that improved the platform.'],
+  ['Adwait Vaishnav', 'Product testing', 'For undertaking systematic product testing and for reporting usability observations that improved the platform.']
+];
+function addThanks() {
+  $$('[data-dvs]').forEach(el => {
+    if (el.querySelector('.dvthanks') || !el.dataset.on) return;
+    el.insertAdjacentHTML('beforeend', '<div class="dvthanks"><h3>Special thanks</h3><ul>' + THANKS.map(t => '<li><b>' + t[0] + '</b><em>' + t[1] + '</em><span>' + t[2] + '</span></li>').join('') + '</ul></div>');
+  });
+}
+(function () { addThanks(); new MutationObserver(() => { clearTimeout(addThanks.t); addThanks.t = setTimeout(addThanks, 120); }).observe(document.body, { childList: true, subtree: true }); })();
+
+
+/* ---- gentle 3D tilt on cards (pointer devices only) ---- */
+(function () {
+  if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const SEL = '.card,.modecard,.hubcard,.comcard,.mcard,.modc,.subc,.plan';
+  let cur = null;
+  document.addEventListener('pointermove', e => {
+    const t = e.target.closest && e.target.closest(SEL);
+    if (cur && cur !== t) { cur.style.transform = ''; cur.classList.remove('tilt'); cur = null; }
+    if (!t || t.matches('input,select,textarea') || t.offsetHeight > 560) return;
+    const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    t.classList.add('tilt'); cur = t;
+    t.style.transform = 'perspective(900px) rotateY(' + (x * 6).toFixed(2) + 'deg) rotateX(' + (-y * 5).toFixed(2) + 'deg) translateZ(6px)';
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { if (cur) { cur.style.transform = ''; cur = null; } }, true);
+})();
+
 
   applyChapter(store.get('pharmasim.chapter', 'antihtn'), true);
 
@@ -4749,3 +5264,6 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
 })();
 
 </script>
+
+</body>
+</html>
