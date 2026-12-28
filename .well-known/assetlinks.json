@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.pharmasimuid17.twa",
+        "sha256_cert_fingerprints": ["9B:E0:74:7F:D9:4B:4E:14:B7:F2:8C:45:68:DA:67:7D:D4:88:8C:85:A2:75:97:B6:43:5D:75:B3:E4:6E:7E:FF"]
+      }
+    }]
