@@ -1231,6 +1231,25 @@ a.modc:focus-visible{outline:2px solid var(--pr);outline-offset:3px}
 .dvgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (min-width:1100px){.dvgrid{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .dvgrid a{font-size:.8rem}
+
+/* v61 mobile menu: hamburger opens nav and tools */
+.menubtn{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;align-items:center;justify-content:center;flex:none;padding:0}
+.menubtn svg{width:22px;height:22px}
+@media (max-width:760px){
+  header.top{max-height:100vh;overflow-y:auto}
+  header.top .topin{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;padding-block:10px;min-height:60px}
+  header.top .navl{display:contents}
+  header.top .brand{flex:1 1 auto;min-width:0}
+  .menubtn{display:inline-flex}
+  header.top nav,header.top .stat{display:none!important}
+  header.top.menuopen nav{display:flex!important;flex-direction:column;order:3;width:100%;gap:2px;padding:10px 0 4px;border-top:1px solid var(--line);margin-top:10px;overflow:visible}
+  header.top.menuopen nav a{padding:12px 14px;border-radius:10px;font-size:.95rem;white-space:normal}
+  header.top.menuopen nav a[aria-current="page"],header.top.menuopen nav a.on{background:var(--surface2)}
+  header.top.menuopen .stat{display:flex!important;flex-wrap:wrap;order:4;width:100%;gap:10px 12px;padding:12px 0 6px;border-top:1px solid var(--line);margin-top:6px;overflow:visible}
+  header.top.menuopen .stat select{max-width:100%}
+  header.top .brand b,header.top .brand span:last-child{font-size:1.05rem}
+  header.top .uchip{top:10px}
+}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lg1)"/><stop offset=".5" style="stop-color:var(--lg2)"/><stop offset="1" style="stop-color:var(--lg3)"/></linearGradient>
@@ -5358,6 +5377,24 @@ function addThanks() {
     t.style.transform = 'perspective(900px) rotateY(' + (x * 6).toFixed(2) + 'deg) rotateX(' + (-y * 5).toFixed(2) + 'deg) translateZ(6px)';
   }, { passive: true });
   document.addEventListener('pointerleave', () => { if (cur) { cur.style.transform = ''; cur = null; } }, true);
+})();
+
+
+/* ---- mobile menu button ---- */
+(function () {
+  const hd = document.querySelector('header.top'); if (!hd) return;
+  const navl = hd.querySelector('.navl'); if (!navl || $('#menubtn')) return;
+  const b = document.createElement('button'); b.type = 'button'; b.id = 'menubtn'; b.className = 'menubtn';
+  b.setAttribute('aria-label', 'Open menu'); b.setAttribute('aria-expanded', 'false');
+  b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  navl.insertBefore(b, navl.firstChild);
+  const set = on => { hd.classList.toggle('menuopen', on); b.setAttribute('aria-expanded', String(on)); b.setAttribute('aria-label', on ? 'Close menu' : 'Open menu'); b.innerHTML = on ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'; };
+  b.addEventListener('click', e => { e.stopPropagation(); set(!hd.classList.contains('menuopen')); });
+  hd.addEventListener('click', e => { if (e.target.closest('nav a, .brand')) set(false); });
+  document.addEventListener('click', e => { if (hd.classList.contains('menuopen') && !hd.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && hd.classList.contains('menuopen')) { set(false); b.focus(); } });
+  window.addEventListener('hashchange', () => set(false));
+  window.addEventListener('resize', () => { if (innerWidth > 760) set(false); });
 })();
 
 
