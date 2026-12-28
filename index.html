@@ -3544,6 +3544,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
       const r = await fetch(SB('/auth/v1/verify'), { method: 'POST', headers: otpHead(), body: JSON.stringify(mob ? { type: 'sms', phone: contact, token: code } : { type: 'email', email: contact, token: code }) });
       if (!r.ok) return null;
       let j = {}; try { j = await r.json(); } catch (e) { /* ignore */ }
+      try { if (j.access_token && j.user && j.user.id) { sessionStorage.setItem('pharmasim.sbt', j.access_token); sessionStorage.setItem('pharmasim.sbu', j.user.id); } } catch (e) { /* ignore */ }
       return { token: j.access_token || '' };
     }
     return Date.now() < OT.exp && code === OT.code ? { token: '' } : null;
@@ -5072,8 +5073,11 @@ async function bsync() {
     const st = stats(), rk = typeof rankOf === 'function' ? rankOf(st.xp) : { label: '' };
     const body = { id: sessionStorage.getItem('pharmasim.sbu'), email: p.email || null, name: p.name || null, role: p.role || 'student', details: p.det || {}, stats: { xp: st.xp, rank: rk.label, rounds: st.sessions, accuracy: st.tot ? Math.round(100 * st.cor / st.tot) : null, streak: st.streak }, consent_version: p.consent ? p.consent.v : null, consent_at: p.consent ? p.consent.at : null, updated_at: new Date().toISOString() };
     const r = await fetch(SB('/rest/v1/student_profiles?on_conflict=id'), { method: 'POST', headers: Object.assign({}, otpHead(sessionStorage.getItem('pharmasim.sbt')), { Prefer: 'resolution=merge-duplicates,return=minimal' }), body: JSON.stringify(body) });
-    return r.ok;
-  } catch (e) { return false; }
+    if (r.ok) { bsync.err = ''; return true; }
+    let d = ''; try { const j = await r.json(); d = j.message || j.hint || j.error || ''; } catch (e) { /* ignore */ }
+    bsync.err = 'Server said ' + r.status + (d ? ': ' + d : '');
+    return false;
+  } catch (e) { bsync.err = 'Network or browser blocked the request (' + (e && e.message || 'unknown') + ')'; return false; }
 }
 
 /* ---- profile tabs: Overview, My details, Privacy and account ---- */
@@ -5131,7 +5135,7 @@ function profileTabs() {
     const data = { profile: Object.assign({}, profile(), { pw: undefined }), stats: stats(), history: history, exported: new Date().toISOString() };
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); a.download = 'pharmasim-my-data.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   });
-  $('#psyncnow').addEventListener('click', async () => { const ok = await bsync(); $('#psyncmsg').textContent = ok ? 'Synced.' : (bsyncOn() ? 'Could not sync. Check the connection and try again.' : 'Log in with your account in this session to sync (guest or offline mode does not sync).'); });
+  $('#psyncnow').addEventListener('click', async () => { const ok = await bsync(); $('#psyncmsg').textContent = ok ? 'Synced.' : (bsyncOn() ? 'Could not sync. ' + (bsync.err || '') : 'Log in with your account in this session to sync (guest or offline mode does not sync).'); });
   const pick = b => { $$('[data-pt]', tabs).forEach(t => { const on = t === b; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; $('#pp-' + t.dataset.pt).hidden = !on; }); };
   tabs.addEventListener('click', e => { const b = e.target.closest('[data-pt]'); if (b) pick(b); });
   tabs.addEventListener('keydown', e => { const b = e.target.closest('[data-pt]'); if (!b || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return; const all = $$('[data-pt]', tabs), i = all.indexOf(b), n = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; pick(n); n.focus(); });
