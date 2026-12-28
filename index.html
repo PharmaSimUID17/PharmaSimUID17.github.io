@@ -1223,6 +1223,11 @@ body.rise main section:not([hidden]) .hubcard:nth-child(n+4){animation-delay:.2s
 :root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .modecard,:root:not([data-theme="light"]) .hubcard,:root:not([data-theme="light"]) .comcard,:root:not([data-theme="light"]) .mcard,:root:not([data-theme="light"]) .kpis div{box-shadow:0 12px 28px -16px rgba(0,0,0,.7)}}
 :root[data-theme="dark"] .modecard>span,:root[data-theme="dark"] .hubcard>span,:root[data-theme="dark"] .mcard p{color:var(--muted)}
 .thr{border:0;border-top:1px solid var(--line);background:none;box-shadow:none;padding:10px 0}.thr:first-of-type{border-top:0}
+a.modc{display:block;color:inherit;text-decoration:none;cursor:pointer}
+a.modc:focus-visible{outline:2px solid var(--pr);outline-offset:3px}
+.dvgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:1100px){.dvgrid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.dvgrid a{font-size:.8rem}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lg1)"/><stop offset=".5" style="stop-color:var(--lg2)"/><stop offset="1" style="stop-color:var(--lg3)"/></linearGradient>
@@ -2413,8 +2418,188 @@ const COUNTER = [
     ] }
 ];
 
+/* ---------- Lifestyle disease counter scenarios (diabetes, BP, lipids, thyroid, weight). Draft: pending faculty review. ---------- */
+const LIFESTYLE_COUNTER = [
+  { id: 'dm-metformin-gi', title: 'Diabetes: stomach upset with metformin', cls: null, pt: ['Mr. Gupta', '52, male, type 2 diabetes'], open: '"This sugar tablet upsets my stomach. I want to stop it."',
+    hint: 'Do not let a patient stop a diabetes medicine alone. Find out how he takes it.',
+    steps: [
+      { q: 'What do you ask first?', o: [
+        ['Which tablet, what strength, and do you take it before or after food?', 2, '"Metformin, one twice a day. I take it early morning on an empty stomach."', 'Timing with food is the commonest fixable cause of stomach upset with metformin.'],
+        ['Is there vomiting, severe diarrhoea or any trouble passing urine?', 2, '"No vomiting. Only some loose motions and gas."', 'Severe vomiting or dehydration needs a doctor the same day.'],
+        ['Do you check your sugar at home?', 1, '"Sometimes, fasting was 140 last week."', 'Useful background, but it does not explain the symptom.'],
+        ['Will you buy a full strip or a few tablets?', 0, '"A full strip."', 'A sales question that misses the safety check.']
+      ] },
+      { q: 'What do you advise?', o: [
+        ['Take it with or just after meals, do not stop it on your own, and ask the doctor about a slow-release form if the upset continues', 2, '"I did not know it has to go with food."', 'Taking metformin with food often settles the upset, and the prescriber decides any change.'],
+        ['Stop it for a week and see how you feel', 0, '"Okay, I will stop."', 'Stopping a diabetes medicine alone can let the sugar rise.'],
+        ['Take half the dose', 0, '"Okay."', 'Changing the dose without the prescriber is not the pharmacist\u2019s call.'],
+        ['Take an antacid every time with it', 1, '"Okay."', 'Does not address the cause and may mask a problem.']
+      ] },
+      { q: 'What do you tell him before he leaves?', o: [
+        ['See the doctor soon if the upset stays or he has repeated vomiting; keep checking sugar; keep meals regular', 2, '"I will go to my doctor this week."', 'Gives a clear referral trigger and keeps the plan safe.'],
+        ['Nothing more, the tablets are fine', 0, '"Thanks."', 'Misses counselling and follow-up.'],
+        ['Drink alcohol only in small amounts', 0, '"Okay."', 'Alcohol is not advised as a routine with diabetes medicines.'],
+        ['Eat sweets when you feel weak', 1, '"Okay."', 'Weakness needs a sugar check first; this advice is not safe as a rule.']
+      ] }
+    ] },
+  { id: 'dm-hypo', title: 'Diabetes: sweating and shaking', cls: null, pt: ['Mrs. Iyer', '61, female, type 2 diabetes'], open: '"I feel shaky and sweaty. I took my sugar tablet but skipped lunch."',
+    hint: 'Low sugar needs fast sugar first. Think of the rule of 15.',
+    steps: [
+      { q: 'What do you ask first?', o: [
+        ['Are you fully awake and able to swallow? Which diabetes tablet or insulin do you use?', 2, '"Yes, I am awake. I take glimepiride in the morning."', 'Safety to swallow decides what is possible. Sulfonylureas and insulin can cause low sugar.'],
+        ['Do you have a glucometer? Can you check the sugar now?', 2, '"Yes, it reads 58."', 'A reading confirms low sugar and guides the next step.'],
+        ['Have you eaten sweets today?', 1, '"No."', 'Relevant but not urgent right now.'],
+        ['Do you want to buy a strip of tablets?', 0, '"Not now."', 'Misses the urgent problem.']
+      ] },
+      { q: 'What do you do now?', o: [
+        ['Give about 15 g of fast sugar (glucose powder or a sweet drink), recheck in 15 minutes, then a small meal', 2, '"I feel a bit better."', 'The rule of 15: fast sugar, recheck after 15 minutes, then food to hold the level.'],
+        ['Give a sugar-free biscuit', 0, '"Okay."', 'Not enough sugar quickly.'],
+        ['Tell her to rest and have lunch later', 0, '"Okay."', 'Delay can make low sugar worse.'],
+        ['Sell her another diabetes tablet', 0, '"Okay."', 'Unsafe: it can lower sugar further.']
+      ] },
+      { q: 'What do you tell her after she recovers?', o: [
+        ['Do not skip meals when on these tablets; carry glucose; see the doctor soon as the dose may need review; call for help if she becomes drowsy or does not improve', 2, '"I will tell my doctor today."', 'Prevention, a safety supply, and a clear emergency trigger.'],
+        ['It is fine, skip meals only sometimes', 0, '"Okay."', 'Skipped meals are a common cause of low sugar.'],
+        ['Stop the tablet from tomorrow', 0, '"Okay."', 'Stopping alone can raise sugar; the doctor decides.'],
+        ['Nothing more is needed', 0, '"Thanks."', 'Misses prevention and referral.']
+      ] }
+    ] },
+  { id: 'dm-insulin-store', title: 'Insulin pen: storage and travel', cls: null, pt: ['Mr. Fernandes', '47, male, on insulin'], open: '"I am travelling for two days. Where do I keep my insulin pen? It was in the fridge door."',
+    hint: 'Storage and injection technique are part of counselling. Follow the product label.',
+    steps: [
+      { q: 'What do you ask first?', o: [
+        ['Is the pen new and unopened, or in use now? Which insulin is it?', 2, '"One pen is in use, two are unopened."', 'Unopened and in-use pens are stored differently, as the label says.'],
+        ['How long and how hot will the journey be?', 1, '"Two days by train, it is summer."', 'Useful for planning, but the pen status comes first.'],
+        ['Do you carry a needle container?', 1, '"No."', 'Helpful, but not the first question.'],
+        ['How much does it cost?', 0, '"I already have it."', 'Not relevant.']
+      ] },
+      { q: 'What do you advise?', o: [
+        ['Keep unopened pens in the fridge (not frozen) and the in-use pen at room temperature as per the label; carry them in a cool pouch, never in a hot bag or direct sun', 2, '"Okay, I will use a cool pouch."', 'Heat and freezing damage insulin. The label gives the exact in-use period.'],
+        ['Keep every pen in the freezer to be safe', 0, '"Okay."', 'Frozen insulin should not be used.'],
+        ['Keep all pens in the bag in the sun', 0, '"Okay."', 'Heat spoils insulin.'],
+        ['Skip insulin during the trip', 0, '"Okay."', 'Unsafe; sugar will rise.']
+      ] },
+      { q: 'What do you tell him before he leaves?', o: [
+        ['Do not share pens, use a new needle each time, rotate injection sites, carry glucose and a prescription copy, and do not use insulin that looks cloudy when it should be clear', 2, '"That is useful."', 'Covers safe technique, low-sugar readiness and documentation.'],
+        ['Use the same needle all week to save cost', 0, '"Okay."', 'Reusing needles raises infection and injection-site problems.'],
+        ['Inject in the same spot every time', 0, '"Okay."', 'Repeated injection in one spot causes lumps and uneven absorption.'],
+        ['Nothing more is needed', 0, '"Thanks."', 'Misses counselling.']
+      ] }
+    ] },
+  { id: 'home-bp-high', title: 'Hypertension: high BP at home', cls: null, pt: ['Mr. Desai', '58, male, on BP tablets'], open: '"My home machine shows 160 over 100. Give me one more BP tablet to take today."',
+    hint: 'Do not add medicine yourself. Check how the reading was taken and screen for danger signs.',
+    steps: [
+      { q: 'What do you ask first?', o: [
+        ['Any chest pain, severe headache, weakness, trouble speaking or blurred vision right now?', 2, '"No, only a mild headache."', 'These signs mean an emergency; they must be ruled out first.'],
+        ['Have you taken your regular tablet today, and how did you take the reading?', 2, '"I missed this morning\u2019s tablet. I measured right after climbing the stairs."', 'Missed doses and a rushed reading are common reasons for a high number.'],
+        ['What is the brand of the machine?', 1, '"A wrist machine."', 'Device type matters a little, but not first.'],
+        ['Do you want a strip of the tablet?', 0, '"Not now."', 'A sales question.']
+      ] },
+      { q: 'What do you advise?', o: [
+        ['Rest 5 minutes seated with the arm at heart level, take two readings a minute apart, take the regular tablet as prescribed, and do not add extra tablets on your own', 2, '"Okay, I will recheck."', 'Correct technique and no self-added medicine; the prescriber adjusts doses.'],
+        ['Take two tablets together to bring it down fast', 0, '"Okay."', 'Extra tablets can cause a dangerous drop in BP.'],
+        ['Take a painkiller for the headache', 1, '"Okay."', 'May be unsafe with high BP if it is an NSAID; check first.'],
+        ['Ignore it, home machines are always wrong', 0, '"Okay."', 'Dismissing readings misses real problems.']
+      ] },
+      { q: 'What do you tell him before he leaves?', o: [
+        ['Go to a doctor soon if readings stay high on repeated days, and go to emergency at once for chest pain, severe headache, weakness, or trouble speaking or seeing; reduce salt and take tablets daily', 2, '"I will watch for those signs."', 'A clear referral trigger and an emergency trigger.'],
+        ['Only come back if you feel dizzy', 0, '"Okay."', 'High BP often has no symptoms.'],
+        ['Stop the tablet when the BP is normal', 0, '"Okay."', 'BP tablets are usually long term; the doctor decides.'],
+        ['Nothing more is needed', 0, '"Thanks."', 'Misses safety advice.']
+      ] }
+    ] },
+  { id: 'salt-substitute', title: 'Hypertension: salt substitute', cls: 'ace', pt: ['Mrs. Nair', '60, female, on an ACE inhibitor'], open: '"Doctor said cut salt. Is this low-sodium salt, the one with potassium, okay for me?"',
+    hint: 'Low-sodium salts often contain potassium. Think about her BP medicine.',
+    steps: [
+      { q: 'What do you ask first?', o: [
+        ['Which BP tablet do you take, and do you have kidney trouble?', 2, '"Enalapril. My kidney test was a bit high last year."', 'ACE inhibitors and kidney problems both raise the risk of high potassium.'],
+        ['Do you take any potassium supplement?', 1, '"No."', 'Relevant, but the medicine list comes first.'],
+        ['How much salt do you use daily?', 1, '"About a spoon."', 'Background only.'],
+        ['Do you want the larger pack?', 0, '"Maybe."', 'A sales question.']
+      ] },
+      { q: 'What do you advise?', o: [
+        ['Do not start a potassium-containing salt substitute without asking the doctor; reduce plain salt, pickles and packaged snacks instead', 2, '"I did not know that."', 'With an ACE inhibitor or kidney problems, extra potassium can build up to a dangerous level.'],
+        ['Yes, use as much as you like, it is healthy', 0, '"Great."', 'Unsafe in this situation.'],
+        ['Use it only on weekends', 1, '"Okay."', 'Still risky without the doctor\u2019s advice.'],
+        ['Stop the BP tablet since you are on low salt', 0, '"Okay."', 'Unsafe.']
+      ] },
+      { q: 'What do you tell her before she leaves?', o: [
+        ['Ask the doctor to check potassium and kidney tests; go for help if she has marked weakness or an irregular heartbeat; keep taking the tablet daily', 2, '"I will ask at my next visit."', 'Links the advice to monitoring and gives a warning sign.'],
+        ['Nothing more is needed', 0, '"Thanks."', 'Misses follow-up.'],
+        ['Drink plenty of coconut water instead', 0, '"Okay."', 'Coconut water is rich in potassium.'],
+        ['Add more banana for BP', 0, '"Okay."', 'Potassium-rich food should be discussed with the doctor in this case.']
+      ] }
+    ] },
+  { id: 'statin-muscle', title: 'Cholesterol: muscle pain on a statin', cls: null, pt: ['Mr. Menon', '56, male, on atorvastatin'], open: '"My legs ache since I started this cholesterol tablet. Should I just stop it?"',
+    hint: 'Ask about red-flag muscle symptoms and urine colour before you advise.',
+    steps: [
+      { q: 'What do you ask first?', o: [
+        ['Is it severe, with weakness, and is your urine dark or reduced?', 2, '"The ache is moderate. Urine is normal."', 'Severe pain with weakness or dark urine can signal serious muscle injury and needs urgent review.'],
+        ['When did the pain start in relation to the tablet, and any other new medicines or heavy exercise?', 2, '"Two weeks after starting. I also began a new fitness class."', 'Timing, new interacting medicines and exertion help the doctor judge the cause.'],
+        ['Do you eat a lot of fatty food?', 1, '"Sometimes."', 'Not related to this symptom.'],
+        ['Do you want a different brand?', 0, '"Maybe."', 'A sales response that ignores the safety question.']
+      ] },
+      { q: 'What do you advise?', o: [
+        ['Report it to the doctor promptly; do not decide to stop or change the dose on your own; seek urgent care if weakness or dark urine appears', 2, '"I will call the clinic."', 'The prescriber decides on a dose change, a different statin or tests.'],
+        ['Stop it now, statins are harmful', 0, '"Okay."', 'Stopping alone leaves cholesterol untreated.'],
+        ['Take double the dose so the body adjusts', 0, '"Okay."', 'Unsafe.'],
+        ['Take a painkiller and continue', 1, '"Okay."', 'May hide a warning sign.']
+      ] },
+      { q: 'What else do you tell him?', o: [
+        ['Take the tablet regularly as prescribed, avoid large amounts of grapefruit juice, tell the doctor about any new medicine, and keep up the regular lipid and liver tests', 2, '"Okay, noted."', 'Supports safe long-term use and monitoring.'],
+        ['Skip the tablet on days you exercise', 0, '"Okay."', 'Not a safe adjustment without the doctor.'],
+        ['Statins are only needed for a month', 0, '"Okay."', 'Usually long-term; the doctor decides.'],
+        ['Nothing more is needed', 0, '"Thanks."', 'Misses counselling.']
+      ] }
+    ] },
+  { id: 'levothyroxine', title: 'Thyroid: how to take levothyroxine', cls: null, pt: ['Mrs. Kulkarni', '45, female, hypothyroid'], open: '"I take my thyroid tablet after breakfast with my calcium tablet. My report is still not normal."',
+    hint: 'Timing and what it is taken with can change absorption.',
+    steps: [
+      { q: 'What do you ask first?', o: [
+        ['When exactly do you take each tablet, and do you also take iron, calcium or antacids?', 2, '"Both together after breakfast, and an antacid at night."', 'Calcium, iron and antacids reduce levothyroxine absorption when taken close together.'],
+        ['Do you ever miss doses?', 1, '"Rarely."', 'Useful but secondary.'],
+        ['Do you drink tea or coffee with it?', 1, '"Yes, tea right after."', 'Can also affect absorption.'],
+        ['Is the brand the same each time?', 0, '"Mostly."', 'Brand switching is a minor point here.']
+      ] },
+      { q: 'What do you advise?', o: [
+        ['Take it on an empty stomach with water, usually 30 to 60 minutes before breakfast, and keep calcium or iron several hours apart, as the doctor or label advises', 2, '"I will change the timing."', 'Empty stomach and spacing improve absorption.'],
+        ['Take it with the calcium tablet so you remember', 0, '"Okay."', 'Co-administration lowers absorption.'],
+        ['Take extra on the days you forget', 0, '"Okay."', 'Do not double doses without the doctor.'],
+        ['Stop it when the report looks normal', 0, '"Okay."', 'Usually long term.']
+      ] },
+      { q: 'What do you tell her before she leaves?', o: [
+        ['Be consistent with the timing, retest as the doctor advises, and do not change the dose yourself; tell the doctor if you are planning pregnancy', 2, '"I will retest after six weeks."', 'Supports adherence and monitoring, and flags a key situation.'],
+        ['Nothing more is needed', 0, '"Thanks."', 'Misses counselling.'],
+        ['Take a higher dose to lose weight', 0, '"Okay."', 'Unsafe and not a weight-loss drug.'],
+        ['Switch brands every month for a better price', 1, '"Okay."', 'Frequent switching can change levels; check with the doctor.']
+      ] }
+    ] },
+  { id: 'weight-loss-pill', title: 'Weight loss: a pill from an online ad', cls: null, pt: ['Rahul', '28, male'], open: '"I saw an ad for a fat-burner. Give me a thyroid tablet too, my friend lost 10 kg with it."',
+    hint: 'Never supply a prescription medicine without a prescription, and never for weight loss.',
+    steps: [
+      { q: 'What do you ask first?', o: [
+        ['What is your height and weight, and do you have any health condition or take any medicine?', 2, '"I am 5 ft 8, 92 kg. No other problem."', 'Understanding the person and risks comes before any advice.'],
+        ['Which product did you see, and does it contain any drug?', 2, '"It says herbal, I do not know more."', 'Unlabelled products can hide drugs and cause harm.'],
+        ['How much do you want to spend?', 0, '"Not much."', 'A sales question.'],
+        ['Is your friend\u2019s doctor known?', 0, '"No."', 'Not helpful.']
+      ] },
+      { q: 'What do you do?', o: [
+        ['Explain that thyroid tablets are not for weight loss and need a prescription, decline the fat-burner, and advise a doctor or dietitian', 2, '"Okay, I did not know it was risky."', 'Thyroid hormone without a need can cause palpitations and bone loss; unverified products are unsafe.'],
+        ['Sell the thyroid tablet since he asks', 0, '"Thanks."', 'Dispensing without a prescription for a wrong reason is unsafe and illegal.'],
+        ['Sell the fat-burner, it says herbal', 0, '"Thanks."', 'Herbal does not mean safe.'],
+        ['Tell him to starve for two weeks', 0, '"Okay."', 'Unsafe advice.']
+      ] },
+      { q: 'What do you tell him before he leaves?', o: [
+        ['Safe weight loss comes from balanced meals, regular activity and sleep with a doctor\u2019s or dietitian\u2019s plan; see a doctor if weight changes with tiredness or other symptoms', 2, '"I will start walking daily."', 'Offers a safe alternative and a referral.'],
+        ['Come back when you have a friend\u2019s prescription', 0, '"Okay."', 'Another person\u2019s prescription is not valid for him.'],
+        ['Try crash dieting first', 0, '"Okay."', 'Unsafe.'],
+        ['Nothing more is needed', 0, '"Thanks."', 'Misses guidance.']
+      ] }
+    ] }
+];
+
 function genCounter(level) {
-  const c = R.pick(ACTIVE === 'antihtn' ? COUNTER : PACKS[ACTIVE].counter);
+  const c = R.pick((ACTIVE === 'antihtn' ? COUNTER : PACKS[ACTIVE].counter).concat(LIFESTYLE_COUNTER, LIFESTYLE_COUNTER));
   const steps = c.steps.map(s => ({ q: s.q, o: R.shuffle(s.o.map(x => ({ t: x[0], s: x[1], r: x[2], w: x[3] }))) }));
   return { kind: 'counter', level: level, cls: c.cls, tag: 'Patient safety', key: 'ctr' + c.id, cid: c.id, title: c.title, pt: c.pt, open: c.open, hint: level === 'beginner' ? c.hint : '', steps3: steps,
     steps: c.steps.map((s, i) => ['Ask', 'Decide', 'Counsel'][i] + ': ' + s.o.filter(x => x[1] === 2)[0][0]), limit: level === 'advanced' ? 150 : null };
@@ -2683,7 +2868,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     { id: 'calc', name: 'Dosage calculation', live: true, short: 'Doses, drips, tablet counts', desc: "Tablet counts, syrup volumes, mg/kg doses, Young's rule, kidney clearance and IV drip rates." },
     { id: 'errors', name: 'Error and interaction detection', live: true, short: 'Spot the planted error', desc: 'Find the planted error in a prescription: wrong dose, duplicate, interaction, contraindication or a look-alike drug.' },
     { id: 'cases', name: 'Clinical cases', live: true, short: 'Chart, vitals, one decision', desc: 'A patient chart with vitals, labs and current drugs. Choose the drug class, then answer one follow-up.' },
-    { id: 'counter', name: 'Virtual dispensing counter', live: true, short: 'Talk to a simulated patient', desc: 'Talk to a simulated patient. Decide what to ask, what to give and when to refer to a physician.' },
+    { id: 'counter', name: 'Virtual dispensing counter', live: true, short: 'Real counter situations: diabetes, BP, lifestyle diseases', desc: 'Talk to a simulated patient with everyday conditions such as diabetes, high BP, cholesterol and thyroid. Decide what to ask, what to give and when to refer to a physician.' },
     { id: 'billing', name: 'Billing simulation', live: true, short: 'Batches, expiry, GST', desc: 'A Marg-style billing screen with batches, expiry, strength, GST and the Jan Aushadhi saving.' }
   ];
   const MOD = {}; MODULES.forEach(m => { MOD[m.id] = m; });
@@ -3680,7 +3865,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
   function renderWelcome() {
     const p = profile();
     $('#lauth').innerHTML = p ? (p.guest ? '<a class="btn primary" href="#login">Log in</a>' : '<a class="btn primary" href="#home">Open app</a>') + '<a class="avatar" href="#profile" aria-label="Your profile">' + esc((p.name || 'S')[0].toUpperCase()) + '</a>' : '<a class="llog" href="#login">Log in</a><a class="btn primary" href="#register">Register</a>';
-    $('#lmods').innerHTML = MODULES.map(md => '<article class="modc"><span class="mic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[md.id] || '') + '</svg></span><h3>' + esc(md.name) + '</h3><p>' + esc(md.short || md.desc) + '</p></article>').join('');
+    $('#lmods').innerHTML = MODULES.map(md => '<a class="modc" href="#' + md.id + '" data-feat="' + md.id + '"><span class="mic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[md.id] || '') + '</svg></span><h3>' + esc(md.name) + '</h3><p>' + esc(md.short || md.desc) + '</p></a>').join('');
     if (typeof miniQ === 'function') miniQ();
     if (!$('#lhex')) return;
     const lab = ['DIU', 'ACE', 'ARB', 'REN', 'CCB', 'BB', 'B+A', 'A1', 'CNS', 'VAS'], val = [48, 80, 66, 0, 71, 55, 0, 0, 20, 0];
@@ -4570,7 +4755,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
   /* ---- chapters shown in the selector: two live, the rest work in progress ---- */
   const WIP_CHAPTERS = ['Antiarrhythmic drugs', 'Drugs for heart failure', 'Hypolipidaemic drugs', 'Anticoagulants and antiplatelets', 'Antidiabetic drugs', 'Thyroid and sex hormones', 'Corticosteroids', 'Antibiotics (beta-lactams)', 'Antitubercular drugs', 'Antimalarial drugs', 'Antifungal and antiviral drugs', 'Drugs for asthma and cough', 'Peptic ulcer and GI drugs', 'Antiepileptic drugs', 'Antidepressants and antipsychotics', 'NSAIDs and analgesics'];
   function chapterOptions() {
-    return Object.keys(PACKS).map(id => '<option value="' + id + '">' + esc(PACKS[id].name) + '</option>').join('') +
+    return Object.keys(PACKS).map(id => '<option value="' + id + '">' + esc(PACKS[id].short || PACKS[id].name) + '</option>').join('') +
       '<optgroup label="Work in progress">' + WIP_CHAPTERS.map(n => '<option value="wip:' + esc(n) + '">' + esc(n) + ' (soon)</option>').join('') + '</optgroup>';
   }
 
