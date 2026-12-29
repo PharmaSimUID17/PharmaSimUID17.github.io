@@ -1382,6 +1382,10 @@ html.app .fbpill{display:none}
 #blkscreen h2{font-size:1.7rem;margin:0;color:#fff}
 #blkscreen p{margin:0;line-height:1.55}#blkscreen .mut{opacity:.75}
 body.blocked{overflow:hidden}
+.tsep{border:0;border-top:1px dashed var(--line);margin:8px 0}
+@media (max-width:520px){.tutorpanel{right:0;left:0;bottom:0;top:0;width:100%;height:100vh;height:100dvh;border-radius:0;border-left:0;z-index:90}.tform{padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}}
+html.app .tutorpanel{right:0;left:0;bottom:0;top:0;width:100%;height:100vh;height:100dvh;border-radius:0;border-left:0;z-index:90}
+html.app .tform{padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lg1)"/><stop offset=".5" style="stop-color:var(--lg2)"/><stop offset="1" style="stop-color:var(--lg3)"/></linearGradient>
@@ -1718,7 +1722,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
   <div class="thead"><span class="rxhd"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><polygon points="22,12 17,20.7 7,20.7 2,12 7,3.3 17,3.3"/><circle cx="12" cy="12" r="2.6" fill="#7C3AED" stroke="none"/></svg>Rx</span><button type="button" class="link" id="tclose" aria-label="Close Rx">Close</button></div>
   <div class="tctl"><label class="lab" for="tcls">Class</label><select id="tcls"></select><div id="ttopics" class="tchips"></div></div>
   <div class="tlog" id="tlog" aria-live="polite"></div>
-  <form id="tform" class="tform"><input id="tin" type="text" autocomplete="off" placeholder="Type your answer or a question" aria-label="Message to Rx"><button class="btn primary" type="submit">Send</button></form>
+  <form id="tform" class="tform"><input id="tin" type="text" autocomplete="off" placeholder="Search or ask: drug, brand, side effect, TDS" aria-label="Message to Rx"><button class="btn primary" type="submit">Send</button></form>
 </aside>
 <script>
 /* PharmaSim AI scenario engine. Rule-based generator for the prototype.
@@ -4200,6 +4204,55 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     }
     tSay('rx', esc(fb + e.a), tSrc(p.cid, p.intent));
   }
+  /* ---- search engine over the fed notes (KB, drugs, brands, abbreviations, tips); rule-based, no model ---- */
+  const STOP = new Set('a an the of for to in on at and or is are was be by with from about what which who how why when does do did can could should would me my i you your it its this that these those tell give show explain please kya hai hain ka ki ke ko me mein se aur ya kaise kyu kyun batao bata do mujhe hota hoti hote wala wali'.split(' '));
+  const stem = w => w.replace(/(ing|ed)$/, '').replace(/ies$/, 'y').replace(/([^s])s$/, '$1');
+  const mt = (a, b) => a === b || (Math.min(a.length, b.length) >= 4 && (a.indexOf(b) === 0 || b.indexOf(a) === 0));
+  const toks = s => String(s || '').toLowerCase().replace(/[^a-z0-9+ ]/g, ' ').split(/\s+/).filter(w => w.length > 1 && !STOP.has(w)).map(stem);
+  let SIDX = null;
+  function sBuild() {
+    const docs = [];
+    const add = (title, name, body, src, text) => docs.push({ title: title, name: toks(name), body: toks(body), text: text || body, src: src });
+    tAll().forEach(c => {
+      const dn = c.drugs.map(d => d[0]).join(' ');
+      const br = c.drugs.map(d => (BRANDS[d[0]] || []).join(' ')).join(' ');
+      INTENTS.forEach(i => { const e = KB[c.id] && KB[c.id][i[0]]; if (!e) return; add(c.name + ' · ' + i[1], c.name + ' ' + c.short + ' ' + dn + ' ' + br + ' ' + i[1], e.q + ' ' + e.a, tSrc(c.id, i[0]), e.a); });
+    });
+    CLASSES.forEach(c => c.drugs.forEach(d => {
+      const b = BRANDS[d[0]] || [];
+      add(d[0], d[0] + ' ' + b.join(' '), d[0] + ' is in the class ' + c.name + '. ATC code ' + d[1] + '.' + (b.length ? ' Popular brands in India: ' + b.join(', ') + '.' : ''), 'Source: Drug class list' + (b.length ? ' and brand list' : '') + ' (draft, pending faculty review)');
+    }));
+    Object.keys(BRANDS).forEach(g => add(g + ' brands', g + ' ' + BRANDS[g].join(' ') + ' brand company', g + ': ' + BRANDS[g].join(', ') + '. ' + BR_NOTE, 'Source: Brand list (draft, pending faculty review)'));
+    ABBR.forEach(a => add(a[0] + ' (' + a[1] + ')', a[0] + ' ' + a[1] + ' abbreviation', a[0] + ' = ' + a[1] + ', ' + a[2] + '.', 'Source: Prescription abbreviation key'));
+    (window.__PS_TIPS || []).forEach(x => add(x[1], x[0] + ' ' + x[1], x[2], 'Source: Remember-this tips (draft, pending faculty review)'));
+    return docs;
+  }
+  function tSearch(txt) {
+    if (!SIDX) SIDX = sBuild();
+    const q = toks(txt); if (!q.length) return [];
+    const sc = SIDX.map(d => {
+      let s = 0, got = 0;
+      q.forEach(w => {
+        let h = 0;
+        if (d.name.some(n => mt(n, w))) h += 4;
+        const n = d.body.filter(x => mt(x, w)).length;
+        if (n) h += 1.5 + Math.min(n - 1, 2) * .3;
+        if (h) got++;
+        s += h;
+      });
+      if (q.some(w => d.title.toLowerCase().indexOf(w) === 0)) s += 2;
+      return { d: d, s: s + (got === q.length && q.length > 1 ? 2 : 0), got: got };
+    }).filter(r => r.s >= 1.5 && (r.got >= Math.min(2, q.length))).sort((a, b) => b.s - a.s);
+    const seen = {}; const out = [];
+    sc.forEach(r => { if (!seen[r.d.title] && out.length < 3) { seen[r.d.title] = 1; out.push(r.d); } });
+    return out;
+  }
+  function tSearchSay(txt) {
+    const r = tSearch(txt); if (!r.length) return false;
+    const h = r.map((d, i) => (i ? '<hr class="tsep">' : '') + '<b>' + esc(d.title) + '</b><br>' + esc(d.text) + '<div class="src">' + esc(d.src) + '</div>').join('');
+    tSay('rx', '<small>Best match from my notes:</small><br>' + h);
+    return true;
+  }
   function tDirect(txt) {
     const low = txt.toLowerCase();
     // abbreviation
@@ -4229,8 +4282,10 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
       tSay('rx', 'I do not give doses. The right dose depends on the patient and the product, so the label, CIMS or MIMS India, or the prescriber decides it. I can explain how a drug in this class works and what to watch for. For the arithmetic of a written prescription, use a Dose calculation round.', 'Source: Rx rules, no dosing advice');
       return;
     }
+    if (T.pending && /\?|^(what|which|how|why|brands?|side effects?|search|kya|kaun)\b/i.test(txt)) T.pending = null;
     if (T.pending) { tReveal(txt); return; }
     if (tDirect(txt)) return;
+    if (tSearchSay(txt)) return;
     const c = tClassFromText(txt); if (c) T.cls = c.id;
     const it = INTENTS.filter(i => i[2].test(txt))[0];
     if (it && KB[T.cls]) { tAsk(T.cls, it[0]); return; }
@@ -4245,7 +4300,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
       if (!T.log.length) {
         const k = S.cls && KB[S.cls] ? S.cls : T.cls;
         T.cls = k;
-        tSay('rx', 'Type a question and I answer straight away, for example "side effects of telmisartan", "brands of amlodipine" or "what is TDS". Use the topic buttons if you want me to quiz you first. I never give doses, and I say so when something is not in my notes.');
+        tSay('rx', 'Search or ask anything from my notes, for example "dry cough drug", "sildenafil",  "side effects of telmisartan", "brands of amlodipine" or "what is TDS". Use the topic buttons if you want me to quiz you first. I never give doses, and I say so when something is not in my notes.');
       } else tDraw();
       setTimeout(() => { const i = $('#tin'); if (i) i.focus(); }, 30);
     }
@@ -5651,6 +5706,7 @@ function addThanks() {
       ['Safety', 'Prazosin: first-dose syncope', 'The first dose can cause a sudden fall in BP on standing. Start with a small dose at bedtime and advise the patient to rise slowly.'],
       ['Confusion', 'Hydralazine reflex and lupus', 'Direct vasodilators cause reflex tachycardia and fluid retention, so they are given with a beta-blocker and a diuretic. Long use at high doses can cause a lupus-like syndrome.']
     ];
+    window.__PS_TIPS = TIPS;
     let tipI = Math.floor(Date.now() / 864e5) % TIPS.length;
     const tipHtml = () => { const t = TIPS[tipI]; return '<div class="atip"><div class="atipt"><span class="atag t' + t[0][0] + '">' + t[0] + '</span><small>Tip ' + (tipI + 1) + ' of ' + TIPS.length + '</small></div><h3>' + esc(t[1]) + '</h3><p>' + esc(t[2]) + '</p><div class="atipb"><button type="button" class="btn" data-nexttip>Next tip</button><a href="#revise" class="alink">Open revision</a></div><small class="atipn">Exam aid. Confirm with your standard textbook.</small></div>'; };
     document.addEventListener('click', e => { if (e.target.closest('[data-nexttip]')) { tipI = (tipI + 1) % TIPS.length; const b = document.getElementById('atipbox'); if (b) b.innerHTML = tipHtml(); } });
