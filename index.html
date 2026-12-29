@@ -1061,6 +1061,10 @@ body,.card,header.top,.chsel,.paper{transition:background-color 200ms ease,color
 /* v53 polish */
 html,body{margin:0}
 .qgrid .paper{position:sticky;top:90px;align-self:start}
+@media (max-width:900px){.qgrid .paper{position:static!important;top:auto}}
+html.app .qgrid .paper{position:static!important}
+.paper .rxdx,.paper .rxdx *{color:var(--paper-ink)!important}.paper .rxdx{border-left-color:var(--paper-line)}
+.brandkey{margin-top:10px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;font-size:.88em}.brandkey ul{margin:6px 0 0;padding-left:18px}.brandkey small{display:block;margin-top:6px;color:var(--muted)}
 .btn:disabled,.btn[disabled]{opacity:.5;cursor:not-allowed;filter:saturate(.5)}
 kbd.kb{font:500 .68rem var(--mono);padding:1px 6px;margin-left:8px;border:1px solid currentColor;border-radius:5px;opacity:.7}
 #fbcard,.feedback{color:var(--ink)}
@@ -3459,7 +3463,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
         '<div class="rxlines">' + q.rx.map((l, i) => '<button type="button" class="errline rxline" data-i="' + i + '" aria-pressed="false">' + esc(l) + '</button>').join('') + '</div></div>' +
         '<div class="side"><h2>' + esc(q.title) + '</h2><p class="lead" id="errstep">This prescription has one planted error. Tap the line you think is wrong.</p>' +
         '<div class="opts" id="errtypes" role="group" aria-label="Type of error" hidden>' +
-        q.options.map((o, i) => '<button type="button" class="opt" data-i="' + i + '"><span class="ltr">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span></button>').join('') + '</div>' +
+        q.options.map((o, i) => '<button type="button" class="opt" data-i="' + i + '"><span class="ltr">' + 'ABCDE'[i] + '</span><span>' + esc(o) + '</span></button>').join('') + '</div>' +
         '<div class="fb" id="fb" aria-live="polite"></div></div></div>';
     } else if (q.kind === 'counter') {
       q.si = 0; q.scores = []; q.picks = [];
@@ -3491,7 +3495,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
         '<div><h3>Current drugs</h3><div class="vrow">' + q.meds.map(x => '<b>' + esc(x) + '</b>').join('') + '</div></div></div></div>' +
         '<div class="side"><h2>Which drug class do you start?</h2><p class="lead">Choose one class and the pharmacist should be able to defend it.</p>' +
         '<div class="opts" id="ctypes" role="group" aria-label="Drug class">' +
-        q.options.map((o, i) => '<button type="button" class="opt" data-i="' + i + '"><span class="ltr">' + 'ABCD'[i] + '</span><span>' + esc(clsName(o)) + '</span>' + (q.showAlerts && q.alerts[o] ? '<span class="alerttag">Alert: ' + esc(q.alerts[o]) + '</span>' : '') + '</button>').join('') + '</div>' +
+        q.options.map((o, i) => '<button type="button" class="opt" data-i="' + i + '"><span class="ltr">' + 'ABCDE'[i] + '</span><span>' + esc(clsName(o)) + '</span>' + (q.showAlerts && q.alerts[o] ? '<span class="alerttag">Alert: ' + esc(q.alerts[o]) + '</span>' : '') + '</button>').join('') + '</div>' +
         '<div class="fb" id="fb" aria-live="polite"></div></div></div>';
     } else if (q.kind === 'rx') {
       q.pt = q.pt || patient();
@@ -3507,7 +3511,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
         '</div>' +
         '<div class="side"><h2>' + esc(q.title) + '</h2><p class="lead">What should the patient be told?</p>' +
         '<div class="opts" role="group" aria-label="Answer options">' +
-        q.options.map((o, i) => '<button type="button" class="opt" data-i="' + i + '"><span class="ltr">' + 'ABCD'[i] + '</span><span>' + esc(o.text) + '</span></button>').join('') +
+        q.options.map((o, i) => '<button type="button" class="opt" data-i="' + i + '"><span class="ltr">' + 'ABCDE'[i] + '</span><span>' + esc(o.text) + '</span></button>').join('') +
         '</div><div class="fb" id="fb" aria-live="polite"></div></div></div>';
     } else {
       body =
@@ -3573,7 +3577,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     const s = q.steps3[q.si];
     $('#cstep').textContent = 'Step ' + (q.si + 1) + ' of 3';
     $('#cof').textContent = s.q;
-    $('#copts').innerHTML = s.o.map((o, i) => '<button type="button" class="opt" data-i="' + i + '"><span class="ltr">' + 'ABCD'[i] + '</span><span>' + esc(o.t) + '</span></button>').join('');
+    $('#copts').innerHTML = s.o.map((o, i) => '<button type="button" class="opt" data-i="' + i + '"><span class="ltr">' + 'ABCDE'[i] + '</span><span>' + esc(o.t) + '</span></button>').join('');
     $('#fb').innerHTML = '';
     $$('#copts .opt').forEach(b => b.addEventListener('click', () => counterPick(q, +b.dataset.i)));
   }
@@ -3641,7 +3645,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     tagAnswers();
     const f = q.fu;
     $('#fb').innerHTML = '<div class="fu"><h3>' + (ok ? 'Good choice. One follow-up:' : 'Not the best choice. Still, one follow-up:') + '</h3><p class="lead" style="margin:0">' + esc(f.q) + '</p><div class="opts" id="futypes" role="group" aria-label="Follow-up answer">' +
-      f.o.map((o, k) => '<button type="button" class="opt" data-i="' + k + '"><span class="ltr">' + 'ABCD'[k] + '</span><span>' + esc(o) + '</span></button>').join('') + '</div></div>';
+      f.o.map((o, k) => '<button type="button" class="opt" data-i="' + k + '"><span class="ltr">' + 'ABCDE'[k] + '</span><span>' + esc(o) + '</span></button>').join('') + '</div></div>';
     $$('#futypes .opt').forEach(b => b.addEventListener('click', () => {
       const k = +b.dataset.i, fuOk = k === f.ok;
       finish(q, { ok: ok && fuOk, picked: i, fuPick: k, choiceOk: ok, fuOk: fuOk, tag: !ok ? 'Drug choice' : 'Case follow-up' });
@@ -4196,6 +4200,28 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     }
     tSay('rx', esc(fb + e.a), tSrc(p.cid, p.intent));
   }
+  function tDirect(txt) {
+    const low = txt.toLowerCase();
+    // abbreviation
+    if (/\b(what is|what does|meaning|full form|matlab|kya hai|stands? for|means?)\b/i.test(txt) || txt.trim().split(/\s+/).length <= 2) {
+      const a = ABBR.concat([['Rx', 'recipe', 'take (heading of a prescription)']]).filter(x => new RegExp('(^|[^a-z])' + x[0].toLowerCase() + '\\.?([^a-z]|$)').test(low))[0];
+      if (a) { tSay('rx', '<b>' + esc(a[0]) + '</b> = <i>' + esc(a[1]) + '</i>, ' + esc(a[2]) + '.', 'Source: Prescription abbreviation key'); return true; }
+    }
+    // brands
+    const bg = brandsFor(txt);
+    if (bg.length && (/brand|company|naam|name|available|market|kaun|popular/i.test(txt) || !tClassFromText(txt) || true)) {
+      if (/brand|company|naam|name|available|market|kaun|popular|\?$/i.test(txt) || txt.trim().split(/\s+/).length <= 3) {
+        tSay('rx', bg.slice(0, 4).map(g => '<b>' + esc(g) + '</b>: ' + BRANDS[g].map(esc).join(', ')).join('<br>') + '<br><small>' + esc(BR_NOTE) + '</small>', 'Source: Brand list (draft, pending faculty review)'); return true;
+      }
+    }
+    // class question answered directly
+    const c = tClassFromText(txt);
+    const it = INTENTS.filter(i => i[2].test(txt))[0];
+    const quiz = /quiz|test me|puchho|ask me|mujhse/i.test(txt);
+    if (c && it && !quiz && KB[c.id]) { T.cls = c.id; tSay('rx', esc(KB[c.id][it[0]].a), tSrc(c.id, it[0])); return true; }
+    if (c && !it && !quiz && KB[c.id]) { T.cls = c.id; tSay('rx', esc(KB[c.id].mech.a) + '<br><small>Ask me about side effects, cautions or counselling of ' + esc(c.name) + ' as well.</small>', tSrc(c.id, 'mech')); return true; }
+    return false;
+  }
   function tHandle(txt) {
     txt = txt.trim(); if (!txt) return;
     tSay('me', esc(txt));
@@ -4204,11 +4230,12 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
       return;
     }
     if (T.pending) { tReveal(txt); return; }
+    if (tDirect(txt)) return;
     const c = tClassFromText(txt); if (c) T.cls = c.id;
     const it = INTENTS.filter(i => i[2].test(txt))[0];
     if (it && KB[T.cls]) { tAsk(T.cls, it[0]); return; }
     if (c) { tSay('rx', 'I have four notes on ' + esc(c.name) + ': mechanism, side effects, cautions and counselling. Which one do you want to try first? Use the buttons above.'); return; }
-    tSay('rx', 'That is not in my notes yet. I only cover the ' + CLASSES.length + ' ' + chName().toLowerCase() + ' classes, and for each: mechanism, side effects, cautions and counselling. Choose a class and a topic above, or ask about one of them.', 'Source: none. Not in the notes');
+    tSay('rx', 'That is not in my notes yet. I only cover the ' + CLASSES.length + ' ' + chName().toLowerCase() + ' classes, and for each: mechanism, side effects, cautions and counselling. Choose a class and a topic above, or ask about one of them. You can also send what is missing through the Feedback button.', 'Source: none. Not in the notes');
   }
   function tOpen(on) {
     T.open = on;
@@ -4218,7 +4245,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
       if (!T.log.length) {
         const k = S.cls && KB[S.cls] ? S.cls : T.cls;
         T.cls = k;
-        tSay('rx', 'I ask first and explain after. Pick a class and a topic, or type a question. I never give doses, and I say so when something is not in my notes.');
+        tSay('rx', 'Type a question and I answer straight away, for example "side effects of telmisartan", "brands of amlodipine" or "what is TDS". Use the topic buttons if you want me to quiz you first. I never give doses, and I say so when something is not in my notes.');
       } else tDraw();
       setTimeout(() => { const i = $('#tin'); if (i) i.focus(); }, 30);
     }
@@ -4379,7 +4406,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
   }
   function qBlock(q, k) {
     const nm = 'x' + k;
-    const radios = (opts, labelFn) => '<div class="xopts" role="radiogroup">' + opts.map((o, i) => '<label class="xopt"><input type="radio" name="' + nm + '" value="' + i + '"><span class="ltr">' + 'ABCD'[i] + '</span><span>' + labelFn(o, i) + '</span></label>').join('') + '</div>';
+    const radios = (opts, labelFn) => '<div class="xopts" role="radiogroup">' + opts.map((o, i) => '<label class="xopt"><input type="radio" name="' + nm + '" value="' + i + '"><span class="ltr">' + 'ABCDE'[i] + '</span><span>' + labelFn(o, i) + '</span></label>').join('') + '</div>';
     let h = '<article class="xq card" id="xq' + k + '"><p class="lab">Question ' + (k + 1) + ' · ' + (q.kind === 'rx' ? 'Prescription reading' : q.kind === 'calc' ? q.tag : q.kind === 'case' ? 'Clinical case' : 'Error detection') + '</p>';
     if (q.kind === 'rx') h += '<div class="xrx">' + q.lines.map(l => '<div>' + esc(l) + '</div>').join('') + '</div><p class="xask">What does this prescription say?</p>' + radios(q.options, o => esc(o.text));
     else if (q.kind === 'calc') h += '<h3>' + esc(q.title) + '</h3><dl class="xfacts">' + q.facts.map(f => '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>').join('') + '</dl><p class="xask">' + esc(q.prompt) + '</p><div class="bqty"><input id="xin' + k + '" type="text" inputmode="decimal" autocomplete="off" aria-label="Answer"><span>' + esc(q.unit) + '</span></div>';
@@ -4625,7 +4652,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     if (!MQ.q || MQ.done) { MQ.q = genRx('beginner', MQ.n % 2 ? 'ace' : 'arb'); MQ.n++; MQ.done = false; }
     const q = MQ.q;
     el.innerHTML = '<p class="lov" style="margin:0">Try one now &middot; sample prescription</p><div class="xrx">' + q.lines.map(l => '<div>' + esc(l) + '</div>').join('') + '</div><p class="xask" style="margin:0">What does this prescription say?</p>' +
-      q.options.map((o, i) => '<button type="button" class="miniopt" data-i="' + i + '"><b>' + 'ABCD'[i] + '</b><span>' + esc(o.text) + '</span></button>').join('') + '<div id="minires"></div>';
+      q.options.map((o, i) => '<button type="button" class="miniopt" data-i="' + i + '"><b>' + 'ABCDE'[i] + '</b><span>' + esc(o.text) + '</span></button>').join('') + '<div id="minires"></div>';
     $$('.miniopt', el).forEach(b => b.addEventListener('click', () => {
       const i = +b.dataset.i, ok = i === q.correct; MQ.done = true;
       $$('.miniopt', el).forEach((x, k) => { x.disabled = true; if (k === q.correct) x.classList.add('right'); else if (k === i) x.classList.add('wrong'); });
@@ -5234,6 +5261,25 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     ['HS', 'hora somni', 'at bedtime'], ['AC', 'ante cibum', 'before food'], ['PC', 'post cibum', 'after food'], ['SOS', 'si opus sit', 'if needed'], ['STAT', 'statim', 'immediately'],
     ['Tab', 'tabella', 'tablet'], ['Cap', 'capsula', 'capsule'], ['Syp', 'sirupus', 'syrup'], ['Inj', 'injectio', 'injection']
   ];
+  const BRANDS = {
+    Telmisartan: ['Telma', 'Telmikind', 'Telsartan', 'Telvas'], Amlodipine: ['Amlokind', 'Amlong', 'Stamlo'], Atenolol: ['Aten', 'Tenormin', 'Betacard'],
+    Metoprolol: ['Metolar', 'Lopressor', 'Betaloc'], Propranolol: ['Ciplar', 'Inderal'], Carvedilol: ['Carca', 'Carvil', 'Cardivas'], Candesartan: ['Candesar', 'Atacand'],
+    Lisinopril: ['Listril', 'Lipril'], Perindopril: ['Coversyl', 'Prexum'], Hydrochlorothiazide: ['Aquazide', 'Esidrex'], Methyldopa: ['Alphadopa', 'Aldomet'], Aliskiren: ['Rasilez'],
+    Atorvastatin: ['Atorva', 'Lipitor', 'Storvas'], Azithromycin: ['Azithral', 'Azee'], Pantoprazole: ['Pan', 'Pantocid', 'Pantop'], ISMN: ['Monotrate', 'Ismo'], ISDN: ['Sorbitrate', 'Isordil'],
+    'GTN SR': ['Nitrocontin'], Diltiazem: ['Dilzem', 'Cardizem'], Verapamil: ['Calaptin', 'Isoptin'], Nicorandil: ['Nikoran', 'Ikorel'], Ranolazine: ['Ranozex', 'Ranexa'],
+    Ivabradine: ['Ivabrad', 'Procoralan'], Trimetazidine: ['Vastarel MR', 'Flavedon MR'], Felodipine: ['Plendil'], Furosemide: ['Lasix'], Losartan: ['Losar', 'Repace'], Ramipril: ['Cardace', 'Ramace'], Enalapril: ['Envas', 'Vasotec']
+  };
+  const BR_NOTE = 'Examples only. Brands vary by company, so always match the generic name and strength.';
+  function brandsFor(txt) {
+    const t = String(txt || '').toLowerCase();
+    return Object.keys(BRANDS).filter(g => t.indexOf(g.toLowerCase()) >= 0 || BRANDS[g].some(b => new RegExp('(^|[^a-z])' + b.toLowerCase() + '([^a-z]|$)').test(t)));
+  }
+  function brandKey(q) {
+    if (!q) return '';
+    const txt = [].concat(q.lines || [], q.patientLines || [], q.rx || [], q.drug || '', q.info ? q.info.map(i => i.text) : []).join(' ');
+    const hit = brandsFor(txt).slice(0, 3); if (!hit.length) return '';
+    return '<div class="brandkey"><b>Popular brands in India</b><ul>' + hit.map(g => '<li><b>' + esc(g) + '</b>: ' + BRANDS[g].map(esc).join(', ') + '</li>').join('') + '</ul><small>' + BR_NOTE + '</small></div>';
+  }
   function abbrKey(q) {
     if (!q) return '';
     const txt = [].concat(q.lines || [], q.patientLines || [], q.rx || [], q.info ? q.info.map(i => i.text) : []).join(' ');
@@ -5245,7 +5291,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
   }
   function addAbbrKey() {
     const c = $('#fbcard'); if (!c || c.querySelector('.abbrkey')) return;
-    const q = S.qs && S.qs[S.i]; const h = abbrKey(q); if (h) c.insertAdjacentHTML('beforeend', h);
+    const q = S.qs && S.qs[S.i]; const h = abbrKey(q) + brandKey(q); if (h) c.insertAdjacentHTML('beforeend', h);
   }
   function glossaryCard() {
     const sec = $('#learn'); if (!sec || sec.querySelector('.glossary')) return;
