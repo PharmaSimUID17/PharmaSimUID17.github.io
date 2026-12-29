@@ -1371,6 +1371,13 @@ body.insession .fbpill,body.bare .fbpill{display:none}
 .fbmsg{min-height:1.2em;color:var(--pr,#3C4FD1);font-size:.9rem}
 .fbdone{padding:30px 6px;text-align:center}
 html.app .fbpill{display:none}
+
+.dvthanks .thxend{margin:14px 0 14px;font-style:italic;font-size:.92rem;line-height:1.55;opacity:.85;text-align:center}
+#blkscreen{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#0D1024,#1B2150);color:#EEF1FF}
+#blkscreen .blkbox{max-width:460px;text-align:center;display:grid;gap:14px}
+#blkscreen h2{font-size:1.7rem;margin:0;color:#fff}
+#blkscreen p{margin:0;line-height:1.55}#blkscreen .mut{opacity:.75}
+body.blocked{overflow:hidden}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lg1)"/><stop offset=".5" style="stop-color:var(--lg2)"/><stop offset="1" style="stop-color:var(--lg3)"/></linearGradient>
@@ -5471,14 +5478,14 @@ function profileTabs() {
 
 /* ---- special thanks under the DvS band ---- */
 const THANKS = [
-  ['Mayank Sahu', 'Technical and equipment support', 'For placing his personal laptop at the Developer\u2019s disposal as the primary workstation on which this platform was designed, built and tested, and for the sustained technical assistance rendered throughout development.'],
-  ['Divyanshu Verma', 'Product testing', 'For undertaking systematic product testing and for reporting usability observations that improved the platform.'],
-  ['Adwait Vaishnav', 'Product testing', 'For undertaking systematic product testing and for reporting usability observations that improved the platform.']
+['Mayank Sahu', 'Initial financer and technical support', 'For the initial financial backing that set this project in motion, for placing his personal laptop at the Developer\u2019s disposal as the primary workstation on which this platform was designed, built and tested, and for the sustained technical assistance rendered throughout development.'],
+  ['Adwait Vaishnav', 'Critical advisor', 'For putting the searching questions and ideas that shaped the platform\u2019s safeguards, accountability and business case, and for challenging its assumptions at every stage.'],
+  ['Divyanshu Verma and Aditya Tiwari', 'Product testing', 'For undertaking systematic product testing and for reporting usability observations that improved the platform.']
 ];
 function addThanks() {
   $$('[data-dvs]').forEach(el => {
     if (el.querySelector('.dvthanks') || !el.dataset.on) return;
-    el.insertAdjacentHTML('beforeend', '<div class="dvthanks"><h3>Special thanks</h3><ul>' + THANKS.map(t => '<li><b>' + t[0] + '</b><em>' + t[1] + '</em><span>' + t[2] + '</span></li>').join('') + '</ul></div>');
+    el.insertAdjacentHTML('beforeend', '<div class="dvthanks"><h3>Special thanks</h3><ul>' + THANKS.map(t => '<li><b>' + t[0] + '</b><em>' + t[1] + '</em><span>' + t[2] + '</span></li>').join('') + '</ul><p class="thxend">Each of them gave time, effort and honest opinion without being asked twice. This platform is better, and its Developer is humbler, because of them.</p></div>');
   });
 }
 (function () { addThanks(); new MutationObserver(() => { clearTimeout(addThanks.t); addThanks.t = setTimeout(addThanks, 120); }).observe(document.body, { childList: true, subtree: true }); })();
@@ -5706,6 +5713,51 @@ function addThanks() {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'fbpill'; b.setAttribute('data-feedback', ''); b.textContent = 'Feedback'; document.body.appendChild(b);
     }
   })();
+
+  /* ================= step17: account access control (developer can block an email or mobile number) ================= */
+  const BLK_KEY = 'pharmasim.blk';
+  const normId = s => String(s || '').trim().toLowerCase().replace(/[\s-]/g, '');
+  function blkMsg(kind) {
+    if (kind === 'subscription') return ['Your plan has ended', 'Your subscription is not active, so access to this account is paused. Contact the developer to renew and your progress will be waiting for you.'];
+    if (kind === 'security') return ['Account locked for safety', 'This account was locked as a precaution after unusual activity. Contact the developer to verify your identity and restore access.'];
+    return ['Account blocked', 'Access to this account has been withdrawn because of a breach of the User Policy. If you believe this is a mistake, contact the developer.'];
+  }
+  function showBlocked(kind) {
+    let o = document.getElementById('blkscreen'); if (o) o.remove();
+    const m = blkMsg(kind);
+    o = document.createElement('div'); o.id = 'blkscreen'; o.setAttribute('role', 'alertdialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', m[0]);
+    o.innerHTML = '<div class="blkbox"><h2>' + esc(m[0]) + '</h2><p>' + esc(m[1]) + '</p><p class="mut">Contact: <b>digvijay.uid17@gmail.com</b></p><button type="button" class="btn" id="blkout">Log out</button></div>';
+    document.body.appendChild(o); document.body.classList.add('blocked');
+    document.getElementById('blkout').addEventListener('click', () => {
+      try { ['pharmasim.profile', 'pharmasim.blk'].forEach(k => localStorage.removeItem(k)); sessionStorage.removeItem('pharmasim.sbt'); sessionStorage.removeItem('pharmasim.sbu'); } catch (e) { /* ignore */ }
+      location.hash = '#welcome'; location.reload();
+    });
+  }
+  function clearBlocked() { const o = document.getElementById('blkscreen'); if (o) o.remove(); document.body.classList.remove('blocked'); try { localStorage.removeItem(BLK_KEY); } catch (e) { /* ignore */ } }
+  let lastChk = 0;
+  async function accessCheck(force) {
+    const p = (typeof profile === 'function' && profile()) || null;
+    if (!p || p.guest) { clearBlocked(); return; }
+    let cached = null; try { cached = JSON.parse(localStorage.getItem(BLK_KEY) || 'null'); } catch (e) { /* ignore */ }
+    if (cached && cached.k) showBlocked(cached.k);            /* stay blocked while offline */
+    if (!force && Date.now() - lastChk < 60000) return;
+    lastChk = Date.now();
+    if (typeof OTP_CONFIG === 'undefined' || !OTP_CONFIG.supabaseUrl) return;
+    const ids = [p.email, p.phone].map(normId).filter(Boolean);
+    for (const id of ids) {
+      try {
+        const r = await fetch(SB('/rest/v1/rpc/check_access'), { method: 'POST', headers: otpHead(null), body: JSON.stringify({ ident: id }) });
+        if (!r.ok) continue;
+        const j = await r.json();
+        if (j && j.blocked) { try { localStorage.setItem(BLK_KEY, JSON.stringify({ k: j.kind || 'policy' })); } catch (e) { /* ignore */ } showBlocked(j.kind || 'policy'); return; }
+      } catch (e) { /* offline: keep previous state */ }
+    }
+    clearBlocked();
+  }
+  setTimeout(() => accessCheck(true), 1200);
+  window.addEventListener('hashchange', () => accessCheck(false));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) accessCheck(false); });
+  setInterval(() => accessCheck(true), 5 * 60 * 1000);
 
 
   applyChapter(store.get('pharmasim.chapter', 'antihtn'), true);
