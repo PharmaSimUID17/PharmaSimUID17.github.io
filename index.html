@@ -1323,6 +1323,18 @@ html.app a.atile:active{transform:scale(.96)}
 html.app a.atile .atic{display:grid;place-items:center;width:46px;height:46px;border-radius:16px;background:rgba(255,255,255,.22);margin-bottom:auto}
 html.app a.atile b{font-size:.98rem;line-height:1.2;color:#fff}
 html.app a.atile small{font-size:.74rem;opacity:.9;line-height:1.3}
+
+html.app .atip{padding:18px;border-radius:24px;background:var(--surface);box-shadow:0 8px 24px rgba(24,32,110,.12),0 0 0 1px var(--line);display:flex;flex-direction:column;gap:8px}
+html.app .atipt{display:flex;justify-content:space-between;align-items:center}
+html.app .atipt small{color:var(--mut,#667);font-size:.72rem}
+html.app .atag{padding:3px 11px;border-radius:99px;font-size:.72rem;font-weight:700;color:#fff;background:#3C4FD1}
+html.app .atag.tC{background:#E27A9F}html.app .atag.tS{background:#D9792A}
+html.app .atip h3{font-size:1.08rem;line-height:1.25;margin:2px 0 0}
+html.app .atip p{font-size:.92rem;line-height:1.55;color:var(--fg)}
+html.app .atipb{display:flex;align-items:center;gap:14px;margin-top:6px}
+html.app .atipb .btn{min-height:44px;padding:0 20px}
+html.app a.alink{font-weight:700;color:var(--b1,#2F3FB8);font-size:.88rem;text-decoration:none}
+html.app .atipn{color:var(--mut,#667);font-size:.7rem}
 /* general app feel */
 html.app #train>*:not(#trainmods){display:none!important}
 html.app #train{padding:14px max(14px,env(safe-area-inset-left,0px)) 0}
@@ -1337,6 +1349,28 @@ html.app body.rise section:not([hidden]){animation:appin .3s ease-out}
 @keyframes appin{from{opacity:0;transform:translateY(10px)}}
 :root[data-theme="dark"].app #tabbar,:root[data-theme="dark"].app #appsheet .shp{background:#151937}
 @media (prefers-reduced-motion:reduce){html.app *{animation:none!important}}
+
+/* feedback */
+.fbpill{position:fixed;left:14px;bottom:14px;z-index:70;border:0;border-radius:99px;padding:10px 18px;font:600 .85rem var(--body,system-ui);color:#fff;background:linear-gradient(135deg,#2F3FB8,#E27A9F);box-shadow:0 8px 22px rgba(47,63,184,.35);cursor:pointer}
+.fbpill:hover{filter:brightness(1.08)}
+body.insession .fbpill,body.bare .fbpill{display:none}
+.fbbox{max-width:560px}
+.fbform{display:flex;flex-direction:column;gap:14px;overflow:auto}
+.fbform fieldset{border:0;padding:0;margin:0}.fbform legend{font-weight:600;margin-bottom:6px;font-size:.95rem}
+.fbopts{display:flex;flex-wrap:wrap;gap:8px}
+.fbo{position:relative}.fbo input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.fbo span{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:.9rem;background:var(--bg)}
+.fbo input:checked+span{background:var(--pr,#3C4FD1);color:#fff;border-color:transparent}
+.fbo input:focus-visible+span{outline:2px solid var(--pr,#3C4FD1);outline-offset:2px}
+.fbstars{display:flex;gap:4px}.fbstars label{position:relative;cursor:pointer}.fbstars input{position:absolute;opacity:0;inset:0}
+.fbstars span{font-size:2rem;color:var(--line);line-height:1}
+.fbstars label:has(input:checked) span,.fbstars label:has(~ label input:checked) span{color:#EE9442}
+.sr{position:absolute;left:-9999px}
+.fbl{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.92rem}
+.fbl textarea,.fbl input{font:inherit;font-weight:400;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit}
+.fbmsg{min-height:1.2em;color:var(--pr,#3C4FD1);font-size:.9rem}
+.fbdone{padding:30px 6px;text-align:center}
+html.app .fbpill{display:none}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lg1)"/><stop offset=".5" style="stop-color:var(--lg2)"/><stop offset="1" style="stop-color:var(--lg3)"/></linearGradient>
@@ -5519,7 +5553,7 @@ function addThanks() {
     function curRoute() { return (location.hash || '#home').slice(1).replace(/^learn-.*|^topic-.*/, 'learn'); }
     function openSheet() {
       const p = profile() || {};
-      $('#shgrid').innerHTML = SL.filter(s => s[0] !== 'faculty' || p.role === 'faculty' || p.guest).map(s => '<a href="#' + s[0] + '" class="shi"><span>' + ico(s[2], 24) + '</span><b>' + s[1] + '</b></a>').join('');
+      $('#shgrid').innerHTML = SL.filter(s => s[0] !== 'faculty' || p.role === 'faculty' || p.guest).map(s => '<a href="#' + s[0] + '" class="shi"><span>' + ico(s[2], 24) + '</span><b>' + s[1] + '</b></a>').join('') + '<a href="#" class="shi" data-feedback><span>' + ico('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h4"/>', 24) + '</span><b>Feedback</b></a>';
       if (stat) { $('#shset').appendChild(stat); stat.classList.add('instat'); }
       sh.hidden = false; document.body.classList.add('sheetopen');
     }
@@ -5547,7 +5581,28 @@ function addThanks() {
     }
     window.addEventListener('hashchange', () => { if (!profile() && location.hash === '#welcome') location.replace('#login'); closeSheet(); setTimeout(appChrome, 0); window.scrollTo(0, 0); });
 
-    /* app home: greeting card, resume card, module tiles */
+
+    /* home info: mnemonics and confusing points (exam aids; verify with the standard text) */
+    const TIPS = [
+      ['Mnemonic', 'ACE inhibitors: "CAT"', 'Cough (bradykinin), Angioedema, and a Teratogenic risk. Also watch for hyperkalaemia and first-dose hypotension. If the cough is the problem, an ARB (losartan) is the usual switch, as ARBs do not raise bradykinin.'],
+      ['Mnemonic', 'Thiazides: "Hyper-GLUC"', 'Hyperglycaemia, hyperLipidaemia, hyperUricaemia and hyperCalcaemia. They also lower K+, Na+ and Mg2+.'],
+      ['Confusion', 'Loop vs thiazide and calcium', 'Loop diuretics (furosemide) make you lose calcium, so they are used for hypercalcaemia. Thiazides retain calcium and lower the risk of calcium stones.'],
+      ['Mnemonic', 'Beta-1 selective: "BEAM"', 'Betaxolol, Esmolol, Atenolol, Metoprolol (bisoprolol and nebivolol too). Beta-1 selective drugs are safer in asthma, but not completely safe.'],
+      ['Safety', 'Never stop a beta-blocker or clonidine suddenly', 'Abrupt withdrawal gives rebound hypertension, and in a beta-blocker also rebound angina and tachycardia. Taper over days to weeks.'],
+      ['Mnemonic', 'BP drugs safe in pregnancy: "Hypertensive Moms Love Nifedipine"', 'Hydralazine, Methyldopa, Labetalol, Nifedipine. ACE inhibitors and ARBs are contraindicated, as they can harm the fetal kidney.'],
+      ['Confusion', 'Amlodipine vs verapamil', 'Amlodipine (dihydropyridine) acts mainly on vessels: ankle oedema and flushing. Verapamil acts on the heart and vessels: constipation, bradycardia and AV block. Avoid verapamil with a beta-blocker.'],
+      ['Confusion', 'Spironolactone vs thiazide on potassium', 'Thiazides lower potassium. Spironolactone raises it, and with an ACE inhibitor the risk of hyperkalaemia increases. It can also cause gynaecomastia.'],
+      ['Safety', 'Nitrates and sildenafil: never together', 'Nitrates plus a PDE-5 inhibitor (sildenafil, tadalafil) can cause a dangerous fall in BP. Ask every patient who asks for GTN or ISMN about these drugs.'],
+      ['Confusion', 'Nitrate tolerance', 'Continuous nitrate use loses effect. A nitrate-free gap of about 8 to 12 hours (usually overnight) restores response. Headache is the common side effect.'],
+      ['Confusion', 'Ranolazine vs ivabradine', 'Ranolazine blocks the late sodium current and does not change heart rate or BP (watch QT). Ivabradine blocks the If channel and lowers heart rate only.'],
+      ['Safety', 'Prazosin: first-dose syncope', 'The first dose can cause a sudden fall in BP on standing. Start with a small dose at bedtime and advise the patient to rise slowly.'],
+      ['Confusion', 'Hydralazine reflex and lupus', 'Direct vasodilators cause reflex tachycardia and fluid retention, so they are given with a beta-blocker and a diuretic. Long use at high doses can cause a lupus-like syndrome.']
+    ];
+    let tipI = Math.floor(Date.now() / 864e5) % TIPS.length;
+    const tipHtml = () => { const t = TIPS[tipI]; return '<div class="atip"><div class="atipt"><span class="atag t' + t[0][0] + '">' + t[0] + '</span><small>Tip ' + (tipI + 1) + ' of ' + TIPS.length + '</small></div><h3>' + esc(t[1]) + '</h3><p>' + esc(t[2]) + '</p><div class="atipb"><button type="button" class="btn" data-nexttip>Next tip</button><a href="#revise" class="alink">Open revision</a></div><small class="atipn">Exam aid. Confirm with your standard textbook.</small></div>'; };
+    document.addEventListener('click', e => { if (e.target.closest('[data-nexttip]')) { tipI = (tipI + 1) % TIPS.length; const b = document.getElementById('atipbox'); if (b) b.innerHTML = tipHtml(); } });
+
+    /* app home: greeting card, resume card, tip card */
     const _rh = renderHome;
     renderHome = function () {
       _rh();
@@ -5563,7 +5618,7 @@ function addThanks() {
         '<div class="agreet"><div class="agl"><small>' + greet + '</small><h1>' + esc((p.name || 'Student').split(' ')[0]) + '</h1><div class="agchips"><span>' + st.streak + '-day streak</span><span>' + r.label + '</span><span>' + st.xp + ' XP</span></div></div><div class="agr">' + rankIcon(r.i, 64) + '</div><div class="agbar"><i style="width:' + Math.max(4, r.pct) + '%"></i></div></div>' +
         '<a class="aresume" href="#' + lm.id + '"><span class="atic">' + ico(MI[lm.id], 28) + '</span><span class="art"><small>' + (last ? 'Continue' : 'Start here') + '</small><b>' + esc(lm.name) + '</b></span><span class="arg">' + ico('<path d="M9 5l7 7-7 7"/>', 22) + '</span></a>' +
         (due ? '<a class="adue" href="#revise"><b>' + due + '</b><span>cards due for revision today</span><em>Review</em></a>' : '') +
-        '<h2 class="ash">Train a skill</h2><div class="atiles">' + tiles + '</div>';
+        '<h2 class="ash">Remember this</h2><div id="atipbox">' + tipHtml() + '</div>';
     };
 
     const _rtr = renderTrain;
@@ -5584,6 +5639,73 @@ function addThanks() {
     let touched = false; window.addEventListener('touchstart', () => { touched = true; }, { once: true, passive: true });
     [0, 300, 900, 2000].forEach(t => setTimeout(() => { if (!touched) window.scrollTo(0, 0); }, t));
   }
+
+  /* ================= step16: feedback form (open to everyone, readable only by the developer in Supabase) ================= */
+  const FB_KEY = 'pharmasim.fbq';
+  const FB_VER = 'v64';
+  function fbQueue() { try { return JSON.parse(localStorage.getItem(FB_KEY) || '[]'); } catch (e) { return []; } }
+  function fbSave(q) { try { localStorage.setItem(FB_KEY, JSON.stringify(q.slice(-20))); } catch (e) { /* ignore */ } }
+  async function fbSend(row) {
+    try {
+      if (typeof OTP_CONFIG === 'undefined' || !OTP_CONFIG.supabaseUrl) return false;
+      const r = await fetch(SB('/rest/v1/feedback'), { method: 'POST', headers: Object.assign({}, otpHead(null), { Prefer: 'return=minimal' }), body: JSON.stringify(row) });
+      return r.ok;
+    } catch (e) { return false; }
+  }
+  async function fbFlush() {
+    const q = fbQueue(); if (!q.length) return;
+    const keep = []; for (const row of q) { if (!(await fbSend(row))) keep.push(row); }
+    fbSave(keep);
+  }
+  setTimeout(fbFlush, 4000);
+
+  function openFeedback() {
+    let m = $('#fbmodal'); if (m) m.remove();
+    const last = document.activeElement;
+    m = document.createElement('div'); m.id = 'fbmodal'; m.className = 'polmodal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Send feedback');
+    const radio = (name, opts) => '<div class="fbopts" role="radiogroup">' + opts.map((o, i) => '<label class="fbo"><input type="radio" name="' + name + '" value="' + esc(o[0]) + '"' + '><span>' + esc(o[1]) + '</span></label>').join('') + '</div>';
+    m.innerHTML = '<div class="polbox fbbox"><div class="polhead"><b>Send feedback</b><button type="button" class="polx" aria-label="Close">&times;</button></div>' +
+      '<form class="polbody fbform" id="fbform" novalidate>' +
+      '<p class="mut">Takes about a minute. Only the developer can read what you send. No account is needed.</p>' +
+      '<fieldset><legend>Who are you?</legend>' + radio('role', [['student_bpharm', 'B.Pharm student'], ['student_dpharm', 'D.Pharm student'], ['pharmacist', 'Working pharmacist'], ['faculty', 'Faculty or institution'], ['other', 'Other']]) + '</fieldset>' +
+      '<fieldset><legend>Have you worked in a pharmacy (internship or job)?</legend>' + radio('worked', [['yes', 'Yes'], ['no', 'No']]) + '</fieldset>' +
+      '<fieldset><legend>Overall rating</legend><div class="fbstars" role="radiogroup" aria-label="Rating from 1 to 5">' + [1, 2, 3, 4, 5].map(n => '<label><input type="radio" name="rating" value="' + n + '"><span aria-hidden="true">&#9733;</span><i class="sr">' + n + ' of 5</i></label>').join('') + '</div></fieldset>' +
+      '<fieldset><legend>Is a tool like this needed?</legend>' + radio('needed', [['yes', 'Yes'], ['maybe', 'Maybe'], ['no', 'No']]) + '</fieldset>' +
+      '<fieldset><legend>Does it meet your requirement?</legend>' + radio('fulfils', [['fully', 'Fully'], ['partly', 'Partly'], ['no', 'Not yet']]) + '</fieldset>' +
+      '<fieldset><legend>If it keeps improving, what would you accept?</legend>' + radio('pay', [['free', 'Free only'], ['low', 'Small monthly fee'], ['institution', 'My institution should pay']]) + '</fieldset>' +
+      '<label class="fbl">What is wrong, missing or confusing? <textarea id="fbtxt" rows="4" maxlength="2000" placeholder="For example: a wrong dose, a confusing question, a feature you want"></textarea></label>' +
+      '<label class="fbl">Email or phone (optional, only if you want a reply) <input id="fbct" type="text" maxlength="120" autocomplete="off"></label>' +
+      '<p class="fbmsg" id="fbmsg" role="status"></p></form>' +
+      '<div class="polfoot"><button type="button" class="btn" data-fc>Cancel</button><button type="button" class="btn primary" id="fbgo">Send feedback</button></div></div>';
+    document.body.appendChild(m);
+    const close = () => { m.remove(); document.removeEventListener('keydown', onKey); if (last && last.focus) last.focus(); };
+    const onKey = e => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', onKey);
+    $('.polx', m).addEventListener('click', close); $('[data-fc]', m).addEventListener('click', close);
+    m.addEventListener('click', e => { if (e.target === m) close(); });
+    const val = n => { const x = $('input[name="' + n + '"]:checked', m); return x ? x.value : null; };
+    $('#fbgo', m).addEventListener('click', async () => {
+      const msg = $('#fbmsg', m), go = $('#fbgo', m);
+      const rating = val('rating');
+      if (!rating && !$('#fbtxt', m).value.trim()) { msg.textContent = 'Please give a rating or write a comment.'; return; }
+      const pr = (typeof profile === 'function' && profile()) || {};
+      const row = { role: val('role'), worked_in_pharmacy: val('worked') === null ? null : val('worked') === 'yes', rating: rating ? +rating : null, needed: val('needed'), fulfils: val('fulfils'), pay: val('pay'), comment: $('#fbtxt', m).value.trim().slice(0, 2000) || null, contact: $('#fbct', m).value.trim().slice(0, 120) || null, app_mode: document.documentElement.classList.contains('app'), chapter: typeof CH !== 'undefined' ? CH : null, page: (location.hash || '#home').slice(1, 40), version: FB_VER, is_guest: !!pr.guest };
+      go.disabled = true; msg.textContent = 'Sending...';
+      const ok = await fbSend(row);
+      if (!ok) { const q = fbQueue(); q.push(row); fbSave(q); }
+      m.querySelector('.fbform').innerHTML = '<div class="fbdone"><h3>Thank you</h3><p>' + (ok ? 'Your feedback reached the developer.' : 'You seem to be offline. It is saved on this device and will be sent automatically later.') + '</p></div>';
+      $('.polfoot', m).innerHTML = '<button type="button" class="btn primary" data-fc>Close</button>'; $('[data-fc]', m).addEventListener('click', close);
+    });
+    const f = $('input', m); if (f) f.focus();
+  }
+  document.addEventListener('click', e => { const t = e.target.closest('[data-feedback]'); if (t) { e.preventDefault(); openFeedback(); } });
+
+  /* entry points: floating tab on the website, footer link, About page link */
+  (function () {
+    if (!document.documentElement.classList.contains('app')) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'fbpill'; b.setAttribute('data-feedback', ''); b.textContent = 'Feedback'; document.body.appendChild(b);
+    }
+  })();
 
 
   applyChapter(store.get('pharmasim.chapter', 'antihtn'), true);
