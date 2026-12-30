@@ -1386,6 +1386,28 @@ body.blocked{overflow:hidden}
 @media (max-width:520px){.tutorpanel{right:0;left:0;bottom:0;top:0;width:100%;height:100vh;height:100dvh;border-radius:0;border-left:0;z-index:90}.tform{padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}}
 html.app .tutorpanel{right:0;left:0;bottom:0;top:0;width:100%;height:100vh;height:100dvh;border-radius:0;border-left:0;z-index:90}
 html.app .tform{padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+
+/* reviews page */
+.fbchk{display:flex;gap:10px;align-items:flex-start;font-size:.88em;margin:10px 0}.fbchk input{margin-top:3px;width:18px;height:18px;flex:none}
+.rvpage{max-width:1040px;margin:0 auto;padding:8px 4px 40px}
+.rvhead{margin:10px 0 18px}.rvey{font:700 .78rem var(--mono,monospace);letter-spacing:.2em;color:var(--accent,#2F3FB8);margin:0 0 4px}.rvhead h2{margin:0 0 6px;animation:rvup .6s both}
+.rvsum{display:flex;gap:28px;flex-wrap:wrap;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);animation:rvup .6s .1s both}
+.rvavg{display:grid;gap:4px;justify-items:center;min-width:120px}.rvavg b{font-size:3rem;line-height:1;color:var(--ink)}.rvavg small{color:var(--muted)}
+.rvst{display:inline-flex;gap:2px}.rvst i{font-style:normal;color:var(--line);font-size:1.1rem}.rvst i.on{color:#E8A23B;animation:rvpop .5s both}.rvst i:nth-child(2){animation-delay:.06s}.rvst i:nth-child(3){animation-delay:.12s}.rvst i:nth-child(4){animation-delay:.18s}.rvst i:nth-child(5){animation-delay:.24s}
+.rvbars{flex:1;min-width:220px;display:grid;gap:6px}.rvbars>div{display:grid;grid-template-columns:34px 1fr 26px;gap:8px;align-items:center;font-size:.85rem;color:var(--muted)}.rvbars i{height:8px;border-radius:9px;background:var(--line);overflow:hidden;display:block}.rvbars u{display:block;height:100%;width:var(--w);border-radius:9px;background:linear-gradient(90deg,#2F3FB8,#E27A9F);transform-origin:left;animation:rvgrow 1s .3s both;text-decoration:none}
+.rvwall{overflow:hidden;margin:16px 0;border-radius:12px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rvtrack{display:flex;gap:14px;width:max-content;animation:rvslide 60s linear infinite}.rvwall:hover .rvtrack{animation-play-state:paused}.rvtrack span{white-space:nowrap;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.9rem}
+.rvchips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.rvchip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:99px;font:600 .85rem var(--body,system-ui);cursor:pointer}.rvchip[aria-pressed=true]{background:var(--accent,#2F3FB8);border-color:transparent;color:#fff}
+.rvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.rvcard{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--surface);display:grid;gap:10px;align-content:start;animation:rvup .6s both;animation-delay:calc(var(--i)*70ms + .15s);transition:transform .25s,box-shadow .25s}.rvcard:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(30,40,110,.14)}
+.rvcard p{margin:0;line-height:1.5;color:var(--ink)}.rvcard footer{display:grid;gap:2px;font-size:.84rem}.rvcard footer span{color:var(--muted)}
+.rvempty{text-align:center;padding:50px 16px}.rvpulse{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;border:2px solid var(--accent,#2F3FB8);animation:rvpulse 2s ease-out infinite}
+.rvcta{text-align:center;margin-top:24px}
+@keyframes rvup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes rvpop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}@keyframes rvgrow{from{transform:scaleX(0)}to{transform:none}}@keyframes rvslide{to{transform:translateX(-50%)}}@keyframes rvpulse{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rvpage *{animation:none!important}}
+body[data-r="reviews"]{--tint:#FFF3E2;--wash1:rgba(238,148,66,.16);--wash2:rgba(47,63,184,.1);--wash3:rgba(226,122,159,.08)}
+.phbox{margin:12px 0}.phbtns{display:flex;gap:10px;flex-wrap:wrap}.phbtns label.btn{cursor:pointer}
+.bigav[data-ph],.avatar[data-ph],.abav[data-ph]{background-repeat:no-repeat}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lg1)"/><stop offset=".5" style="stop-color:var(--lg2)"/><stop offset="1" style="stop-color:var(--lg3)"/></linearGradient>
@@ -1421,6 +1443,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
         <a href="#progress" data-nav="progress">Progress</a>
         <a href="#learn" data-nav="topics">Learn</a>
         <a href="#community" data-nav="community">Community</a>
+        <a href="#reviews" data-nav="reviews">Reviews</a>
         <a href="#premium" data-nav="premium">Premium</a>
       </nav>
     </div>
@@ -1633,6 +1656,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
 
   <section id="modes" aria-label="Choose your path" hidden></section>
   <section id="community" aria-label="Community" hidden></section>
+  <section id="reviews" class="rvpage" aria-label="Reviews" hidden></section>
   <section id="premium" aria-label="Premium" hidden></section>
   <section id="faculty" aria-label="Faculty view" hidden><div id="facroot"></div></section>
 
@@ -1713,7 +1737,7 @@ s.addEventListener('click',go);document.addEventListener('keydown',go,{once:true
   <div class="fbrand"><a class="brand" href="#home"><span class="lgchip"><svg width="26" height="26" aria-hidden="true"><use href="#lgm"/></svg></span><b>Pharma<i class="sim">Sim</i></b></a><p>A pharmacy training simulator. For training only. Not for use with real patients.</p></div>
   <div><h4>Train</h4><a href="#rx">Prescription reading</a><a href="#calc">Dose calculation</a><a href="#errors">Find the error</a><a href="#cases">Clinical cases</a></div>
   <div><h4>Practise</h4><a href="#counter">Dispensing counter</a><a href="#billing">Billing</a><a href="#exams">Mock exam</a><a href="#revise">Revision</a></div>
-  <div><h4>Project</h4><a href="#faculty" data-role="faculty">Faculty view</a><a href="#community">Community</a><a href="#premium">Premium</a><a href="#about">About</a><a href="#profile">Profile</a><a href="#" id="retour">Take the tour</a><a href="#" id="logout">Log out</a></div>
+  <div><h4>Project</h4><a href="#faculty" data-role="faculty">Faculty view</a><a href="#community">Community</a><a href="#reviews">Reviews</a><a href="#premium">Premium</a><a href="#about">About</a><a href="#profile">Profile</a><a href="#" id="retour">Take the tour</a><a href="#" id="logout">Log out</a></div>
   <p class="fnote">Team PharmaSim &middot; B.Pharm, University Institute of Pharmacy, Pt. Ravishankar Shukla University, Raipur &middot; Prototype. Sample data is always labelled.</p>
 </div></footer>
 <a class="rxpill" id="rxpill" href="#tutor" data-tutor><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><polygon points="22,12 17,20.7 7,20.7 2,12 7,3.3 17,3.3"/><circle cx="12" cy="12" r="2.6" fill="#7C3AED" stroke="none"/></svg><span><b style="font-family:var(--disp);font-weight:500">Rx</b> <i>Ask me before you look it up</i></span></a>
@@ -3157,10 +3181,10 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     S.cls = 'all'; LF.drug = null; if (typeof FAC !== 'undefined') FAC.rows = facCohort();
     if (!keep) store.set('pharmasim.chapter', id);
   }
-  const ROUTES = { welcome: 'welcome', learn: 'learn', register: 'login', profile: 'profile', login: 'login', onboarding: 'onboarding', home: 'home', topics: 'soon', cases: 'session', prep: 'prep', exams: 'exams', revise: 'revise', tutor: 'soon', train: 'train', rx: 'session', calc: 'session', counter: 'session', errors: 'session', billing: 'session', progress: 'progress', faculty: 'faculty', about: 'about', community: 'community', premium: 'premium', modes: 'modes' };
-  const NAVOF = { modes: 'home', premium: 'premium', community: 'community', home: 'home', learn: 'topics', topics: 'topics', cases: 'cases', exams: 'exams', revise: 'revise', prep: 'home', profile: 'home', welcome: 'home', register: 'home', tutor: 'home', train: 'train', rx: 'train', calc: 'train', counter: 'train', errors: 'train', billing: 'train', progress: 'progress', about: 'about' };
+  const ROUTES = { welcome: 'welcome', learn: 'learn', register: 'login', profile: 'profile', login: 'login', onboarding: 'onboarding', home: 'home', topics: 'soon', cases: 'session', prep: 'prep', exams: 'exams', revise: 'revise', tutor: 'soon', train: 'train', rx: 'session', calc: 'session', counter: 'session', errors: 'session', billing: 'session', progress: 'progress', faculty: 'faculty', about: 'about', community: 'community', premium: 'premium', modes: 'modes', reviews: 'reviews' };
+  const NAVOF = { reviews: 'reviews', modes: 'home', premium: 'premium', community: 'community', home: 'home', learn: 'topics', topics: 'topics', cases: 'cases', exams: 'exams', revise: 'revise', prep: 'home', profile: 'home', welcome: 'home', register: 'home', tutor: 'home', train: 'train', rx: 'train', calc: 'train', counter: 'train', errors: 'train', billing: 'train', progress: 'progress', about: 'about' };
   const ALIAS = { practice: 'train', dashboard: 'faculty', topics: 'learn' };
-  const PANELS = ['learn', 'prep', 'welcome', 'revise', 'exams', 'profile', 'login', 'onboarding', 'home', 'train', 'session', 'soon', 'progress', 'faculty', 'about', 'community', 'premium', 'modes'];
+  const PANELS = ['learn', 'prep', 'welcome', 'revise', 'exams', 'profile', 'login', 'onboarding', 'home', 'train', 'session', 'soon', 'progress', 'faculty', 'about', 'community', 'premium', 'modes', 'reviews'];
   const profile = () => store.get('pharmasim.profile', null);
   /* ---------- guest trial: 5 questions in total ---------- */
   const TRIAL_MAX = 5;
@@ -3240,6 +3264,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     else if (h === 'faculty') { if (p && p.role !== 'faculty' && !p.guest) { location.hash = '#home'; return; } renderHub('faculty', '#facroot'); }
     else if (h === 'community') renderHub('community', '#community');
     else if (h === 'premium') renderPremium();
+    else if (h === 'reviews') renderReviews();
     else if (cls) renderTopicSoon(cls);
     else if (panel === 'session') {
       S.module = h;
@@ -5636,7 +5661,7 @@ function addThanks() {
       ['progress', 'Progress', '<path d="M5 20V11M12 20V4M19 20v-6"/>'],
       ['more', 'More', '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>']
     ];
-    const TITLES = { home: 'Home', train: 'Practice', revise: 'Revise', progress: 'Progress', exams: 'Mock exams', learn: 'Learn', community: 'Community', premium: 'Premium', about: 'About', profile: 'Profile', faculty: 'Faculty', prep: 'Exam prep', modes: 'Choose a track', rx: 'Prescription reading', calc: 'Dosage calculation', errors: 'Error detection', cases: 'Clinical cases', counter: 'Dispensing counter', billing: 'Billing', onboarding: 'Welcome', login: 'Sign in', register: 'Create account' };
+    const TITLES = { home: 'Home', train: 'Practice', revise: 'Revise', progress: 'Progress', exams: 'Mock exams', learn: 'Learn', community: 'Community', reviews: 'Reviews', premium: 'Premium', about: 'About', profile: 'Profile', faculty: 'Faculty', prep: 'Exam prep', modes: 'Choose a track', rx: 'Prescription reading', calc: 'Dosage calculation', errors: 'Error detection', cases: 'Clinical cases', counter: 'Dispensing counter', billing: 'Billing', onboarding: 'Welcome', login: 'Sign in', register: 'Create account' };
     const ROOTS = ['home', 'train', 'revise', 'progress'];
     const ico = (p, s) => '<svg width="' + (s || 24) + '" height="' + (s || 24) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
     const MI = {
@@ -5654,7 +5679,7 @@ function addThanks() {
     const tb = document.createElement('nav'); tb.id = 'tabbar'; tb.setAttribute('aria-label', 'App');
     tb.innerHTML = TABS.map(t => '<a href="' + (t[0] === 'more' ? '#' : '#' + t[0]) + '" data-tab="' + t[0] + '"><span class="tbi">' + ico(t[2]) + '</span><span>' + t[1] + '</span></a>').join('');
     const sh = document.createElement('div'); sh.id = 'appsheet'; sh.hidden = true;
-    const SL = [['exams', 'Mock exams', '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h6"/>'], ['learn', 'Learn', '<path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10.5V15c0 1.4 2.2 2.6 5 2.6s5-1.2 5-2.6v-4.5"/>'], ['community', 'Community', '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19c.5-3.4 2.7-5 5.5-5s5 1.6 5.5 5"/>'], ['premium', 'Premium', '<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>'], ['about', 'About', '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h0"/>'], ['profile', 'Profile', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/>'], ['faculty', 'Faculty', '<path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/>']];
+    const SL = [['exams', 'Mock exams', '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h6"/>'], ['learn', 'Learn', '<path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10.5V15c0 1.4 2.2 2.6 5 2.6s5-1.2 5-2.6v-4.5"/>'], ['reviews', 'Reviews', '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'], ['community', 'Community', '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19c.5-3.4 2.7-5 5.5-5s5 1.6 5.5 5"/>'], ['premium', 'Premium', '<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>'], ['about', 'About', '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h0"/>'], ['profile', 'Profile', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/>'], ['faculty', 'Faculty', '<path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/>']];
     sh.innerHTML = '<div class="shbg" data-close></div><div class="shp" role="dialog" aria-modal="true" aria-label="More"><i class="grab"></i><div class="shgrid" id="shgrid"></div><div class="shset" id="shset"></div></div>';
     document.body.appendChild(bar); document.body.appendChild(tb); document.body.appendChild(sh);
     const stat = document.querySelector('header.top .stat'), statHome = stat ? stat.parentNode : null;
@@ -5758,7 +5783,13 @@ function addThanks() {
     try {
       if (typeof OTP_CONFIG === 'undefined' || !OTP_CONFIG.supabaseUrl) return false;
       const r = await fetch(SB('/rest/v1/feedback'), { method: 'POST', headers: Object.assign({}, otpHead(null), { Prefer: 'return=minimal' }), body: JSON.stringify(row) });
-      return r.ok;
+      if (r.ok) return true;
+      if (r.status === 400 && (row.public_ok || row.show_name)) { /* reviews SQL not run yet: send without the public fields */
+        const lite = Object.assign({}, row); delete lite.public_ok; delete lite.show_name;
+        const r2 = await fetch(SB('/rest/v1/feedback'), { method: 'POST', headers: Object.assign({}, otpHead(null), { Prefer: 'return=minimal' }), body: JSON.stringify(lite) });
+        return r2.ok;
+      }
+      return false;
     } catch (e) { return false; }
   }
   async function fbFlush() {
@@ -5784,6 +5815,8 @@ function addThanks() {
       '<fieldset><legend>If it keeps improving, what would you accept?</legend>' + radio('pay', [['free', 'Free only'], ['low', 'Small monthly fee'], ['institution', 'My institution should pay']]) + '</fieldset>' +
       '<label class="fbl">What is wrong, missing or confusing? <textarea id="fbtxt" rows="4" maxlength="2000" placeholder="For example: a wrong dose, a confusing question, a feature you want"></textarea></label>' +
       '<label class="fbl">Email or phone (optional, only if you want a reply) <input id="fbct" type="text" maxlength="120" autocomplete="off"></label>' +
+      '<label class="fbl">Name to show with your review (optional) <input id="fbnm" type="text" maxlength="40" autocomplete="off" placeholder="First name or initials"></label>' +
+      '<label class="fbchk"><input type="checkbox" id="fbpub"><span>You may show my comment on the public Reviews page after the developer approves it. My email or phone is never shown.</span></label>' +
       '<p class="fbmsg" id="fbmsg" role="status"></p></form>' +
       '<div class="polfoot"><button type="button" class="btn" data-fc>Cancel</button><button type="button" class="btn primary" id="fbgo">Send feedback</button></div></div>';
     document.body.appendChild(m);
@@ -5799,6 +5832,7 @@ function addThanks() {
       if (!rating && !$('#fbtxt', m).value.trim()) { msg.textContent = 'Please give a rating or write a comment.'; return; }
       const pr = (typeof profile === 'function' && profile()) || {};
       const row = { role: val('role'), worked_in_pharmacy: val('worked') === null ? null : val('worked') === 'yes', rating: rating ? +rating : null, needed: val('needed'), fulfils: val('fulfils'), pay: val('pay'), comment: $('#fbtxt', m).value.trim().slice(0, 2000) || null, contact: $('#fbct', m).value.trim().slice(0, 120) || null, app_mode: document.documentElement.classList.contains('app'), chapter: typeof CH !== 'undefined' ? CH : null, page: (location.hash || '#home').slice(1, 40), version: FB_VER, is_guest: !!pr.guest };
+      if ($('#fbpub', m).checked && row.comment) { row.public_ok = true; row.show_name = $('#fbnm', m).value.trim().slice(0, 40) || null; }
       go.disabled = true; msg.textContent = 'Sending...';
       const ok = await fbSend(row);
       if (!ok) { const q = fbQueue(); q.push(row); fbSave(q); }
@@ -5860,6 +5894,112 @@ function addThanks() {
   window.addEventListener('hashchange', () => accessCheck(false));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) accessCheck(false); });
   setInterval(() => accessCheck(true), 5 * 60 * 1000);
+
+  /* ================= step18: public Reviews page (approved reviews only, animated) ================= */
+  const REV_KEY = 'pharmasim.revcache';
+  const REV_ROLE = { student_bpharm: 'B.Pharm student', student_dpharm: 'D.Pharm student', pharmacist: 'Working pharmacist', faculty: 'Faculty', other: 'Visitor' };
+  function revCache() { try { return JSON.parse(localStorage.getItem(REV_KEY) || 'null'); } catch (e) { return null; } }
+  async function revFetch() {
+    try {
+      if (typeof OTP_CONFIG === 'undefined' || !OTP_CONFIG.supabaseUrl) return null;
+      const r = await fetch(SB('/rest/v1/public_reviews?select=role,worked_in_pharmacy,rating,comment,show_name,created_at&order=created_at.desc&limit=40'), { headers: otpHead(null) });
+      if (!r.ok) return null;
+      const j = await r.json(); if (!Array.isArray(j)) return null;
+      try { localStorage.setItem(REV_KEY, JSON.stringify(j)); } catch (e) { /* ignore */ }
+      return j;
+    } catch (e) { return null; }
+  }
+  const revStars = n => '<span class="rvst" aria-label="' + n + ' out of 5">' + [1, 2, 3, 4, 5].map(i => '<i class="' + (i <= Math.round(n) ? 'on' : '') + '">&#9733;</i>').join('') + '</span>';
+  function renderReviews() {
+    const root = $('#reviews'); if (!root) return;
+    let list = revCache() || [], filter = 'all';
+    const draw = () => {
+      const rated = list.filter(r => r.rating);
+      const avg = rated.length ? rated.reduce((a, r) => a + r.rating, 0) / rated.length : 0;
+      const dist = [5, 4, 3, 2, 1].map(n => rated.filter(r => r.rating === n).length);
+      const shown = list.filter(r => filter === 'all' || (filter === 'worked' ? r.worked_in_pharmacy === true : filter === 'new' ? r.worked_in_pharmacy === false : (r.role || '').indexOf(filter) === 0));
+      const chips = [['all', 'All'], ['worked', 'Worked in a pharmacy'], ['new', 'Not worked yet'], ['student', 'Students'], ['pharmacist', 'Pharmacists']].map(c => '<button type="button" class="rvchip" data-rf="' + c[0] + '" aria-pressed="' + (filter === c[0]) + '">' + c[1] + '</button>').join('');
+      const card = (r, i) => '<article class="rvcard" style="--i:' + i + '">' + (r.rating ? revStars(r.rating) : '') + '<p>&ldquo;' + esc(r.comment) + '&rdquo;</p><footer><b>' + esc(r.show_name || REV_ROLE[r.role] || 'Visitor') + '</b><span>' + esc(REV_ROLE[r.role] || '') + (r.worked_in_pharmacy ? ' &middot; worked in a pharmacy' : '') + '</span></footer></article>';
+      const wall = list.filter(r => r.comment && r.comment.length < 140).slice(0, 12);
+      root.innerHTML = '<div class="rvhead"><p class="rvey">REVIEWS</p><h2>What people say about PharmaSim</h2><p class="mut">Real feedback from students and pharmacists. A review appears here only after the developer approves it.</p></div>' +
+        (list.length ? '<div class="rvsum"><div class="rvavg"><b data-count="' + avg.toFixed(1) + '">' + avg.toFixed(1) + '</b>' + revStars(avg) + '<small>' + list.length + ' review' + (list.length === 1 ? '' : 's') + '</small></div><div class="rvbars">' + dist.map((c, k) => '<div><span>' + (5 - k) + '&#9733;</span><i><u style="--w:' + (rated.length ? Math.round(c / rated.length * 100) : 0) + '%"></u></i><em>' + c + '</em></div>').join('') + '</div></div>' +
+          (wall.length > 2 ? '<div class="rvwall" aria-hidden="true"><div class="rvtrack">' + wall.concat(wall).map(r => '<span>&ldquo;' + esc(r.comment) + '&rdquo;</span>').join('') + '</div></div>' : '') +
+          '<div class="rvchips" role="group" aria-label="Filter reviews">' + chips + '</div><div class="rvgrid">' + (shown.length ? shown.map(card).join('') : '<p class="mut">No reviews in this group yet.</p>') + '</div>'
+          : '<div class="rvempty"><div class="rvpulse" aria-hidden="true"></div><h3>No reviews yet</h3><p>Be the first to tell us what works and what does not.</p></div>') +
+        '<div class="rvcta"><button type="button" class="btn primary" data-feedback>Write a review</button></div>';
+      $$('.rvchip', root).forEach(b => b.addEventListener('click', () => { filter = b.dataset.rf; draw(); }));
+    };
+    draw();
+    revFetch().then(j => { if (j && location.hash.replace('#', '') === 'reviews') { list = j; draw(); } });
+  }
+
+  /* ================= step19: profile photo (kept on the device, copy stored in Supabase Storage for the developer) ================= */
+  const PH_KEY = 'pharmasim.photo';
+  const phKey = () => { const p = (typeof profile === 'function' && profile()) || null; return p && !p.guest ? (p.email || p.name || '') : ''; };
+  function phGet() { try { const o = JSON.parse(localStorage.getItem(PH_KEY) || 'null'); return o && o.k && o.k === phKey() ? o : null; } catch (e) { return null; } }
+  function phSet(o) { try { if (o) localStorage.setItem(PH_KEY, JSON.stringify(o)); else localStorage.removeItem(PH_KEY); } catch (e) { /* ignore */ } }
+  function phApply() {
+    const o = phGet();
+    $$('.bigav, .avatar, .abav').forEach(el => {
+      if (o && o.d) { if (el.getAttribute('data-ph') !== '1') { el.setAttribute('data-ph', '1'); el.style.backgroundImage = 'url(' + o.d + ')'; el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center'; el.style.color = 'transparent'; } }
+      else if (el.getAttribute('data-ph') === '1') { el.removeAttribute('data-ph'); el.style.backgroundImage = ''; el.style.color = ''; }
+    });
+  }
+  function phToJpeg(file) {
+    return new Promise((res, rej) => {
+      const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => {
+        const S = 256, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d');
+        const m = Math.min(img.width, img.height), sx = (img.width - m) / 2, sy = (img.height - m) / 2;
+        x.drawImage(img, sx, sy, m, m, 0, 0, S, S); URL.revokeObjectURL(url);
+        c.toBlob(b => b ? res({ blob: b, data: c.toDataURL('image/jpeg', .82) }) : rej(new Error('encode')), 'image/jpeg', .82);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('not an image')); };
+      img.src = url;
+    });
+  }
+  async function phUpload(blob) {
+    try {
+      const tok = sessionStorage.getItem('pharmasim.sbt'), uid = sessionStorage.getItem('pharmasim.sbu');
+      if (!tok || !uid || typeof OTP_CONFIG === 'undefined' || !OTP_CONFIG.supabaseUrl) return false;
+      const h = { apikey: OTP_CONFIG.anonKey, Authorization: 'Bearer ' + tok, 'Content-Type': 'image/jpeg', 'x-upsert': 'true' };
+      const r = await fetch(SB('/storage/v1/object/avatars/' + uid + '/avatar.jpg'), { method: 'POST', headers: h, body: blob });
+      return r.ok;
+    } catch (e) { return false; }
+  }
+  async function phDelete() {
+    try {
+      const tok = sessionStorage.getItem('pharmasim.sbt'), uid = sessionStorage.getItem('pharmasim.sbu'); if (!tok || !uid) return;
+      await fetch(SB('/storage/v1/object/avatars/' + uid + '/avatar.jpg'), { method: 'DELETE', headers: { apikey: OTP_CONFIG.anonKey, Authorization: 'Bearer ' + tok } });
+    } catch (e) { /* ignore */ }
+  }
+  async function phPending() {
+    const o = phGet(); if (!o || o.up || !o.d) return;
+    try { const b = await (await fetch(o.d)).blob(); if (await phUpload(b)) { o.up = 1; phSet(o); } } catch (e) { /* ignore */ }
+  }
+  function phUI() {
+    const head = $('#profile .profhead'); if (!head || $('#profile .phbox')) return;
+    const p = profile() || {}; if (p.guest) return;
+    const box = document.createElement('div'); box.className = 'phbox card';
+    box.innerHTML = '<div><b>Profile photo</b><p class="muted" style="margin:2px 0 8px">Optional. A small copy is stored with your account on the Developer\u2019s backend for support, as in the User Policy. Do not upload anything you would not show a teacher.</p>' +
+      '<div class="phbtns"><label class="btn" for="phfile">Upload photo</label><input id="phfile" type="file" accept="image/*" hidden><button type="button" class="btn" id="phdel"' + (phGet() ? '' : ' hidden') + '>Remove photo</button></div><p class="mut" id="phmsg" role="status"></p></div>';
+    head.insertAdjacentElement('afterend', box);
+    $('#phfile', box).addEventListener('change', async e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return; const msg = $('#phmsg', box);
+      if (f.size > 12 * 1024 * 1024) { msg.textContent = 'That image is too large. Pick one under 12 MB.'; return; }
+      try {
+        msg.textContent = 'Preparing...'; const o = await phToJpeg(f);
+        phSet({ k: phKey(), d: o.data, up: 0 }); phApply();
+        const ok = await phUpload(o.blob); const cur = phGet(); if (ok && cur) { cur.up = 1; phSet(cur); }
+        msg.textContent = ok ? 'Photo saved and sent to your account.' : 'Photo saved on this device. It will be sent when you are logged in with your account.';
+        $('#phdel', box).hidden = false;
+      } catch (er) { msg.textContent = 'Could not use that file. Try a JPG or PNG.'; }
+      e.target.value = '';
+    });
+    $('#phdel', box).addEventListener('click', async () => { phSet(null); await phDelete(); phApply(); $('#phdel', box).hidden = true; $('#phmsg', box).textContent = 'Photo removed.'; });
+  }
+  setInterval(() => { phApply(); if (location.hash === '#profile') phUI(); }, 900);
+  setTimeout(phPending, 5000);
 
 
   applyChapter(store.get('pharmasim.chapter', 'antihtn'), true);
