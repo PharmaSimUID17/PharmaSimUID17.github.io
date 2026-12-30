@@ -5989,7 +5989,10 @@ function addThanks() {
         if (!r.ok) continue;
         const bl = await r.blob(); if (!bl.size) continue;
         const d = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(bl); });
-        phSet({ k: phKey(), d: d, up: 1 }); phApply(); return;
+        phSet({ k: phKey(), d: d, up: 1 }); phApply();
+        const fo = phFolders();
+        if (fo.length > 1 && f !== fo[0] && await phUpload(bl)) { try { await fetch(phUrl(f), { method: 'DELETE', headers: { apikey: OTP_CONFIG.anonKey, Authorization: 'Bearer ' + k.t } }); } catch (e) { /* ignore */ } } /* move an old id-named photo into the email-named folder */
+        return;
       } catch (e) { /* try next */ }
     }
   }
