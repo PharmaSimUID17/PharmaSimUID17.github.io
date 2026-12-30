@@ -6079,13 +6079,13 @@ function addThanks() {
       if (running) return; const p = profile(); if (!p || p.guest || !bsyncOn()) return;
       const s = sig(); if (!force && s === last && Date.now() - lastAt < 10 * 60 * 1000) return;
       running = true;
-      try { if (await bsync()) { last = s; lastAt = Date.now(); try { localStorage.setItem('pharmasim.lastsync', String(lastAt)); } catch (e) { /* ignore */ } } } catch (e) { /* retry next tick */ }
+      try { if (await bsync()) { last = s; lastAt = Date.now(); try { localStorage.setItem('pharmasim.lastsync', JSON.stringify({ k: ownerOf(p), t: lastAt })); } catch (e) { /* ignore */ } } } catch (e) { /* retry next tick */ }
       running = false;
     }
     setInterval(() => {
       auto(false);
       const m = document.getElementById('psyncmsg');
-      if (m) { const t = +localStorage.getItem('pharmasim.lastsync') || 0; m.textContent = t ? 'Synced automatically. Last sync: ' + new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : (bsyncOn() ? 'Syncing...' : 'Waiting for your account session. Log out and log in once if this stays.'); }
+      if (m) { let ls = null; try { ls = JSON.parse(localStorage.getItem('pharmasim.lastsync') || 'null'); } catch (e) { ls = null; } const t = ls && ls.k === ownerOf(profile() || null) ? +ls.t || 0 : 0; m.textContent = t ? 'Synced automatically. Last sync: ' + new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : (bsyncOn() ? (bsync.err ? 'Not synced yet. ' + bsync.err : 'Syncing...') : 'Waiting for your account session. Log out and log in once if this stays.'); }
     }, 5000);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') auto(false); });
     window.addEventListener('pagehide', () => { auto(false); });
