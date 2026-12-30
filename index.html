@@ -3976,7 +3976,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
     try { const ru = await fetch(SB('/auth/v1/user'), { headers: otpHead(token) }); if (ru.ok) { const uj = await ru.json(); sessionStorage.setItem('pharmasim.sbu', uj.id); sessionStorage.setItem('pharmasim.sbt', token); } } catch (e) { /* offline */ }
     return { name: (meta.name || (mob ? 'Student' : key.split('@')[0])).slice(0, 24), email: key, phone: mob ? key : '', role: meta.role === 'faculty' ? 'faculty' : 'student', code: '', onboarded: true, verified: true };
   }
-  function enter(pr) { if (!pr.consent && (L.mode === 'register' || (typeof $ === 'function' && $('#lpol') && $('#lpol').checked))) pr.consent = { v: POLICY_V, at: new Date().toISOString() }; saveProfile(pr); setTimeout(() => { bsync(); }, 300); location.hash = pr.role === 'faculty' ? '#faculty' : (pr.onboarded ? '#home' : '#onboarding'); }
+  function enter(pr) { if (!pr.consent && (L.mode === 'register' || (typeof $ === 'function' && $('#lpol') && $('#lpol').checked))) pr.consent = { v: POLICY_V, at: new Date().toISOString() }; saveProfile(pr); setTimeout(() => { bsync(); }, 300); const tg = pr.role === 'faculty' ? '#faculty' : (pr.onboarded ? '#home' : '#onboarding'); if (ownerSwitch(pr, tg, L.mode === 'register')) return; location.hash = tg; }
   $('#loginform').addEventListener('submit', async e => {
     e.preventDefault();
     const m = L.mode, s = L.step, lgo = $('#lgo');
@@ -3993,7 +3993,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
         try {
           if (otpReal()) {
             const r = await fetch(SB('/auth/v1/token?grant_type=password'), { method: 'POST', headers: otpHead(), body: JSON.stringify(MTH.m === 'mobile' ? { phone: key, password: pw } : { email: key, password: pw }) });
-            if (!r.ok) { lmsg(r.status === 400 ? 'Wrong ' + (MTH.m === 'mobile' ? 'number' : 'email') + ' or password. If you forgot it, use Forgot password.' : await errText(r, 'Could not log in. Try again.')); lgo.disabled = false; return; }
+            if (!r.ok) { lmsg(r.status === 400 ? 'Wrong ' + (MTH.m === 'mobile' ? 'number' : 'email') + ' or password. If you forgot it, or never set a password, tap Forgot password. No account yet? Use Register.' : await errText(r, 'Could not log in. Try again.')); lgo.disabled = false; return; }
             const j = await r.json(); const loc = acc || await sbProfile(j.access_token, key, MTH.m === 'mobile');
             lgo.disabled = false; enter(loc); return;
           }
@@ -4006,7 +4006,7 @@ if (typeof module !== 'undefined') module.exports = { PACKS, setChapter, registe
         return;
       }
       if (m === 'register') {
-        if (acc) { lmsg('This ' + (MTH.m === 'mobile' ? 'number' : 'email') + ' is already registered on this device. Use Log in.'); return; }
+        if (acc && !otpReal()) { lmsg('This ' + (MTH.m === 'mobile' ? 'number' : 'email') + ' is already registered on this device. Use Log in.'); return; }
         L.name = ($('#lname').value.trim() || (MTH.m === 'mobile' ? 'Student' : key.split('@')[0])).slice(0, 24);
       } else if (!otpReal() && !acc) { lmsg('No account for this ' + (MTH.m === 'mobile' ? 'number' : 'email') + ' on this device. Register first.'); return; }
       lgo.disabled = true;
@@ -6033,7 +6033,7 @@ function addThanks() {
     $$('#profile .bigav').forEach(el => { if (el.dataset.phb) return; el.dataset.phb = '1'; el.classList.add('phclick'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', 'Change profile photo'); el.title = 'Change profile photo';
       el.addEventListener('click', phModal); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); phModal(); } }); });
   }
-  setInterval(() => { phApply(); phBind(); phFetch(); }, 900);
+  setInterval(() => { phApply(); phBind(); phFetch(); try { const pp = profile(); if (pp) ownerSwitch(pp, location.hash || '#home', false); } catch (e) { /* ignore */ } }, 900);
   setTimeout(phPending, 5000);
 
   /* ---- keep the backend session after the app or browser is closed (refresh token kept on this device) ---- */
@@ -6091,6 +6091,25 @@ function addThanks() {
     window.addEventListener('pagehide', () => { auto(false); });
     setTimeout(() => auto(true), 2500);
   })();
+
+  /* ---- progress belongs to one account: a new or different login never inherits someone else's levels, XP or revision cards ---- */
+  const PROG_KEYS = ['pharmasim.history.v1', 'pharmasim.due.v1', 'pharmasim.cards.v1', 'pharmasim.examdates', 'pharmasim.prepmode'];
+  const ownerOf = p => (!p ? '' : p.guest ? 'guest' : String(p.email || p.phone || p.name || '').trim().toLowerCase());
+  function ownerSwitch(pr, target, isNew) {
+    try {
+      const nk = ownerOf(pr); if (!nk) return false;
+      const cur = localStorage.getItem('pharmasim.owner');
+      if (cur === nk) return false;
+      if (cur === null && !isNew) { localStorage.setItem('pharmasim.owner', nk); return false; } /* older install: data from before this update stays with this login */
+      if (cur !== null) { const snap = {}; PROG_KEYS.forEach(k => { snap[k] = localStorage.getItem(k); }); localStorage.setItem('pharmasim.arch.' + cur, JSON.stringify(snap)); }
+      let back = null; try { back = JSON.parse(localStorage.getItem('pharmasim.arch.' + nk) || 'null'); } catch (e) { back = null; }
+      PROG_KEYS.forEach(k => { if (back && back[k] != null) localStorage.setItem(k, back[k]); else localStorage.removeItem(k); });
+      localStorage.removeItem('pharmasim.arch.' + nk);
+      localStorage.setItem('pharmasim.owner', nk);
+      location.hash = target || '#home'; setTimeout(() => location.reload(), 30);
+      return true;
+    } catch (e) { return false; }
+  }
 
 
   applyChapter(store.get('pharmasim.chapter', 'antihtn'), true);
