@@ -6032,6 +6032,41 @@ function addThanks() {
   setInterval(() => { phApply(); phBind(); phFetch(); }, 900);
   setTimeout(phPending, 5000);
 
+  /* ---- keep the backend session after the app or browser is closed (refresh token kept on this device) ---- */
+  (function () {
+    const RT = 'pharmasim.rt';
+    try {
+      const _f = window.fetch.bind(window);
+      window.fetch = function (u) {
+        const p = _f.apply(null, arguments);
+        try { if (typeof u === 'string' && /\/auth\/v1\/(token|verify)/.test(u)) p.then(r => r.clone().json().then(j => { if (j && j.refresh_token) { try { localStorage.setItem(RT, j.refresh_token); } catch (e) { /* ignore */ } } }).catch(() => {})).catch(() => {}); } catch (e) { /* ignore */ }
+        return p;
+      };
+    } catch (e) { /* ignore */ }
+    let busy = false, done = false;
+    async function restore() {
+      if (busy || done) return;
+      try {
+        const pr = (typeof profile === 'function' && profile()) || null;
+        if (!pr || pr.guest) return;
+        if (sessionStorage.getItem('pharmasim.sbt') && sessionStorage.getItem('pharmasim.sbu')) { done = true; return; }
+        const rt = localStorage.getItem(RT); if (!rt || typeof OTP_CONFIG === 'undefined' || !OTP_CONFIG.supabaseUrl) return;
+        busy = true;
+        const r = await fetch(SB('/auth/v1/token?grant_type=refresh_token'), { method: 'POST', headers: otpHead(), body: JSON.stringify({ refresh_token: rt }) });
+        if (r.ok) {
+          const j = await r.json();
+          if (j.access_token && j.user && j.user.id) { sessionStorage.setItem('pharmasim.sbt', j.access_token); sessionStorage.setItem('pharmasim.sbu', j.user.id); if (j.refresh_token) localStorage.setItem(RT, j.refresh_token); done = true; setTimeout(() => { try { bsync(); } catch (e) { /* ignore */ } }, 300); }
+        } else if (r.status === 400 || r.status === 401) { localStorage.removeItem(RT); done = true; }
+      } catch (e) { /* offline: try again later */ }
+      busy = false;
+    }
+    setInterval(() => {
+      try { if (!((typeof profile === 'function') && profile())) { localStorage.removeItem(RT); sessionStorage.removeItem('pharmasim.sbt'); sessionStorage.removeItem('pharmasim.sbu'); done = false; phTried = false; return; } } catch (e) { /* ignore */ }
+      restore();
+    }, 1500);
+    setTimeout(restore, 600);
+  })();
+
 
   applyChapter(store.get('pharmasim.chapter', 'antihtn'), true);
 
