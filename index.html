@@ -965,7 +965,7 @@ em,i,.ai,.serif,.think,.opt.explbtn .ltr{font-style:normal!important}
 /* landing: stacked sections, tab strip follows the scroll */
 .lpager{overflow:visible;touch-action:auto}.ltrack{display:block;transform:none!important;height:auto!important;transition:none}
 .lpanel{display:block;scroll-margin-top:118px}.lpanel.s-hero{min-height:calc(100svh - 118px)}
-.lpanel#labout{border-bottom:1px solid var(--line);background:var(--bg)}
+.lpanel#labout{border-bottom:1px solid var(--line);background:transparent}
 .rxdx{display:grid;gap:2px;margin:6px 0 2px;padding:6px 8px;border-left:2px solid var(--line);font-size:.86em;color:var(--ink)}
 .abbrkey{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface2);font-size:.86rem}.abbrkey ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:3px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.abbrkey i{color:var(--muted)}
 .glossary{margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.glossary h3{margin:0 0 4px}.glossary dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 18px;margin:12px 0 0}.glossary dl>div{display:flex;gap:10px;align-items:baseline}.glossary dt{flex:none;min-width:44px;font-weight:600;color:var(--prt)}.glossary dd{margin:0;font-size:.88rem}
@@ -1460,6 +1460,26 @@ html.app .pwall{display:none}
 #ltrack .slide.alt{background:transparent}
 :root[data-theme="dark"] #ltrack::before{background:linear-gradient(180deg,rgba(9,12,36,.86),rgba(9,12,36,.76) 45%,rgba(9,12,36,.88)),#10143a var(--tryimg) 35% 25%/cover no-repeat}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ltrack::before{background:linear-gradient(180deg,rgba(9,12,36,.86),rgba(9,12,36,.76) 45%,rgba(9,12,36,.88)),#10143a var(--tryimg) 35% 25%/cover no-repeat}}
+.fbstars label:has(input:checked) span,.fbstars label:has(~ label input:checked) span{color:#EE9442!important;text-shadow:0 1px 6px rgba(238,148,66,.45)}
+.fbstars label:hover span,.fbstars label:has(~ label:hover) span{color:#F2A964}
+
+/* reviews tabs + survey */
+.rvtabs{display:flex;gap:8px;margin:4px 0 18px;flex-wrap:wrap}
+.rvtab{font:600 .92rem var(--body);padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;min-height:40px}
+.rvtab[aria-selected="true"]{background:var(--pr);color:#fff;border-color:var(--pr)}
+.svnote{display:grid;gap:2px;padding:12px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:16px;font-size:.92rem}
+.svnote span{color:var(--muted)}
+.svgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.svq{padding:18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 2px rgba(27,31,75,.1);min-width:0}
+.svq h3{font:600 .98rem/1.35 var(--body);margin:0 0 14px}
+.svrow{display:grid;grid-template-columns:minmax(70px,150px) 1fr auto;gap:10px;align-items:center;margin:8px 0;font-size:.88rem}
+.svrow i{height:12px;border-radius:99px;background:rgba(128,134,180,.2);overflow:hidden;display:block}
+.svrow u{display:block;height:100%;width:var(--w);border-radius:99px;background:var(--pr);animation:svg .9s cubic-bezier(.3,.8,.3,1) both;animation-delay:calc(var(--i,0)*90ms)}
+.svq.a u{background:#E0562B}.svq.g u{background:#2E9B63}.svq.o u{background:#3C6FD1}
+.svrow em{font-style:normal;font-weight:600;white-space:nowrap}.svrow small{color:var(--muted);font-weight:400}
+@keyframes svg{from{width:0}}
+@media (prefers-reduced-motion:reduce){.svrow u{animation:none}}
+.endcta .btn:not(.primary){background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.55)!important;box-shadow:none!important}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lg1)"/><stop offset=".5" style="stop-color:var(--lg2)"/><stop offset="1" style="stop-color:var(--lg3)"/></linearGradient>
@@ -5962,9 +5982,24 @@ function addThanks() {
     } catch (e) { return null; }
   }
   const revStars = n => '<span class="rvst" aria-label="' + n + ' out of 5">' + [1, 2, 3, 4, 5].map(i => '<i class="' + (i <= Math.round(n) ? 'on' : '') + '">&#9733;</i>').join('') + '</span>';
+
+  /* early survey (Google Form, N = 7): static results */
+  const SURVEY_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeI8QRicIibru4Nx6IVDVBAteO_EslA3Ae2R3tlWxIAfchU8Q/viewform?usp=header';
+  const SURVEY = [
+    { q: 'Have you ever worked or interned at a real pharmacy counter?', rows: [['Yes', 2], ['No', 5]], k: 'a' },
+    { q: 'How confident do you feel reading a messy, handwritten prescription for the first time? (1 = not at all, 5 = very)', rows: [['1', 2], ['2', 3], ['3', 2], ['4', 0], ['5', 0]], k: 'b' },
+    { q: 'How useful would a prescription and counter simulator like PharmaSim AI be for your training? (1 to 5)', rows: [['1', 1], ['2', 0], ['3', 0], ['4', 5], ['5', 1]], k: 'g' },
+    { q: 'Would you use PharmaSim AI to practise before your internships, exams or first job?', rows: [['Yes, definitely', 6], ['Maybe, if it is free or affordable', 1], ['Probably not', 0]], k: 'o' }
+  ];
+  function surveyHTML() {
+    const N = 7;
+    return '<div class="svnote"><b>Early survey, ' + N + ' responses</b><span>Collected with a Google Form from pharmacy students. Small sample, so read it as early feedback, not a study.</span></div><div class="svgrid">' +
+      SURVEY.map((c, i) => '<section class="svq ' + c.k + '" style="--i:' + i + '"><h3>' + esc(c.q) + '</h3>' + c.rows.map(r => '<div class="svrow"><span>' + esc(r[0]) + '</span><i><u style="--w:' + Math.round(r[1] / N * 100) + '%"></u></i><em>' + r[1] + ' <small>(' + (r[1] / N * 100).toFixed(1) + '%)</small></em></div>').join('') + '</section>').join('') +
+      '</div><div class="rvcta"><a class="btn primary" href="' + SURVEY_FORM + '" target="_blank" rel="noopener">Fill the survey</a></div>';
+  }
   function renderReviews() {
     const root = $('#reviews'); if (!root) return;
-    let list = revCache() || [], filter = 'all';
+    let list = revCache() || [], filter = 'all', tab = 'rev';
     const draw = () => {
       const rated = list.filter(r => r.rating);
       const avg = rated.length ? rated.reduce((a, r) => a + r.rating, 0) / rated.length : 0;
@@ -5974,12 +6009,14 @@ function addThanks() {
       const card = (r, i) => '<article class="rvcard" style="--i:' + i + '">' + (r.rating ? revStars(r.rating) : '') + '<p>&ldquo;' + esc(r.comment) + '&rdquo;</p><footer><b>' + esc(r.show_name || REV_ROLE[r.role] || 'Visitor') + '</b><span>' + esc(REV_ROLE[r.role] || '') + (r.worked_in_pharmacy ? ' &middot; worked in a pharmacy' : '') + '</span></footer></article>';
       const wall = list.filter(r => r.comment && r.comment.length < 140).slice(0, 12);
       root.innerHTML = '<div class="rvhead"><p class="rvey">REVIEWS</p><h2>What people say about PharmaSim</h2><p class="mut">Real feedback from students and pharmacists. A review appears here only after the developer approves it.</p></div>' +
-        (list.length ? '<div class="rvsum"><div class="rvavg"><b data-count="' + avg.toFixed(1) + '">' + avg.toFixed(1) + '</b>' + revStars(avg) + '<small>' + list.length + ' review' + (list.length === 1 ? '' : 's') + '</small></div><div class="rvbars">' + dist.map((c, k) => '<div><span>' + (5 - k) + '&#9733;</span><i><u style="--w:' + (rated.length ? Math.round(c / rated.length * 100) : 0) + '%"></u></i><em>' + c + '</em></div>').join('') + '</div></div>' +
+        '<div class="rvtabs" role="tablist" aria-label="Reviews or survey"><button type="button" role="tab" class="rvtab" data-rt="rev" aria-selected="' + (tab === 'rev') + '">Reviews</button><button type="button" role="tab" class="rvtab" data-rt="survey" aria-selected="' + (tab === 'survey') + '">Survey results</button></div>' +
+        (tab === 'survey' ? surveyHTML() : (list.length ? '<div class="rvsum"><div class="rvavg"><b data-count="' + avg.toFixed(1) + '">' + avg.toFixed(1) + '</b>' + revStars(avg) + '<small>' + list.length + ' review' + (list.length === 1 ? '' : 's') + '</small></div><div class="rvbars">' + dist.map((c, k) => '<div><span>' + (5 - k) + '&#9733;</span><i><u style="--w:' + (rated.length ? Math.round(c / rated.length * 100) : 0) + '%"></u></i><em>' + c + '</em></div>').join('') + '</div></div>' +
           (wall.length > 2 ? '<div class="rvwall" aria-hidden="true"><div class="rvtrack">' + wall.concat(wall).map(r => '<span>&ldquo;' + esc(r.comment) + '&rdquo;</span>').join('') + '</div></div>' : '') +
           '<div class="rvchips" role="group" aria-label="Filter reviews">' + chips + '</div><div class="rvgrid">' + (shown.length ? shown.map(card).join('') : '<p class="mut">No reviews in this group yet.</p>') + '</div>'
           : '<div class="rvempty"><div class="rvpulse" aria-hidden="true"></div><h3>No reviews yet</h3><p>Be the first to tell us what works and what does not.</p></div>') +
-        '<div class="rvcta"><button type="button" class="btn primary" data-feedback>Write a review</button></div>';
+        '<div class="rvcta"><button type="button" class="btn primary" data-feedback>Write a review</button></div>');
       $$('.rvchip', root).forEach(b => b.addEventListener('click', () => { filter = b.dataset.rf; draw(); }));
+      $$('.rvtab', root).forEach(b => b.addEventListener('click', () => { tab = b.dataset.rt; draw(); }));
     };
     draw();
     revFetch().then(j => { if (j && location.hash.replace('#', '') === 'reviews') { list = j; draw(); } });
